@@ -1,0 +1,71 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+  aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form *ngIf="active" #lVideoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            <span *ngIf="menuInput.id">编辑操作角色</span>
+            <span *ngIf="!menuInput.id">添加操作角色</span>
+          </h4>
+          <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-12">
+              <div class="form-group row">
+                <label class="col-3" for="Admin_User">操作角色名：</label>
+                <div class="col-9"><input type="text" maxlength="32"  [(ngModel)]="menuInput.name" placeholder="请输入角色名" id="Admin_User" class="s-input" name="user" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <div class="form-group row">
+                <label class="col-3" for="Admin_Pwd">菜单权限选择：</label>
+                <div class="col-9">
+                  <div class="ui-g-12">
+                    <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="1" label="地图管理"
+                      inputId="ny"></p-checkbox>
+                      <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="2" label="标签管理"
+                      inputId="sf"></p-checkbox>
+                      <!-- <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="3" label="统计管理"
+                      inputId="sf"></p-checkbox> -->
+                      <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu"  value="4"  label="报警管理"
+                      inputId="ny"></p-checkbox>
+                      <!-- <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="5" label="考核管理"
+                      inputId="sf"></p-checkbox> -->
+                     <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="6" label="区域设置"
+                     inputId="sf"></p-checkbox>                 
+                     <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="8" label="设备管理"
+                    inputId="sf"></p-checkbox>
+                    <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="7" label="行为分析"
+                    inputId="sf"></p-checkbox>
+                  </div>                
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-3" for="Admin_Pwd">操作权限选择：</label>
+                <div class="col-9">
+                  <div class="ui-g-12">
+                    <p-checkbox class="ui-g-4" [(ngModel)]="menuSelectedValues" name="menu" value="9" label="仅查看不可编辑权限"
+                      inputId="ny"></p-checkbox>                     
+                  </div>                 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="close()">取消</button>
+          <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+            <span>保存</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

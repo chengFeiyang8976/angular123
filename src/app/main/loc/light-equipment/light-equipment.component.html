@@ -1,0 +1,344 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">控台管理</a>
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1}" href="javascript:;">照明设备管理</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="operate_btn">  
+                        <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 1">
+                            <label>状态查询：</label>
+                            <p-dropdown (onChange)="onChangeClass($event)" [options]="classGroup"
+                                         [virtualScroll]="true" itemSize="30" [(ngModel)]="AllLightStateInfo">
+                            </p-dropdown>
+                        </div>
+                        <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 0">
+                            <label>状态查询：</label>
+                            <p-dropdown (onChange)="onChangeClassControlTable($event)" [options]="classGroupControlTable"
+                                         [virtualScroll]="true" itemSize="30" [(ngModel)]="AllStateInfoControlTable">
+                            </p-dropdown>
+                        </div>
+                        <div class="t_m member_list  analyze_center" *ngIf="currentTabIdx === 1">
+                            <label>控台选择：</label>
+                            <p-dropdown [showClear]="true" [options]="aContronl" placeholder="请选择控台" [filter]="true"
+                                        [virtualScroll]="true" itemSize="30" (onChange)="onSelectMarker($event)">
+                            </p-dropdown>
+                        </div>   
+                        <!-- <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 1"></div>                    -->
+                        <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 1">
+                            <label>设备选择：</label>
+                            <p-dropdown [showClear]="true" [options]="aEquipment" placeholder="请选择设备" [filter]="true"
+                                        [virtualScroll]="true" itemSize="30" (onChange)="onSelectLight($event)">
+                            </p-dropdown>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 1&&PermissionView==false" >
+                            <button icon="pi pi-plus" pButton type="button" (click)="createOrEditLightDeviceModal.show()" label="添加设备"></button>
+                        </div>  
+                        <div class="a_h" *ngIf="currentTabIdx == 1&&PermissionView==false">
+                            <button icon="pi pi-plus" pButton type="button" (click)="displayPwd(true)" label="设置感应距离"></button>
+                        </div>   
+                        <div class="a_h" *ngIf="currentTabIdx == 1&&PermissionView==false">
+                            <button icon="pi pi-plus" pButton type="button" (click)="displayPwd1(true)" label="设置单灯感应距离"></button>
+                        </div>                        
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-plus" pButton type="button" (click)="createOrEditLightControlModal.show()" label="添加控台"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>                       
+                        <td style="width: 50px">
+                            序号
+                        </td>
+                        <td style="width: 150px">
+                            控台地址
+                        </td>
+                        <td style="width: 150px">
+                            控台名称
+                        </td>
+                        <td style="width: 150px">
+                            所属车间
+                        </td>
+                        <td style="width: 150px">
+                            地图名称
+                        </td>
+                        <td style="width: 150px">
+                            负责人
+                        </td>
+                        <td style="width: 150px">
+                            状态
+                        </td>
+                        <td style="width: 150px">
+                            更新时间
+                        </td>
+                        <td *ngIf="PermissionView==false"></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width: 50px">
+                            {{ record.number }}
+                        </td>
+                        <td style="width:150px">
+                            {{record.controlTableAddress}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.controlTableName || '--'}}
+                        </td>
+                        <td style="width:150px">
+                            {{getDepartmentLabel(record.departMentId)}}
+                        </td>
+                        <td style="width:150px">
+                            {{getMapLabel(record.lMapId) || '--'}}
+                        </td>
+                        <td style="width:150px">
+                            {{getMarkerLabel(record.principal)}}
+                        </td>
+                        <td>
+                            <span [ngClass]="{'light_status': true, 'line':  record.controlTableStatus === 1}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.controlTableStatus === 1}">{{record.controlTableStatus === 1 ? '在线' : '离线'}}</span>
+                        </td>
+                        <td>{{record.updateTime}}</td>
+                        <td *ngIf="PermissionView==false">
+                            <a href="javascript:;" (click)="createOrEditLightControlModal.show(record)"
+                               >{{l('Edit')}}</a>
+                            <a style="padding-left: 10px;" href="javascript:;"
+                               (click)="deleteLocAlarms(record.locAlarm)">{{l('Delete')}}</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>                       
+                        <td style="width: 50px">序号</td>
+                        <td>更新时间</td>
+                        <td style="width: 60px">状态</td>
+                        <td style="width: 150px">
+                            灯具名称
+                        </td>
+                        <td style="width: 150px">
+                            MAC地址
+                        </td>
+                        <td style="width: 60px">高度</td>
+                        <td style="width: 120px">地图名称</td>
+                        <!-- <td style="width: 150px">
+                            控台名称
+                        </td>
+                        <td>
+                            控台MC
+                        </td>
+                        <td style="width: 90px">
+                            链路号
+                        </td>
+                        <td style="width: 90px">
+                            网络号
+                        </td>
+                        <td style="width: 90px">
+                            信道号
+                        </td> -->
+                        <td style="width: 90px">
+                            固件版本
+                        </td>
+                        <td style="width: 90px">电压</td>
+                        <td style="width: 90px">耗电量</td>
+                        <td style="width: 90px">电流</td>
+                        <td style="width: 90px">温度</td>
+                        <td style="width: 90px">功率</td>
+<!--                        <td style="width: 120px">调光度</td>-->
+                        <td style="width: 100px" *ngIf="PermissionView==false"></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">                       
+                        <td style="width: 50px">
+                            {{ record.number }}
+                        </td>
+                        <td style="width:150px">
+                            {{ record.updateTime }}
+                        </td>
+                        <td style="width:150px">
+                           <span [ngClass]="{'light_status': true, 'line':  record.lightStatus === 1}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.lightStatus === 1}">{{record.lightStatus === 1 ? '在线' : '离线'}}</span>
+                        </td>
+                        <td style="width:150px">
+                            {{ record.lightName || '--' }}
+                        </td>
+                        <td style="width:150px">
+                            {{ record.lightAddress || '--' }}
+                        </td>
+                        <td style="width: 60px">{{record.lightHeight}}</td>
+                        <td>{{getMapLabel(record.lMapId) || '--'}}</td>
+                        <!-- <td>
+                            {{ record.controlTableName || '--' }}
+                        </td>
+                        <td>
+                            {{ record.controlTableMac || '--' }}
+                        </td>
+                        <td style="width: 90px">
+                            {{ record.linkNumber || '--'}}
+                        </td>
+                        <td style="width: 90px">
+                            {{ record.netWorkNumber || '--'}}
+                        </td>
+                        <td style="width: 90px">
+                            {{ record.channelNumber || '--'}}
+                        </td> -->
+                        <td style="width: 90px">
+                            {{ record.mainVersionNumber || '--'}}
+                        </td>
+                        <td>{{record.voltage}}</td>
+                        <td>{{record.electricityConsumption.toFixed(2)}}</td>
+                        <td>{{record.electricity}}</td>
+                        <td>{{record.temperature}}</td>
+                        <td style="width: 80px">
+                           {{record.power}}
+                        </td>
+<!--                        <td style="width: 120px">-->
+<!--                            <a href="javascript:;" (click)="setSwitchModel.show(record)">点击设置</a>-->
+<!--                        </td>-->
+                        <td class="operate_main" *ngIf="PermissionView==false">
+<!--                            <nz-switch class="operate_switch" (ngModelChange)="openLight($event, record)" [ngModel]="true" nzCheckedChildren="开" nzUnCheckedChildren="关"></nz-switch>-->
+                            <a href="javascript:;" 
+                               (click)="createOrEditLightDeviceModal.show(record)"
+                            >{{l('Edit')}}</a>
+                            <a style="padding-left: 10px;" href="javascript:;"                              
+                               (click)="deleteLight(record)">{{l('Delete')}}</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <createOrEditLightControlModal #createOrEditLightControlModal (modalSave)="getControlLight()"></createOrEditLightControlModal>
+        <createOrEditLightDeviceModal #createOrEditLightDeviceModal (modalSave)="getLight($event)"></createOrEditLightDeviceModal>
+        <setSwitchModel #setSwitchModel></setSwitchModel>
+        <p-dialog width="400" height="400" header="设置感应距离和时间" [(visible)]="visiblePwd">
+            <form *ngIf="visiblePwd" #lVideoForm="ngForm" novalidate (ngSubmit)="toSetDistance()" autocomplete="off">
+                <div class="modal-body" style="background-color: transparent;height: 300px;">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="distance" style="line-height: 36px;">感应距离：</label>
+                                <div class="col-9">
+                                    <p-dropdown [showClear]="true" [options]="aDistance" placeholder="请选择感应距离"
+                                    itemSize="30" (onChange)="onSelectDistance($event)">
+                                    </p-dropdown>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="time" style="line-height: 36px;">感应时间：</label>
+                                <div class="col-9">
+                                    <p-dropdown [showClear]="true" [options]="aTime" placeholder="请选择感应时间"
+                                     itemSize="30" (onChange)="onSelectTime($event)">
+                                    </p-dropdown>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <p-footer style="text-align: center;">
+                        <div class="opera_btn">
+                            <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="displayPwd(false)">取消</button>
+                            <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+                                [busyText]="l('SavingWithThreeDot')">
+                                <span>确定</span>
+                            </button>
+                        </div>
+                    </p-footer>
+                </div>
+            </form>
+        </p-dialog>
+        <p-dialog width="400" height="400" header="设置单灯感应距离和时间" [(visible)]="visiblePwd1">
+            <form *ngIf="visiblePwd1" #lVideoForm="ngForm" novalidate (ngSubmit)="toSetDistance1()" autocomplete="off">
+                <div class="modal-body" style="background-color: transparent;height: 300px;">  
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="distance" style="line-height: 36px;">设备选择：</label>
+                                <div class="col-9">
+                                    <p-dropdown [showClear]="true" [options]="aEquipment" placeholder="请选择设备" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectLight1($event)">
+                                    </p-dropdown>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="distance" style="line-height: 36px;">感应距离：</label>
+                                <div class="col-9">
+                                    <p-dropdown [showClear]="true" [options]="aDistance" placeholder="请选择感应距离"
+                                    itemSize="30" (onChange)="onSelectDistance($event)">
+                                    </p-dropdown>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="time" style="line-height: 36px;">感应时间：</label>
+                                <div class="col-9">
+                                    <p-dropdown [showClear]="true" [options]="aTime" placeholder="请选择感应时间"
+                                     itemSize="30" (onChange)="onSelectTime($event)">
+                                    </p-dropdown>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <p-footer style="text-align: center;">
+                        <div class="opera_btn">
+                            <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="displayPwd(false)">取消</button>
+                            <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+                                [busyText]="l('SavingWithThreeDot')">
+                                <span>确定</span>
+                            </button>
+                        </div>
+                    </p-footer>
+                </div>
+            </form>
+        </p-dialog>
+    </div>
+</div>

@@ -1,0 +1,311 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="dropdown_center">
+      <div class="top clearFloat">
+        <div class="left fl">
+          <!-- <a class="active" href="javascript:;">工单管理</a> -->
+            <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_200': true}" href="javascript:;">工单导入</a> 
+          <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_200': true}" href="javascript:;">工单编辑</a> 
+        </div>
+        <div class="fr" *ngIf="currentTabIdx == 0">
+          <div class="table_opera clearFloat">            
+            <div class="operate_btn">   
+               <div class="member_list" >
+                        <label>开始日期：</label>
+                        <input class="e_input"  id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="开始日期" [(ngModel)]="minGenerateTimeFilter._d">                       
+                </div>
+                <div class="member_list analyze_center" >
+                    <label>结束日期：</label>
+                    <input class="e_input" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                    type="datetime" bsDatepicker placeholder="结束日期" [(ngModel)]="maxGenerateTimeFilter._d">
+                </div>
+              <!-- <div class="a_h">
+                <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload" #ExcelFileUpload
+                  maxFileSize="10000000" mode="basic" accept=".xls,.xlsx" (uploadHandler)="importLocationMarker($event)"
+                  (onError)="onUploadiniError()" chooseLabel="导入">
+                </p-fileUpload>
+              </div>-->
+              <div class="a_h">
+                 <div class="a_h">
+                      <button icon="pi pi-search"  (click)="searchLocAlarm()" pButton type="button" label="查询"></button>
+                  </div>
+                <button icon="pi pi-plus-circle"  (click)="creategetWorkOrders()" pButton type="button" style="margin-left: 15px;"
+                  label="添加工单"></button>
+              </div>             
+            </div>
+          </div>
+        </div>
+        
+         <div class="fr" *ngIf="currentTabIdx == 1">
+          <div class="table_opera clearFloat">            
+            <div class="operate_btn">   
+               <div class="member_list" >
+                        <label>开始日期：</label>
+                        <input class="e_input"  id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="开始日期" [(ngModel)]="minGenerateTimeFilter._d">                       
+                </div>
+                <div class="member_list analyze_center" >
+                    <label>结束日期：</label>
+                    <input class="e_input" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                    type="datetime" bsDatepicker placeholder="结束日期" [(ngModel)]="maxGenerateTimeFilter._d">
+                </div>           
+              <div class="a_h">
+                 <div class="a_h">
+                      <button icon="pi pi-search"  (click)="searchLocAlarm()" pButton type="button" label="查询"></button>
+                  </div>
+                <button icon="pi pi-plus-circle"  (click)="creategetWorkOrders1()" pButton type="button" style="margin-left: 15px;"
+                  label="添加表单"></button>
+              </div>             
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 0">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr> 
+               <td style="width: 50px">
+                    序号
+                </td>
+              <td style="width: 180px">
+                上传人员
+              </td>            
+              <td style="width: 150px">
+               上传图片
+              </td>
+              <!-- <td style="width: 150px">
+              上传文件
+              </td> -->
+                <td style="width: 150px">
+              所属分组
+              </td>
+               <!-- <td style="width: 150px">
+              动火安全作业票编号
+              </td>
+                <td style="width: 150px">
+              被动火部门
+              </td>
+                <td style="width: 150px">
+              被动火作业区(单元)
+              </td>
+                <td style="width: 150px">
+              动火项目
+              </td>
+                <td style="width: 150px">
+              动火作业类型
+              </td>
+                <td style="width: 150px">
+              火灾风险因素
+              </td>
+                <td style="width: 150px">
+              火灾风险描述
+              </td>
+                <td style="width: 150px">
+              相应防火措施
+              </td>
+                <td style="width: 150px">
+              灭火应急措施
+              </td>
+                <td style="width: 150px">
+              一次LEC风险评价-L值
+              </td>
+                <td style="width: 150px">
+              一次LEC风险评价-E值
+              </td>
+                <td style="width: 150px">
+               一次LEC风险评价-C值
+              </td>
+                <td style="width: 150px">
+               一次LEC风险评价-D值
+              </td>
+                <td style="width: 150px">
+              风险等级
+              </td>
+                <td style="width: 150px">
+              备注日期
+              </td>              -->
+              <td style="width: 150px">
+              上传时间
+              </td>             
+              <td style="width: 200px"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">
+              <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.submitPeople}}
+              </td>
+              <td style="width:80px">
+                {{record.uploadImagePath===''?'--':'已上传'}}
+              </td>              
+              <!-- <td style="width:150px">
+                {{record.uploadExcelPath===''?'--':'已上传'}}
+              </td> -->
+               <td style="width:150px">
+                {{record.remake || '--'}}
+              </td> 
+              <!-- <td style="width:150px">
+                {{record.homeWorkNum || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.homeWorkPartment || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.homeWorkLocation || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.homeWorkProject || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.homeWorkType || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskFactors || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskDescription || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.firePreventionMeasures || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.emergencyMeasure || '--'}}
+              </td>             
+               <td style="width:150px">
+                {{record.riskAssessment_L || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskAssessment_E || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskAssessment_C || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskAssessment_D || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.riskLevel || '--'}}
+              </td> 
+               <td style="width:150px">
+                {{record.noteDate || '--'}}
+              </td>  -->
+              
+              <td style="width:160px">                         
+                {{record.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+              </td> 
+              <td style="width: 250px">
+                 <a href="javascript:;" 
+                  (click)="checkWorkOrder(record)">查看工单详情</a>
+                <a style="padding-left: 10px;" href="javascript:;" 
+                  (click)="importWorkOrder(record)">下载工单图片</a>
+                    <!-- <a href="javascript:;" 
+                  (click)="importWorkOrder1(record)">下载工单文件</a> -->
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteWorkOrders(record)">删除工单</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>
+     <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 1">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr> 
+              <td style="width: 50px">
+                    序号
+                </td>              
+              <td style="width: 150px">
+              上传时间
+              </td>             
+              <td style="width: 200px"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">
+             
+              <td style="width:110px">
+                {{i+1}}
+              </td>             
+              <td style="width:160px">                         
+                {{record.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+              </td> 
+              <td style="width: 250px">
+                <a href="javascript:;" 
+                  (click)="checkWorkOrder1(record)">编辑表单</a>              
+                <a href="javascript:;"  style="padding-left: 10px;" 
+                  (click)="importOnlineWorkOrder(record)">导出表单内容</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteWorkOrders1(record)">删除表单</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </div>
+  <createOrEditDeviceWorkOrderModal #createOrEditDeviceWorkOrderModal (modalSave)="getWorkOrders()">
+  </createOrEditDeviceWorkOrderModal> 
+   <createOrEditDeviceOnlineEditWorkOrderModal #createOrEditDeviceOnlineEditWorkOrderModal (modalSave)="getDeviceWorkOrders()">
+  </createOrEditDeviceOnlineEditWorkOrderModal>  
+ <p-dialog [header]="mapTitle" [(visible)]="displayMap" [style]="{ width: '1850px', height: '800px' }">
+    <div style="overflow: auto; height: 750px;">
+        <table class="custom-table" style="width: 100%; table-layout: fixed;">
+            <thead>
+                <tr>
+                    <th style="width: 150px;">动火安全作业票编号</th>
+                    <th style="width: 150px;">动火部位</th>
+                    <th style="width: 150px;">动火项目</th>
+                    <th style="width: 150px;">卡片编号</th>
+                    <th style="width: 150px;">电焊机编号</th>
+                    <th style="width: 150px;">动火人</th>
+                    <th style="width: 150px;">看火人</th>
+                    <th style="width: 150px;">配合人</th>
+                    <th style="width: 150px;">动火作业动态风险管控</th>                  
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 表格数据 -->
+                <tr *ngFor="let item of tableData">
+                    <td title="{{ item.homeWorkNum }}">{{ item.homeWorkNum }}</td>
+                    <td title="{{ item.homeWorkPartment }}">{{ item.homeWorkPartment }}</td>                   
+                    <td title="{{ item.homeWorkProject }}">{{ item.homeWorkProject }}</td>
+                    <td title="{{ item.cardNum }}">{{ item.cardNum }}</td>
+                    <td title="{{ item.deviceNum }}">{{ item.deviceNum }}</td>
+                    <td title="{{ item.workFirePeople }}">{{ item.workFirePeople }}</td>
+                    <td title="{{ item.lookFirePeople }}">{{ item.lookFirePeople }}</td>
+                    <td title="{{ item.cooperatingPeople }}">{{ item.cooperatingPeople }}</td>
+                    <td title="{{ item.homeWorkProjectCurrentState }}">{{ item.homeWorkProjectCurrentState }}</td>                  
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</p-dialog>
+ 
+</div>

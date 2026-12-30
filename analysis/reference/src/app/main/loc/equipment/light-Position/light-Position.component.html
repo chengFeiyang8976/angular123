@@ -1,0 +1,30 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal" (onShown)="onShown()"
+     aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content orig_tree">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>灯具位置</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <tabset #bottomTabs style="width: 100%;">
+                        <tab heading="设备位置标记">
+                            <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                 style="height:500px;background-color: #001a23;width: 100%;">
+                            </div>
+                        </tab>
+                    </tabset>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+              
+            </div>
+        </div>
+    </div>
+</div>

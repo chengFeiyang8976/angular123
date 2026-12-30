@@ -1,0 +1,132 @@
+<div class="analyze_center clearFloat"  [ngClass]="[highDefinition ? 'highDefinition' : '']">
+    <div class="ana_left fr">
+        <div class="ana_box">
+            <div #mapDivHis id="mapDivHis" ref="map" class="map" style="background-color:rgba(0, 36, 102, 0.3);">
+            </div>
+            <div id="popup" style="display: none;" class="ol-popup" [style.visibility]="showPopup? 'hidden': 'visible'">
+                <div id="popup-content" class="ol-popup-content"></div>
+                <div id="popup-close" class="ol-pyiopup-closer"></div>
+              </div>
+        </div>
+    </div>
+    <div class="ana_right fl">
+        <div class="dialog_detail_chen" *ngIf="g_customer">
+            <div>                               
+                <div class="mark_Top">
+                    <div class="mark_Top_left"
+                    [ngStyle]="{'background-size': 'contain', 'background-image': 'url(' + g_customer.iconUrl +')'}"></div>
+                 
+                    <div class="mark_top_right">
+                        <p><span>姓名</span><i>{{g_customer.personName}}</i></p>
+                        <p><span>身份</span><i>{{g_customer.identityType}}</i></p>
+                        <p><span>证件号码</span><i>{{g_customer.identityCardId}}</i></p>                       
+                        <p><span>目标区域</span><i>{{g_customer.accessAddr}}</i></p>
+                        <p><span>来访时间</span><i>{{g_customer.bindTime}}</i></p>
+                    </div>
+                </div>             
+            </div>
+            <div style="clear: both;"></div>
+            <div class="card_list">
+                <div class="card_header">
+                    <p>时间</p>
+                    <p>区域</p>
+                    <p>层数</p>
+                </div>
+                <div class="card_list_info">
+                    <p *ngFor="let item of g_customer.historyLocations; let i = index;">
+                        <span>{{item.historyTime}}</span>
+                        <span>{{item.area}}</span>
+                        <span>{{item.floor}}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="ana_tab fx_tab_list" style="display: none;">
+            <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">标签查询</a>
+        </div>
+        <div class="tab_box" style="display: none;">
+            <div class="sub1 sub2">
+                <p-dropdown *ngIf="currentTabIdx === 0" [style]="{'width': '100%'}" [options]="markers" [filter]="true" [virtualScroll]="true"
+                    itemSize="30" (onChange)="onChange($event)" [(ngModel)]="historyQuary.selectedMarker">
+                </p-dropdown>
+                <p-dropdown *ngIf="currentTabIdx === 1" [style]="{'width': '100%'}" [options]="aMaps" [virtualScroll]="true"
+                itemSize="30" (onChange)="onChange($event)" [(ngModel)]="historyQuary.selectedMap">
+                </p-dropdown>
+            </div>
+        </div>
+        <div class="date">
+            <div style="display: none;">
+                <p-calendar  *ngIf="historyQuary.selectedMarker"
+                [readonlyInput]="true"
+                [inline]="true"
+                [locale]="en"
+                [maxDate]="maxDate"
+                [disabledDates]="datesDisabled"
+                (onMonthChange)="onMonthChange($event)"
+                (onSelect)="onSelectDate($event)"
+                [(ngModel)]="historyQuary.selectDate">
+                <ng-template pTemplate="date" let-date>
+                    <span style="color: #81C784; font-size: 10px;font-weight: bold">{{date.day}}</span>
+                </ng-template>
+            </p-calendar>   
+            </div>
+                   
+            <div class="operate">
+                <div class="row" style="margin:15px 5px;">
+                    <span class="time-label">开始时间：</span>
+                    <p-calendar styleClass="calendar-time" [(ngModel)]="historyQuary.beginTime" [timeOnly]="true">
+                    </p-calendar>
+                </div>
+                <div class="row" style="margin:15px 5px;">
+                    <span class="time-label">结束时间：</span>
+                    <p-calendar styleClass="calendar-time" [(ngModel)]="historyQuary.endTime" [timeOnly]="true">
+                    </p-calendar>
+                </div>
+                <div class="row" style="margin:15px 0;" *ngIf="currentTabIdx === 0">
+                    <span class="time-label">播放速度：</span>
+                    <p-dropdown name="speed" [options]="aSpeed" [(ngModel)]="historyQuary.speed"></p-dropdown>
+                </div>
+                <div class="row" style="margin:15px 0;">
+                    <span class="time-label">{{currentTabIdx === 1 ? '姓名：' : '姓名和时间：'}}</span>
+                    <p-inputSwitch name="groupname" value="4" [(ngModel)]="selectedVlabelShows[1]"
+                        (onChange)="labelShowChange($event,2)"></p-inputSwitch>
+                </div>
+                <!-- 轨迹进度条 -->
+                <p-slider [(ngModel)]="sliderVal" [disabled]="!isPlaying" (onSlideEnd)="onSlideEnd($event)" (onChange)="onChangeSilder($event)"></p-slider>
+                <p class="slider-time">{{currentPlayTime}}</p>
+            </div>
+            <div class="select opera_btn">
+                <button type="button" [disabled]="isPlaying" class="btn btn-sm  btn-primary"
+                    (click)="generateRoute(historyQuary.selectedMarker.macaddr)">查询{{submitText[currentTabIdx]}}</button>
+                    <!-- <button type="button" [disabled]="isPlaying" class="btn btn-sm  btn-primary"
+                    (click)="exportMapAsImage(historyQuary.selectedMarker.macaddr)">轨迹导出</button> -->
+                <button type="button" [disabled]="isPlaying || isExitRoute" class="btn btn-sm  btn-primary blue"
+                    (click)="displayRoute()">动态显示</button>
+                <button type="button" *ngIf="isPlaying&&!isPause" class="btn btn-sm  btn-primary"
+                    (click)="pause()">暂停</button>
+                <button type="button" *ngIf="isPlaying&&isPause" class="btn btn-sm  btn-primary"
+                    (click)="play()">继续</button>
+                <button type="button" *ngIf="isPlaying" class="btn btn-sm  btn-primary blue"
+                    (click)="stop()">停止</button>
+            </div>
+            <div class="select opera_btn">
+                <button type="button" [disabled]="isPlaying" class="btn btn-sm  btn-primary"
+                    (click)="goBack()">返回首页</button>                   
+            </div>
+        </div>
+        <p-toast position="center" key="custom" (onClose)="onHideMapDialog()" [modal]="true">
+            <ng-template let-message pTemplate="message">
+                <h3 style="text-align: center;">{{message.summary}}</h3>
+                <div style="text-align: left">
+                    <!-- <i class="pi pi-info-circle" style="font-size: 3em"></i> -->
+                    <p>{{message.detail}}</p>
+                    <p>{{message.data}}</p>
+                </div>
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <button type="button" pButton (click)="onConfirm()" label="我知道啦!" class="ui-button-success"></button>
+                    </div>
+                </div>
+            </ng-template>
+        </p-toast>
+    </div>

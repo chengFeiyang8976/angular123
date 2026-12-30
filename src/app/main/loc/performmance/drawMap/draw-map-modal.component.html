@@ -1,0 +1,29 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{diaTitle}}</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <form *ngIf="active" #statisticInfoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                    <div class="row">
+                        <div #regionMapDiv ref="regionMap" id="regionMap" class="regionMap"
+                        style="height:500px;background-color: #001a23;width: 100%;">
+                    </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-sm  btn-primary"
+                            (click)="close()">{{l("Cancel")}}</button>
+                        <button type="submit" class="btn btn-sm  btn-primary blue"
+                             [buttonBusy]="saving"
+                            [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>确认</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

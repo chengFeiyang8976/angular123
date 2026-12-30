@@ -1,0 +1,144 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="top clearFloat chen-top">
+      <div class="left fl chen-left">
+        <p class="title">历史轨迹参数配置</p>
+        <div class="row chen-row">
+          <label class="col-3" for="DistanceLevel">轨迹断开距离门限（米）：</label>
+          <div class="col-4">
+            <input type="text" maxlength="32" id="DistanceLevel" [(ngModel)]="form_DistanceLevel.paraConfigValue" class="s-input" placeholder="轨迹断开距离门限" name="iP1" />
+          </div>
+          <div class="col-5">
+            <span>建议范围：蓝牙100m-500m 超宽带10m-100m</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="TimeLevel">轨迹断开时间门限（秒）：</label>
+          <div class="col-4">
+            <input type="text" maxlength="32" id="TimeLevel" [(ngModel)]="form_TimeLevel.paraConfigValue" class="s-input" placeholder="轨迹断开距离门限" name="iP1" />
+          </div>
+          <div class="col-5">
+            <span>建议范围：10秒-60秒</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="AStarIsOpen">A星算法是否开启：</label>
+          <div class="col-4">
+            <nz-switch name="AStarIsOpen" [(ngModel)]="aStarFlag" (ngModelChange)="switchChangeFlag1($event)" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+          </div>
+          <div class="col-5">
+            <span>开启并配置对应黑白图后可使定位效果避免穿模</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="KaermanIsOpen">卡尔曼滤波算法是否开启：</label>
+          <div class="col-4">
+            <nz-switch name="KaermanIsOpen" [(ngModel)]="kaermanFlag" (ngModelChange)="switchChangeFlag2($event)" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+          </div>
+          <div class="col-5">
+            <span>开启后可使历史轨迹毛刺减少</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="KaermanPointNumber">卡尔曼滤波参考点位个数：</label>
+          <div class="col-4">
+            <select class="s-input" [(ngModel)]="kaermanPointNumber" name="KaermanPointNumber" id="KaermanPointNumber"
+                                            (ngModelChange)="selectNumberType($event, 'KaermanPointNumber')">
+              <option value="2">2个点位</option>
+              <option value="5">5个点位</option>
+              <option value="7">7个点位</option>
+            </select>
+          </div>
+          <div class="col-5">
+            <span>蓝牙建议个数为2，超宽带建议5或7</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="linearSmoothIsOpen">是否开启拟合平滑：</label>
+          <div class="col-4">
+            <nz-switch name="linearSmoothIsOpen" [(ngModel)]="linearSmoothFlag" (ngModelChange)="switchChangeFlag3($event)" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+          </div>
+          <div class="col-5">
+            <span>开启后可使历史轨迹毛刺减少</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="linearSmoothNumber">拟合平滑参考点位个数：</label>
+          <div class="col-4">
+            <select class="s-input" [(ngModel)]="linearSmoothNumber" name="linearSmoothNumber" id="linearSmoothNumber"
+            (ngModelChange)="selectNumberType($event, 'linearSmoothNumber')">
+              <option value="2">2个点位</option>
+              <option value="5">5个点位</option>
+              <option value="7">7个点位</option>
+            </select>
+          </div>
+          <div class="col-5">
+            <span>蓝牙建议个数为2，超宽带建议5或7</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="GridSize">黑白图基础宫格大小(米)：</label>
+          <div class="col-4">
+            <input type="text" maxlength="32" id="GridSize" [(ngModel)]="form_GridSize.paraConfigValue" class="s-input" placeholder="黑白图基础宫格大小" name="iP1" />
+          </div>
+          <div class="col-5">
+            <span>距离和像素转换后，最小值为10像素</span>
+          </div>
+        </div>
+        <div class="chen-btn">
+          <button type="button" class="btn btn-sm  btn-primary blue" (click)="btnClick1()" ><i class="fa fa-save"></i>
+            <span>保存</span></button>
+        </div>
+
+      </div>
+      <div class="left fl chen-right">
+        <p class="title">系统参数配置</p>
+
+        <div class="row chen-row">
+          <label class="col-3" for="title">定位系统标题：</label>
+          <div class="col-4">
+            <input type="text" maxlength="32" id="title" [(ngModel)]="form_title.paraConfigValue" class="s-input" placeholder="标题" name="iP1" />
+          </div>
+          <div class="col-5">
+            <span>字数不要超过15个字符</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="UseTimeFlag">使用时间限制是否开启：</label>
+          <div class="col-4">
+            <nz-switch name="UseTimeFlag" [(ngModel)]="userTimeFlag" (ngModelChange)="switchChangeFlag($event)" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+          </div>
+          <div class="col-5">
+            <span>开启后在指定时间后系统不可登录</span>
+          </div>
+        </div>
+
+        <div class="row chen-row">
+          <label class="col-3" for="UseTime">系统使用授权时间（天）：</label>
+          <div class="col-4">
+            <input type="text" maxlength="32"  [(ngModel)]="form_UseTime.paraConfigValue" id="UseTime" class="s-input" placeholder="系统使用授权时间" name="iP1" />
+          </div>
+          <div class="col-5">
+            <span>系统使用时间限制开启后方可生效</span>
+          </div>
+        </div>
+
+
+        <div class="chen-btn">
+          <button type="button" class="btn btn-sm  btn-primary blue" (click)="btnClick()"><i class="fa fa-save"></i>
+            <span>保存</span></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

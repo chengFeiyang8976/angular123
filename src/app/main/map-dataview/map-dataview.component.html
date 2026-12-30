@@ -1,0 +1,777 @@
+<div class="kt-grid__item kt-grid__item--fluid home_main" [ngClass]="[highDefinition ? 'highDefinition' : '']">
+    <div id="tooltip-view" class="cesium-popup">     
+        <div class="cesium-popup-background" style="padding: 1px 0;">
+            <div id="tooltip-content" class="cesium-popup-content cesium-popup-color"></div>
+        </div>
+        <div class="cesium-popup-tip-container">
+            <div class="cesium-popup-tip  cesium-popup-background"></div>
+        </div>
+    </div>
+    <div class="row map_main">
+        <div style="width: 100%; height: 100%;">
+            <!-- 地图 -->          
+            <div style="width: 100%; height: 100%;position: relative;">
+                <div #mapDiv id="container" class="map"></div>
+              </div>
+              <div id="popup" class="ol-popup">
+                 <div id="popup-content"></div>
+            </div>
+        </div>
+        <!-- <div style="margin-top: 0px;" class="content clear_fix"> -->
+        <div style="margin-top: 60px;" class="content clear_fix">
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_left']" (click)="toOpen('left_menu_close')"
+               [nzType]="left_menu_close ? 'caret-right' : 'caret-left'" nzTheme="outline"></i>
+            <div [ngClass]="['tab', 'left_tab', left_menu_close ? 'left_tab_close' : '']">
+                <!-- first modify -->
+                <!-- <div class="down" *ngIf="dataView==false">
+                    <perfect-scrollbar class="tree" style="width: 95%;">
+                      <p-tree [value]="markerTreeData" [filter]="true"  [loading]="origainalLoading" [contextMenu]="cm" (onNodeExpand)="onNodeExpand($event)"
+                        (onNodeCollapse)="onNodeCollapse($event)"  filterPlaceholder="请输入标签名称" [style]="{'background-color':'rgba(0, 15, 42,0.5)','color':'white','height':'790px','margin':'1em 0 1em 0'}">
+                        <ng-template let-node pTemplate="default">
+                           
+                          <div class="treeMember" (contextmenu)="contextMenu($event, node)">
+                            <div>
+                              <span [ngStyle]="{'color': node.data.memberDianliang ? '#00FFFF' : '#C0C0C0'}">
+                                {{node.label}}
+                              </span>
+                              <small *ngIf="node.leaf" style="font-size: .82em; opacity: .5;">
+                                <i *ngIf="node.data.memberDianliang" class="fa fa-eye original-icon" aria-hidden="true" [ngStyle]="{'color': showYanKong(node) ? 'red' : ''}"></i>
+                                <i *ngIf="node.data.memberDianliang" [ngClass]="setPowerStyle(node.data.memberDianliang)" aria-hidden="true" style="font-size: 1.6rem; vertical-align: middle;"></i>
+                                <i *ngIf="node.data.memberSleeping" class="iconfont icon-biaoqian-shuimian-28" aria-hidden="true" style="font-size: 20px; vertical-align: middle;margin-left: 5px;font-weight: 800;
+                                color: red;"></i>
+                              </small>
+                            </div>
+                          </div>
+                        </ng-template>
+                      </p-tree>
+                    </perfect-scrollbar>
+                </div> -->
+                <!-- second modify -->
+                <!-- 今日告警 -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">                   
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">今日告警</span>
+                        </p>
+                        <span class="title_pip">{{alarmSumTypeCount}}</span>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="circle_main" *ngFor="let item of alarmTypeInfoList; let index">
+                            <nz-progress (mouseenter)="handleClickProhress(item, true)"
+                                         (mouseleave)="handleClickProhress(item, false)" [nzFormat]="formatCircle"
+                                         nzStrokeLinecap="square" [nzStrokeColor]="item.color"
+                                         nzStrokeWidth="12" [nzPercent]="item.labelCount" nzType="circle"
+                                         [nzWidth]="60">
+                            </nz-progress>
+                            <p class="circle_title">{{item.label}}</p>                           
+                        </div>
+                    </div>
+                </div> -->
+                <div class="tab_content1" *ngIf="dataView==true">                   
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">告警数据</span>
+                        </p>
+                        <span class="title_pip">{{alarmSumTypeCount}}</span>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="circle_main" *ngFor="let item of alarmTypeInfoList; let index">
+                            <nz-progress *ngIf="!highDefinition" (mouseenter)="handleClickProhress(item, true)"
+                                        (click)="handleSingleClickProhress(item)"
+                                         (mouseleave)="handleClickProhress(item, false)" [nzFormat]="formatCircle"
+                                         nzStrokeLinecap="square" [nzStrokeColor]="item.color"
+                                         nzStrokeWidth="12" [nzPercent]="item.labelCount" nzType="circle"
+                                         [nzWidth]="70">
+                            </nz-progress>
+                            <nz-progress *ngIf="highDefinition" (mouseenter)="handleClickProhress(item, true)"
+                            (click)="handleSingleClickProhress(item)"
+                             (mouseleave)="handleClickProhress(item, false)" [nzFormat]="formatCircle"
+                             nzStrokeLinecap="square" [nzStrokeColor]="item.color"
+                             nzStrokeWidth="16" [nzPercent]="item.labelCount" nzType="circle"
+                             [nzWidth]="140">
+                </nz-progress>
+                            <p class="circle_title">{{item.label}}</p>                            
+                        </div>
+                    </div>
+                </div>
+                <div class="tab_content1 tab_content_bg" style="margin-top: 10px;height: 240px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">历史告警</span>
+                        </p>
+                        <!-- <i class="enlargeImage" (click)="showMergVideo9()"></i> -->
+                    </div>
+                    <div id="videoBox9" class="normal-canvas">                       
+                        <!-- <canvas id="videoCanvas9" (dblclick)="showMergVideo9()" width="640px !important" height="480px !important"></canvas>   -->
+                        <span *ngIf="displayModal9" (click)="onHide9()" class="large-close">关闭</span>
+                        <iframe id="myIframe"  (dblclick)="showMergVideo9()" src=""></iframe>
+                    </div>
+                </div> 
+                <div class="tab_content1 tab_content_bg1" style="margin-top: 10px;height: 425px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">告警记录</span>
+                        </p>                        
+                    </div>
+                    <div class="tab_content_main  alarm_list_info">
+                        <ul>
+                            <li *ngFor="let item of alarmHistoryInfo_filter">
+                                <div class="alarm_info">
+                                    <i class="people_card_alarm{{item.alarmHistory.alarmType}}"></i>
+                                    <div class="alarm_time">
+                                        <p>告警时间：{{item.alarmHistory.generateTime | momentFormat:'HH:mm:ss'}}</p>
+                                        <i (click)="checkHistoryVideo(item.alarmHistory.id,item.alarmHistory.generateTime)" class="video_playback"></i>
+                                        <i class="deal_alarm" *ngIf="!item.alarmHistory.isDeal" (click)="onShowalarmDeal(item.alarmHistory.id)"></i>                                       
+                                    </div>
+                                    <div class="alarm_type_people">
+                                        <p>告警类型：{{alarmType[item.alarmHistory.alarmType]}}</p>
+                                        <p>告警人员：{{item.alarmHistory.relateInfo}}</p>
+                                    </div>
+                                    <div class="alarm_address">
+                                        <p *ngIf="item.alarmHistory.alarmType!=2 && item.alarmHistory.alarmType!=4">目标地点：{{targetLocation(item.alarmHistory)}}</p>
+                                        <p *ngIf="item.alarmHistory.alarmType==2 || item.alarmHistory.alarmType==4">目标地点：无</p>
+                                        <p>告警地点：{{item.alarmHistory.name}}</p>
+                                    </div>
+                                    <i *ngIf="item.alarmHistory.isDeal" class="processed"></i>
+                                </div>                                
+                            </li>
+                        </ul>
+                    </div>
+                </div> 
+                 <!-- first modify -->
+                <!-- 告警记录 -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">                   
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">告警记录</span>
+                        </p>                       
+                    </div>
+                    <div class="tab_content_main">
+                        <ul style="height: 300px;
+                 background-color: rgba(0, 15, 42,0.5);    width: 352px;
+     margin-top: 10px;overflow: auto;padding-top: 10px; border-radius: 10px;">
+                    <li style="font-size: 15px;
+                    color: white;
+                    padding: 5px 0 5px 15px;" *ngFor="let item of historyInfo">{{item}}</li>                   
+                 </ul>
+                    </div>
+                </div> -->
+                <!-- second modify -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-baojingzhiwen"></i>
+                            <span class="title_text">当日报警统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="AlarmChartOption" (chartInit)="onChartInit($event, 6)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- second modify -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-baojingzhiwen"></i>
+                            <span class="title_text">近30天报警数量变化趋势图</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="lAlarmChartOptions" (chartInit)="onChartInit($event, 7)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div> -->
+                 <!-- first modify -->
+                <!-- 近30天院区人数变化趋势图 -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-linechart"></i>
+                            <span class="title_text">近30天院区人数变化趋势图</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="lineChartOptions" (chartInit)="onChartInit($event, 3)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- 区域统计 -->
+                <!-- <div class="tab_content" style="margin-bottom: 8px" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-zhuzhuangtu"></i>
+                            <span class="title_text">区域统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="pie_chart">
+                            <div echarts [options]="ePieChartOptions" (chartInit)="onChartInit($event, 1)"
+                                 class="home_p"></div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- 部门统计 -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-zuzhi"></i>
+                            <span class="title_text">部门统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div echarts [options]="ePieChartOptions" (chartInit)="onChartInit($event, 4)"
+                             class="home_p"></div>
+                    </div>
+                </div> -->
+                <!-- 统计列表 -->
+                <!-- <div class="tab_content" *ngIf="!FaceRecognition&&dataView==true">                   
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-likaiim"></i>
+                            <span class="title_text">统计列表</span>
+                        </p>
+                        <span class="title_pip">人员卡充电提醒：{{otherInfo ? otherInfo['ElectricCount'] : 0 }}人</span>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="static_main">
+                            <div class="static_head">
+                                <span>区域名称</span>
+                                <span>在线/上限人数</span>
+                                <span>超员</span>
+                            </div>
+                            <ng-container *ngIf="aOverFlowPerson.length > 0">
+                                <div class="static_li" *ngFor="let item of aOverFlowPerson; let i = index;">
+                                    <span>{{item.label}}</span>
+                                    <span>{{item.onlineCount}}/{{item.highLimitCount}}</span>
+                                    <span>{{item.overflowCount}}</span>
+                                </div>
+                            </ng-container>
+                            <ng-container *ngIf="aOverFlowPerson.length === 0">
+                                <span class="static_null">暂无数据</span>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- 二道门人员数据展示 -->
+                <!-- <div class="tab_content" *ngIf="FaceRecognition&&dataView==true">                   
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-likaiim"></i>
+                            <span class="title_text">二道门人员数据展示</span>
+                        </p>                       
+                    </div>
+                    <div class="tab_content_main">   
+                        <div class="static_main">
+                            <div class="static_head">
+                                <span>识别总人数</span>
+                                <span>陌生人数量</span>
+                                <span>车辆数量</span>
+                            </div>
+                            <ng-container>
+                                <div class="static_li">
+                                    <span>{{FaceRecognitionSumNum}}</span>
+                                    <span>{{FaceRecognitionStrangerbabyNum}}</span>
+                                    <span>{{FaceRecognitionCarNum}}</span>
+                                </div>
+                            </ng-container>                          
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <div [ngClass]="['tab', 'right_tab', right_menu_close ? 'right_tab_close' : '']">
+            <perfect-scrollbar>
+
+                <div class="tab_content1 tab_content_bg2" style="margin-top: 10px;height: 230px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">人员统计</span>
+                        </p>                        
+                    </div>
+                    <div class="courtPeople">
+                        <div class="sumPeople">
+                            <p>{{TodayCurrentCustomer.todayOnlineSumCount}}</p>
+                            <p><i></i><span>总人数</span></p>
+                        </div>
+                        <div class="realDataPeople">
+                            <p>{{TodayCurrentCustomer.todayCurrentOnlineCount}}</p>
+                            <p><i></i><span>实时人数</span></p>
+                        </div>
+                        <div class="offLinePeople">
+                            <p>{{TodayCurrentCustomer.todayOutlineCount}}</p>
+                            <p><i></i><span>离院人数</span></p>
+                        </div>
+                        <div class="alarmPeople">
+                            <p>{{TodayCurrentCustomer.todayAlarmCount}}</p>
+                            <p><i></i><span>报警人数</span></p>
+                        </div>
+                    </div>
+                </div> 
+
+
+
+
+                <div class="tab_content1 tab_content_bg3" style="margin-top: 10px;height: 240px;">
+                    <div class="rtsp_select_container">                        
+                        <ul class="rtsp_select" (click)="handleRtspSelect()">
+                            <li>{{shengxiangtouName}}</li>
+                        </ul>
+                        <ul *ngIf="showRtspSelect" class="rtsp_list">
+                            <li *ngFor="let item of monitors; let i = index;" [title]="item.label"
+                                (click)="selectMonitor(item,i)"> {{item.label}}                               
+                            </li>
+                        </ul>                       
+                    </div>
+                    <!-- <a *ngIf="!isInstallServer;else installServer;" class="monitor_text"
+                       [href]="!isMac ? ffmpegPlugAddress : 'javascript:;'">{{isMac ? '插件目前只支持Windows系统' : '点击下载插件'}}</a>
+                    <ng-template #installServer>                      
+                    </ng-template>                     -->
+                    <div id="videoBox" class="normal-canvas">  
+                        <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas" (dblclick)="showMergVideo()" width="640px !important" height="480px !important"></canvas>  
+                        <span *ngIf="displayModal" (click)="onHide()" class="large-close">关闭</span>
+                        <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real" src=""></iframe>
+                    </div>
+                </div> 
+                <div class="tab_content1 tab_content_bg4" style="margin-top: 10px;height: 480px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-gongzhong"></i>
+                            <span class="title_text">区域统计</span>
+                        </p>                        
+                    </div>
+                    <div class="tab_content_areaStastics">
+                       <dl class="areaStastics">
+                        <dt>
+                            <p>楼层</p>
+                            <p>区域</p>
+                            <p>访客人数</p>
+                        </dt>
+                        <dd>
+                            <ul>
+                                <li *ngFor="let item of statisticsList; let i = index;">
+                                    <p>{{item.floorInfo}}</p>
+                                    <p>{{item.name}}</p>
+                                    <p>{{item.value}}</p>
+                                </li>                               
+                            </ul>
+                        </dd>
+                       </dl>
+                       
+                    </div>
+                </div> 
+
+                 <!-- Second modify -->
+                <!-- <div class="tab_content" style="margin-top: 10px;height: 280px;">
+                    <div class="rtsp_select_container">                        
+                        <ul class="rtsp_select" (click)="handleRtspSelect()">
+                            <li>{{shengxiangtouName}}</li>
+                        </ul>
+                        <ul *ngIf="showRtspSelect" class="rtsp_list">
+                            <li *ngFor="let item of monitors; let i = index;" [title]="item.label"
+                                (click)="selectMonitor(item,i)"> {{item.label}}                               
+                            </li>
+                        </ul>                       
+                    </div>
+                    <a *ngIf="!isInstallServer;else installServer;" class="monitor_text"
+                       [href]="!isMac ? ffmpegPlugAddress : 'javascript:;'">{{isMac ? '插件目前只支持Windows系统' : '点击下载插件'}}</a>
+                    <ng-template #installServer>                      
+                    </ng-template>                    
+                    <div id="videoBox" class="normal-canvas">                       
+                        <canvas id="videoCanvas" (dblclick)="showMergVideo()" width="350px !important" height="240px !important"></canvas>
+                        <span *ngIf="displayModal" (click)="onHide()" class="large-close">关闭</span>
+                    </div>
+                </div>  -->
+                <!-- Second modify -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-baojingzhiwen"></i>
+                            <span class="title_text">访客实时数据</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="pie_chart">
+                            <div echarts [options]="ePieChartOptions" (chartInit)="onChartInit($event, 1)"
+                                 class="home_p" style="max-height: 180px;"></div>
+                        </div>
+                    </div>
+                </div> -->
+                 <!-- first modify -->
+                <!-- 访客变化趋势 -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-linechart"></i>
+                            <span class="title_text">近30天访客人数变化趋势图</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="lineChartOptions" (chartInit)="onChartInit($event, 3)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div> -->
+                 <!-- Second modify -->
+                <!-- <div class="tab_content historyAlarmList" *ngIf="dataView==true">               
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-zhuzhuangtu"></i>
+                            <span class="title_text">今日报警记录</span>
+                        </p>
+                    </div>
+                     <ul>
+                        <li class="li_title">
+                            <p>报警时间</p>
+                            <p>报警类型</p>
+                            <p>报警人员</p>
+                            <p>操作</p>
+                        </li>                       
+                        <li class="li_content" *ngFor="let item of historyInfo">
+                            <p>{{item.generateTime | momentFormat:'HH:mm:ss'}}</p>
+                            <p>{{alarmType[item.alarmType]}}</p>
+                            <p>{{item.relateInfo}}</p>
+                            <p *ngIf="item.alarmType!=2 && item.alarmType!=4" (click)="checkVideo(item)">查看监控</p>
+                        </li>                   
+                     </ul>
+                </div> -->
+                 <!-- first modify -->
+                 <!-- 区域统计 -->
+                <!-- <div class="tab_content" style="margin-bottom: 20px;margin-top: 20px;" *ngIf="dataView==false">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-zhuzhuangtu"></i>
+                            <span class="title_text">区域统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="pie_chart">
+                            <div echarts [options]="ePieChartOptions" (chartInit)="onChartInit($event, 1)"
+                                 class="home_p" style="max-height: 120px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div width="400" header="车间列表" class="lightAlarmInfos tab_content" *ngIf="dataView==false">               
+                <div class="title_tf clear_fix">
+                    <p class="tf_left">
+                        <i class="iconfont icon-zhuzhuangtu"></i>
+                        <span class="title_text">历史报警记录</span>
+                    </p>
+                </div>
+                 <ul style="height: 300px;
+                 background-color: rgba(0, 15, 42,0.5);    width: 352px;
+     margin-top: 10px;overflow: auto;padding-top: 10px; border-radius: 10px;">
+                    <li style="font-size: 15px;
+                    color: white;
+                    padding: 5px 0 5px 15px;" *ngFor="let item of historyInfo">{{item}}</li>                   
+                 </ul>
+                </div>   -->
+                <!-- <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-jinggao1"></i>
+                            <span class="title_text">当日巡检统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="pie_chart">
+                            <div echarts [options]="AtChartOption" (chartInit)="onChartInit($event, 5)"
+                                 class="home_p"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab_content" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-baojingzhiwen"></i>
+                            <span class="title_text">当日报警统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="AlarmChartOption" (chartInit)="onChartInit($event, 6)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab_content max_h_45" *ngIf="dataView==true">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <i class="iconfont icon-baojingzhiwen"></i>
+                            <span class="title_text">近30天报警数量变化趋势图</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="lAlarmChartOptions" (chartInit)="onChartInit($event, 7)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div>  -->
+            </perfect-scrollbar>                
+            </div>
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_right']" (click)="toOpen('right_menu_close')"
+               [nzType]="right_menu_close ? 'caret-left' : 'caret-right'" nzTheme="outline"></i>
+        </div>
+       
+        <ul style="margin-top: 44px;" class="model_operate" [ngClass]="['model_operate', right_menu_close ? 'tab_close' : '']">
+            <li *ngFor="let item of modelOperates; let i = index;" [title]="item.title"
+                (click)="handleClickMenu(item, i)" [ngClass]="{'active': item.checked}">              
+                <!-- <i [ngClass]="['pi', 'pi-' + item.icon]" style="font-size: 1.5em; line-height: 40px;color: #7FFF00;"></i> -->
+                <i [ngClass]="[item.icon]" style="font-size: 1.5em; line-height: 40px;color: #7FFF00;"></i>
+            </li>
+        </ul>
+
+        <div class="model_list_info">           
+            <p-dropdown [showClear]="true" (onChange)="ngModelModelDropDownListSelect($event)" [options]="model_listinfos"  [(ngModel)]="currentSelcetModelInfo"
+            [virtualScroll]="true" itemSize="30" [filter]="true" optionLabel="label">
+          </p-dropdown>          
+        </div>
+         <!-- <div class="model_list_link_info" style="position: fixed;
+    top: 94px;
+    left: 425px;
+    z-index: 9999;">           
+            <p-dropdown [showClear]="true" (onChange)="ngModelModelDropDownlinkListSelect($event)" [options]="model_linklistinfos"  [(ngModel)]="currentSelcetlinkInfo"
+            [virtualScroll]="true" itemSize="30" [filter]="true" optionLabel="label">
+          </p-dropdown>          
+        </div> -->
+        <!-- <div style="margin-top: 100px;" class="footer_tool clearfix" [ngClass]="[bottom_menu_close ? 'bottom_menu_close1' : 'bottom_menu_open1']">      -->
+            <div style="margin-top: 100px;" class="footer_tool clearfix" [ngClass]="[bottom_menu_close ? 'bottom_menu_close1' : 'bottom_menu_close1']">        
+            <div class="f_tool_maps">
+                <i class="tool_left" nz-icon nzType="caret-left" (click)="mapScroll('l')" nzTheme="outline"></i>
+                <div class="f_tool_check">
+                    <div #footMapList class="model_switch_main">
+                        <nz-radio-group class="tool_radio_main" nzButtonStyle="solid" [(ngModel)]="currentSelectedModel" name="currentSelectedModel" id="currentSelectedModel"
+                                        (ngModelChange)="ngModelMapSelect($event)">
+                            <ng-container *ngFor="let item of aTile_list">
+                                <label *ngIf="item.show" nz-radio-button [nzValue]="item.id">{{item.label}}</label>
+                            </ng-container>
+                        </nz-radio-group>
+                    </div>
+                </div>
+                <i class="tool_right" nz-icon nzType="caret-right" (click)="mapScroll('r')" nzTheme="outline"></i>
+            </div>           
+        </div>
+        
+        <!-- <div style="margin-top: 45px;" class="footer_tool clearfix chen-ModelName" [ngClass]="[bottom_menu_close ? 'bottom_menu_close2' : 'bottom_menu_open2']"> -->
+            <div style="margin-top: 45px;" class="footer_tool clearfix chen-ModelName" [ngClass]="[bottom_menu_close ? 'bottom_menu_close2' : 'bottom_menu_close2']">
+            <div class="f_tool_check">
+                <div #footMapList class="model_switch_main">
+                    <nz-radio-group class="tool_radio_main" nzButtonStyle="solid" [(ngModel)]="selectMap">                                   
+                        <label nz-radio-button  [nzValue]="1">{{currentSelectedModelName}}</label>
+                    </nz-radio-group>
+                </div>
+            </div>
+        </div>
+
+        <div style="left: 48%;" class="footer_tool_chen clearfix"> 
+            <div class="footer_header" [ngClass]="[bottom_menu_close ? 'bottom_btn_close' : 'bottom_btn_open']">
+                <div class="footer_tool_btn">
+                    <i class="footer_tool_btn_check" (click)="switchCustomerMode(0)">所有访客</i>
+                    <i (click)="switchCustomerMode(1)">重点人员</i>
+                    <i (click)="switchCustomerMode(2)">报警人员</i>
+                </div>
+                <div class="footer_tool_search">
+                    <input type="text" id="customerFilter" maxlength="32" class="s-input" [(ngModel)]="customerFilter" name="customerFilter"
+                        placeholder="" (ngModelChange)="changeInputValue($event,'customerFilter')" />
+                        <i (click)="changeInputValue($event,'customerFilter')"></i>
+                </div>
+            </div>  
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_down']" (click)="toOpen('bottom_menu_close')"
+            [nzType]="bottom_menu_close ? 'caret-up' : 'caret-down'" nzTheme="outline"></i>       
+            <div class="f_tool_mark" [ngClass]="[bottom_menu_close ? 'bottom_menu_close' : 'bottom_menu_open']">
+                <!-- <i class="tool_left" nz-icon nzType="caret-left" (click)="mapScroll('l')" nzTheme="outline"></i> -->
+                <ul>
+                    <li class="footer_mark_chen clearfix person_chen" *ngFor="let item of g_customerList; let i = index;"  [ngClass]="[item.bindTime]" (click)="setMarkFocus1(item)">
+                        <div class="dialog_detail_chen">
+                            <div>                               
+                                <div class="mark_Top">
+                                    <div class="mark_Top_left"
+                                    [ngStyle]="{'background-size': 'contain', 'background-image': 'url(' + item.iconUrl +')'}"></div>
+                                 
+                                    <div class="mark_top_right">
+                                        <p>{{item.personName}}</p>
+                                        <p>身份：{{item.identityType}}</p>
+                                    </div>
+                                </div>
+                                <div class="mark_info_list">
+                                    <p>证件号码：{{item.identityCardId}}</p>
+                                    <p>来访时间：{{item.bindTime}}</p>
+                                    <p style="width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;">目标区域：{{item.accessAddr}}</p>
+                                </div>
+                              
+                                <i [ngClass]="[item.isBlack ? 'mark_logo_black' : 'mark_logo']">
+                                    <!-- <p *ngIf="item.isBlack">重点</p> -->
+                                </i>
+                                <i [ngClass]="[item.isAlarm ? 'mark_logo_isAlarm' : 'mark_logo']">
+                                    <!-- <p *ngIf="item.isBlack">重点</p> -->
+                                </i>
+                                <div class="showHistoryTrace">
+                                    <i class="trace" title="查看轨迹" *ngIf="isHaveTrace(item)" (click)="showHistoryTrace(item)"></i>
+                                    <i class="focus" title="严控目标" *ngIf="isOnline(item)" (click)="setMarkFocus(item)"></i>
+                                    <i class="fourCamera" title="摄像头显示" *ngIf="isOnline(item)" (click)="setShowFourCamera(item)"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- <li class="footer_mark_chen clearfix person_chen">
+                        <div class="dialog_detail_chen">
+                            <div>                               
+                                <div class="mark_Top">
+                                    <div class="mark_Top_left"
+                                    [ngStyle]="{'background-size': 'contain', 'background-image': 'url(../../../assets/images/dataview/a9dd7012-a740-4e14-b677-3640b7667ff3.jpg)'}"></div>
+                                 
+                                    <div class="mark_top_right">
+                                        <p>彭杰</p>
+                                        <p>身份：旁听</p>
+                                    </div>
+                                </div>
+                                <div class="mark_info_list">
+                                    <p>证件号码：410425199701240012</p>
+                                    <p>来访时间：2024-04-28 11:22:33</p>
+                                    <p>目标区域：本部第十一调解室</p>
+                                </div>
+                                <i class="mark_logo"></i>
+                            </div>
+                        </div>
+                    </li> -->
+                </ul>
+                <!-- <i class="tool_right" nz-icon nzType="caret-right" (click)="mapScroll('r')" nzTheme="outline"></i> -->
+            </div>           
+        </div>
+
+        <!-- <div class="footer_info clearfix">           
+            <p>{{CopyrightChen}}</p>
+        </div> -->
+        <!-- 摄像头弹窗 -->
+        <div id="dialog_video" class="dialog_video normal_dialog_video">
+            <div class="dialog_video_header">
+                <p>{{videoHead}}</p>
+                <span (click)="onHideVideo()" id="dialog_video_close" class="large-close">关闭</span>
+            </div>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real1" src=""  class="videoCanvas1"  width="1280px !important" height="960px !important"></iframe>
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas1" class="videoCanvas1" width="1280px !important" height="960px !important"></canvas>  
+        </div> 
+        <div id="dialog_video2" class="dialog_video2 normal_dialog_video2">
+            <div class="dialog_video_header2">
+                <p>{{videoHead2}}</p>
+                <span (click)="onHideVideo2()" id="dialog_video_close2" class="large-close">关闭</span>
+            </div>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real2" src=""  class="videoCanvas2"  width="1280px !important" height="960px !important"></iframe>
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas2" class="videoCanvas2" width="1280px !important" height="960px !important"></canvas>  
+        </div> 
+        <div id="dialog_video3" class="dialog_video3 normal_dialog_video3">
+            <div class="dialog_video_header3">
+                <p>{{videoHead3}}</p>
+                <span (click)="onHideVideo3()" id="dialog_video_close3" class="large-close">关闭</span>
+            </div>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real3" src=""  class="videoCanvas3" width="1280px !important" height="960px !important"></iframe>
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas3" class="videoCanvas3" width="1280px !important" height="960px !important"></canvas>  
+        </div> 
+        <div id="dialog_video4" class="dialog_video4 normal_dialog_video4">
+            <div class="dialog_video_header4">
+                <p>{{videoHead4}}</p>
+                <span (click)="onHideVideo4()" id="dialog_video_close4" class="large-close">关闭</span>
+            </div>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real4" class="videoCanvas4"  src="" width="1280px !important" height="960px !important"></iframe>
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas4" class="videoCanvas4" width="1280px !important" height="960px !important"></canvas>  
+        </div> 
+
+        <div id="dialog_video_NearFourVideo" class="dialog_video_NearFourVideo normal_dialog_NearFourVideo">
+            <div class="dialog_NearFourVideo_header">
+                <p>实时视频</p>
+                <span (click)="onHideNearFourVideo()" id="dialog_NearFourVideo_close" class="large-close">关闭</span>
+            </div>
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas5" class="videoCanvas5" width="647px !important" height="480px !important"></canvas>  
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas6" class="videoCanvas6" width="647px !important" height="480px !important"></canvas> 
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas7" class="videoCanvas7" width="647px !important" height="480px !important"></canvas> 
+            <canvas *ngIf="is_use_yushi_cameraCode==false" id="videoCanvas8" class="videoCanvas8" width="647px !important" height="480px !important"></canvas> 
+
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real5" class="videoCanvas5" src=""></iframe>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real6" class="videoCanvas6" src=""></iframe>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real7" class="videoCanvas7" src=""></iframe>
+            <iframe *ngIf="is_use_yushi_cameraCode==true" id="myIframe_real8" class="videoCanvas8" src=""></iframe>
+        </div> 
+
+        <div id="alarmDeal" class="dialog_alarmDeal normal_dialog_alarmDeal">
+            <div class="dialog_alarmDeal_header">
+                <p>报警处理</p>
+                <span (click)="onHidealarmDeal()" id="dialog_alarmDeal_close" class="large-close">关闭</span>
+            </div>
+            <div class="dialog_alarmDeal_content">
+                <div class="dealDetail">
+                    <p>处理描述</p>
+                    <textarea cols="50" rows="4" id="alarmDealDetail" placeholder="请输入" class="s-input"
+                    [(ngModel)]="alarmDealDetail" name="alarmDealDetail"></textarea>
+                </div>
+                <div class="dealPerson">
+                    <p>处理人员</p>
+                    <input type="text" id="alarmDealPeople" placeholder="请输入" class="s-input"
+                    [(ngModel)]="alarmDealPeople" name="alarmDealPeople" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm  btn-primary"
+                      (click)="onHidealarmDeal()">取消</button>
+                    <button type="submit"   class="btn btn-sm  btn-primary blue" (click)="onSaveAlarmDeal()">
+                      <i class="fa fa-save"></i>
+                      <span>保存</span>
+                    </button>
+                  </div>
+            </div>  
+        </div> 
+
+    </div>
+    <p-dialog width="300" header="需充电人员" [(visible)]="displayElectronModel">
+        {{electronTemp}}
+    </p-dialog>
+   
+   
+    <p-dialog width="500" height="500" header="组织机构" [(visible)]="displayOriMarker">
+        <div style="width: 100%;height: 100%;"> 
+            <div id="container1" style="width: 100%;height: 100%;"></div>
+        </div>
+    </p-dialog>
+    <p-dialog [header]="markerTemp.head" [(visible)]="displayModel" (onHide)="onHideMarker()">       
+        <div class="dialog_detail">
+            <div *ngIf="locationMaker">
+                <div class="clearFloat">
+                    <div class="d_detail">
+                        <p>姓名：{{locationMaker.name}}</p>
+                        <p>性别：{{locationMaker.sex}}</p>
+                        <p>电话：{{locationMaker.phoneNum || '--'}}</p>
+                        <p>ID：{{locationMaker.identifyID}}</p>
+                    </div>
+                    <div class="d_detail_imgs"
+                         [ngStyle]="{'background-size': 'contain', 'background-size': 'contain', 'background-image': 'url(' + locationMaker.imgUrl + ')'}"></div>
+                </div>
+                <div>
+                    <p>部门：{{locationMaker.original}}</p>
+                    <p>人员类别：{{locationMaker.workType || '--'}}</p>
+                    <!-- <p>发放时间：{{locationMaker.eduTime}}</p>
+                    <p>回收时间：{{locationMaker.jiaoDiTime}}</p> -->
+                    <p>其他信息：{{locationMaker.otherInfo || '--'}}</p>
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+    <p-contextMenu #cm [model]="contextItems"></p-contextMenu>
+       <div class="loading_main" *ngIf="!showLoading">
+           <nz-progress nzType="circle" *ngIf="!showLoading" [nzPercent]="loadingPercent" [nzStrokeColor]="{ '0%': '#108ee9', '50%': '#2db7f5', '100%': '#87d068' }"></nz-progress>
+       </div>
+</div>

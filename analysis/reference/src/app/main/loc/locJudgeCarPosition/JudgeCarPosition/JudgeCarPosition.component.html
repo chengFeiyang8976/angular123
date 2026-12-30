@@ -1,0 +1,114 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{JudgeCarPositionDto.id ? '编辑车位信息' : '添加车位信息'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="judgeCarPositionName" class="s-input"
+                                        placeholder="请输入车位名称" [(ngModel)]="JudgeCarPositionDto.judgeCarPositionName" name="judgeCarPositionName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LMapName">地图</label>
+                                <div class="col-8">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="JudgeCarPositionDto.mapCode" [(ngModel)]="JudgeCarPositionDto.mapCode" type="text"
+                                hidden>
+                        </div>
+                    </div>                         
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="positionMac">车头定位mac</label>
+                                <div class="col-8"><input type="text" id="positionMac" class="s-input"
+                                        placeholder="请输入车头定位mac" [(ngModel)]="JudgeCarPositionDto.positionMac" name="positionMac" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="positionMac1">车尾定位mac</label>
+                                <div class="col-8"><input type="text" id="positionMac1" class="s-input"
+                                        placeholder="请输入车尾定位mac" [(ngModel)]="JudgeCarPositionDto.positionMac1" name="positionMac1" />
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="beaconMac">车头信标mac</label>
+                                <div class="col-8"><input type="text" id="beaconMac" class="s-input"
+                                        placeholder="请输入车头信标mac" [(ngModel)]="JudgeCarPositionDto.beaconMac" name="beaconMac" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="beaconMac1">车尾信标mac</label>
+                                <div class="col-8"><input type="text" id="beaconMac1" class="s-input"
+                                        placeholder="请输入车尾信标mac" [(ngModel)]="JudgeCarPositionDto.beaconMac1" name="beaconMac1" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>             
+                    <div class="row">                       
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="beaconValue">信标门限值</label>
+                                <div class="col-8"><input type="number" id="beaconValue" class="s-input"
+                                        placeholder="请输入车头车尾信标门限值" [(ngModel)]="JudgeCarPositionDto.beaconValue" name="beaconValue" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>             
+                    <div class="row" [hidden]="isOutBounds">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="选择定位点">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:500px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!locAlarmForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+</div>

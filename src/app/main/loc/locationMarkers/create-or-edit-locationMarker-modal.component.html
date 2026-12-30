@@ -1,0 +1,187 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{locationMarker.id ? '编辑标签' : '新增标签'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="line-col makrer-info">
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="OrganizationUnitDisplayName">组织<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col">
+                                <div class="input-group">
+                                    <input class="s-input-s" id="OrganizationUnitDisplayName" placeholder="请选择组织"
+                                        name="organizationUnitDisplayName" [(ngModel)]="organizationUnitDisplayName"
+                                        type="text" disabled>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-sm btn-primary blue"
+                                            (click)="openSelectOrganizationUnitModal()" type="button">
+                                            {{l("Pick")}}</button>
+                                    </div>
+                                    <div class="input-group-prepend">
+                                        <button class="btn  btn-sm  btn-danger btn-icon" type="button"
+                                            (click)="setOrganizationUnitIdNull()">
+                                            <i class="fa fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_IdentifyID">ID<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><input type="text" #model="ngModel" minlength="4" maxlength="12"
+                                    placeholder="请填写标签" (input)="setIdentify($event)" id="LocationMarker_IdentifyID"
+                                    class="s-input" [(ngModel)]="locationMarker.identifyID" name="IdentifyID" />
+                            </div>
+                        </div>
+                        <input class="s-input" name="locationMarker.organizationUnitId"
+                            [(ngModel)]="locationMarker.organizationUnitId" type="text" hidden>
+                        <!-- <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_Code">{{l("Code")}}</label>
+                            <div class="col-9 line-col"><inIDput type="text" id="LocationMarker_Code" class="s-input"
+                                    [(ngModel)]="locationMarker.code" name="Code" />
+                            </div>
+                        </div> -->
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_Name">姓名<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><input type="text" placeholder="请填写姓名" maxlength="32" id="LocationMarker_Name"
+                                    class="s-input" [(ngModel)]="locationMarker.name" name="Name" />
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_Sex">性别<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><select class="s-input" name="Sex" id="LocationMarker_Sex"
+                                    [(ngModel)]="locationMarker.sex">
+                                    <option value="0">{{l('男')}}</option>
+                                    <option value="1">{{l('女')}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="idNumber">证件号码<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><input type="text" placeholder="请填写证件号码"
+                                    id="LocationMarker_IdNumber" class="s-input" maxlength="18" [(ngModel)]="locationMarker.idNumber"
+                                    name="IdNumber" />
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_personType">人员类别<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col">
+                                <select class="s-input" name="personType" id="LocationMarker_personType"
+                                        [(ngModel)]="locationMarker.personType" >
+                                    <option value="-1" selected>请选择</option>
+                                    <option *ngFor="let item of aWorkType" [value]="item.id">{{item.label}}</option>
+                                </select>                               
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_WorkType">工种</label>
+                            <div class="col-9 line-col"><input type="text" placeholder="请填写工种"
+                                    id="LocationMarker_WorkType" class="s-input" [(ngModel)]="locationMarker.workType"
+                                    name="WorkType" />
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_PhoneNum">{{l("PhoneNum")}}<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><input type="text"
+                                    [ngClass]="{'error_input': validate.tel.status === true}" placeholder="请填写手机/固定电话"
+                                    maxlength="13" (input)="verifiTel($event)" id="LocationMarker_PhoneNum"
+                                    class="s-input" [(ngModel)]="locationMarker.phoneNum" name="PhoneNum" />
+                            </div>
+                        </div>
+                        <!-- <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_deviceInHandInfoId">手持设备选择<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col">
+                                <select class="s-input" name="deviceInHandInfoId" id="LocationMarker_deviceInHandInfoId"
+                                        [(ngModel)]="locationMarker.deviceInHandInfoId" >
+                                    <option value="-1" selected>请选择</option>
+                                    <option *ngFor="let item of DeviceInHandList" [value]="item.id">{{item.label}}</option>
+                                </select>                               
+                            </div>
+                        </div> -->
+                        <div class="form-group" style="width: 100%;">
+                            <div class="col-12">
+                                <div class="form-group row">
+                                    <label class="col-3" for="deviceInfo_shapeSetting">形状选择<i style="color: red;">*</i></label>
+                                    <div class="col-9 alarm_shows" style="line-height: 1">                                    
+                                        <span class="col-2 icon-radio" *ngFor="let item of shape">
+                                            <p-radioButton name="imgContent" [value]="item.value" [(ngModel)]="locationMarker.shapeSetting"></p-radioButton>
+                                            <img class="icon-img" [src]="item.class"/>                                        
+                                         </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <div class="col-12">
+                                <div class="form-group row">
+                                    <label class="col-3" for="deviceInfo_colorSetting">颜色选择<i style="color: red;">*</i></label>
+                                    <div class="col-9 alarm_shows" style="line-height: 1">
+                                        <span  *ngFor="let item of aColor;" class="col-1 icon-radio">
+                                            <p-radioButton name="colorSetting" [value]="item.value" [(ngModel)]="locationMarker.colorSetting"></p-radioButton>
+                                            <span class="icon-color icon-img {{item.class}}"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_EduTime">发放时间</label>
+                            <div class="col-9 line-col"> <input required class="s-input" type="datetime" bsDatepicker
+                                    [(ngModel)]="locationMarker.eduTime._d" id="LocationMarker_EduTime"
+                                    name="LocationMarker_EduTime">
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_JiaoDiTime">回收时间</label>
+                            <div class="col-9 line-col"> <input required class="s-input" type="datetime" bsDatepicker
+                                    [(ngModel)]="locationMarker.jiaoDiTime._d" id="LocationMarker_JiaoDiTime"
+                                    name="LocationMarker_JiaoDiTime">
+                            </div>
+                        </div> -->
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="LocationMarker_OtherInfo">{{l("OtherInfo")}}</label>
+                            <div class="col-9 line-col"><input type="text" id="LocationMarker_OtherInfo" class="s-input"
+                                    [(ngModel)]="locationMarker.otherInfo" placeholder="请输入其他信息" name="OtherInfo" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="line-col marker-photo" style="width: 200px;">
+                        <div class="form-group">
+                            <div class="photo" [ngStyle]="{'background-image': 'url(' + currentPhotoUrl + ')'}"></div>
+                        </div>
+                        <div class="file-upload">
+                            <p-fileUpload [auto]="true" [chooseLabel]="'选择照片（*jpg）'"
+                                (onBeforeSend)="onBeforeUpload($event)" (onUpload)="onUpload($event)" mode="basic"
+                                name="FilePath" [url]="uploadUrl" multiple="false" accept="image/*">
+                            </p-fileUpload>
+                            <p class="upload-note">
+                                <span>照片上传要求：</span>
+                                <span>1、jpg/jpeg格式；</span>
+                                <span>2、大小低于30kb；</span>
+                                <span>3、像素比130*160；</span>
+                                <span>4、建议使用蓝色背景；</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="!locationMarkerForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locationMarkerOrganizationUnitLookupTableModal #locationMarkerOrganizationUnitLookupTableModal
+        (modalSave)="getNewOrganizationUnitId()"></locationMarkerOrganizationUnitLookupTableModal>
+</div>

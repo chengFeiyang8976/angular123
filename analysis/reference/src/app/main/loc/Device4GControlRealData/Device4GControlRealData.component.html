@@ -1,0 +1,219 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">             
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_120': true}" href="javascript:;">实时监控</a>    
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_120': true}" href="javascript:;">历史数据</a>               
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">  
+                    <div class="t_m member_list analyze_center">
+                        <!-- <label>设备选择：</label> -->
+                        <p-dropdown [showClear]="true" [options]="Device4GControlRealDataList" placeholder="请选择电焊机" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectDevice($event)">
+                        </p-dropdown>
+                    </div>  
+                     <div class="member_list" *ngIf="currentTabIdx == 1">
+                        <label>开始日期：</label>
+                        <input class="e_input" [maxDate]="maxDate" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="开始日期" [(ngModel)]="minGenerateTimeFilter._d">
+                    </div>
+                    <div class="member_list analyze_center" *ngIf="currentTabIdx == 1">
+                        <label>结束日期：</label>
+                        <input class="e_input" [maxDate]="maxDate" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="结束日期" [(ngModel)]="maxGenerateTimeFilter._d">
+                    </div>                 
+                    <div class="operate_btn">                       
+                        <div class="a_h" *ngIf="currentTabIdx === 0">
+                            <button icon="pi pi-replay" (click)="toReplay()" pButton type="button" label="刷新"></button>
+                        </div>
+                         <div class="a_h" *ngIf="currentTabIdx == 1">
+                            <button icon="pi pi-search"  (click)="searchHis4GControl()" pButton type="button" label="查询"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx === 1">
+                            <button icon="pi pi-replay" (click)="importDevice4GControl()" pButton type="button" label="导出"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>   
+                        <!-- <td style="width: 120px; position: relative;">
+                            <input type="checkbox" class="check_box" (change)="checkedBoxChanged($event)" style="height: 13px;">                           
+                        </td>   -->
+                        <td style="width: 50px">
+                            序号
+                        </td>
+                        <td style="width: 160px">更新时间</td>                    
+                        <td>在线状态</td>
+                        <td style="width: 160px">
+                           电焊机名称
+                        </td>                         
+                        <td style="width: 150px"> 
+                            绑定识别码
+                        </td>
+                        <!-- <td style="width: 150px"> 
+                            电焊机是否上电
+                        </td> -->
+                        <td style="width: 150px"> 
+                            绑定分组
+                        </td>
+                        <td style="width: 160px">
+                            定位卡SN
+                        </td>                         
+                        <td style="width: 150px"> 
+                            当前状态
+                        </td>
+                        <td style="width: 150px"> 
+                            绑定蓝牙信标SN
+                        </td>
+                        <td style="width: 150px">                            
+                        </td>                       
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis; let i = index;">
+                        <!-- <td>
+                            <input type="checkbox" (change)="checkedBoxChanged(record)" [(ngModel)]="record.checked"  style="zoom:110%;">
+                        </td>                       -->
+                        <td>
+                            {{i+1}}
+                        </td>
+                        <td style="width:160px">                         
+                            {{record.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+                        </td>                      
+                        <td style="width:90px">
+                            <span [ngClass]="{'light_status': true, 'line':  record.isOnline === true}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.isOnline === true}">{{record.isOnline === true ? '在线' : '离线'}}</span>
+                        </td>
+                        <td style="width:130px">
+                            {{ record.deviceName || '--' }}
+                        </td>
+                        <td style="width:150px">
+                            {{ record.imei }}
+                        </td>
+                         <!-- <td style="width:90px">
+                            <span [ngClass]="{'light_status': true, 'line':  record.isHaveElectirc === true}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.isHaveElectirc === true}">{{record.isHaveElectirc === true ? '已上电' : '未上电'}}</span>
+                        </td> -->
+                         <td style="width:130px">
+                            {{ record.groupName || '--' }}
+                        </td>
+                        <td style="width:130px">
+                            {{ record.cardSN || '--' }}
+                        </td>
+                         <td style="width:90px">
+                            <span [ngClass]="{'light_status': true, 'line':  record.currentState === '绑定状态'}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.currentState === '绑定状态'}">{{record.currentState=== '绑定状态'? '已绑定' : '已解绑'}}</span>
+                        </td>
+                          <td style="width:130px">
+                            {{ record.beasonSN || '--' }}
+                        </td>
+                         <td style="width:130px">
+                             <a style="padding-left: 10px;" href="javascript:;"                 
+                            (click)="SearchState(record)">查询绑定信息</a>
+                            <a style="padding-left: 10px;" href="javascript:;"                 
+                            (click)="RemoveDeviceCard(record)">解除绑定</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)"                       
+                        >
+                    </p-paginator>                  
+                </div>
+            </perfect-scrollbar> 
+        </div>  
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>   
+                        <!-- <td style="width: 120px; position: relative;">
+                            <input type="checkbox" class="check_box" (change)="checkedBoxChanged($event)" style="height: 13px;">                           
+                        </td>   -->
+                        <td style="width: 50px">
+                            序号
+                        </td>
+                        <td style="width: 160px">最后修改时间</td>                    
+                      
+                        <td style="width: 160px">
+                           电焊机名称
+                        </td>                         
+                        <td style="width: 150px"> 
+                            绑定识别码
+                        </td>                       
+                        <td style="width: 150px"> 
+                            绑定分组
+                        </td>
+                        <td style="width: 160px">
+                            定位卡SN
+                        </td>                         
+                        <td style="width: 150px"> 
+                            状态
+                        </td>
+                        <td style="width: 150px"> 
+                            绑定蓝牙信标SN
+                        </td>                       
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis1; let i = index;">
+                        <!-- <td>
+                            <input type="checkbox" (change)="checkedBoxChanged(record)" [(ngModel)]="record.checked"  style="zoom:110%;">
+                        </td>                       -->
+                        <td>
+                            {{i+1}}
+                        </td>
+                        <td style="width:160px">                         
+                            {{record.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+                        </td>                     
+                       
+                        <td style="width:130px">
+                            {{ record.deviceName || '--' }}
+                        </td>
+                        <td style="width:150px">
+                            {{ record.imei }}
+                        </td>                        
+                         <td style="width:130px">
+                            {{ record.groupName || '--' }}
+                        </td>
+                        <td style="width:130px">
+                            {{ record.cardSN || '--' }}
+                        </td>   
+                          <td style="width:90px">                         
+                            <span>{{record.currentState=== '绑定状态'? '已绑定' : '已解绑'}}</span>
+                        </td>                    
+                          <td style="width:130px">
+                            {{ record.beasonSN || '--' }}
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis1.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList1">
+                    <p-paginator
+                        [rows]="maxResultCount1"
+                        [totalRecords]="recordsHisTotal1"
+                        (onPageChange)="paginate1($event)"                       
+                        >
+                    </p-paginator>                  
+                </div>
+            </perfect-scrollbar> 
+        </div>
+    </div>    
+</div>

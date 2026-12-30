@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "nswag": "^13.11.1"
+  },
+  "dependencies": {
+    "htengine3d": "^7.0.7"
+  }
+}

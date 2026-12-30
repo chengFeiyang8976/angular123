@@ -1,0 +1,53 @@
+<div class="kt-content kt-grid__item kt-grid__item--fluid" style="height:100%">
+    <div class="row">
+        <div class="col-3">
+            <tabset>
+                <tab heading="标签">
+                    <p-tree [value]="markerTreeData">
+                        <ng-template let-node pTemplate="default">
+                            <div>
+                                <span>
+                                    {{node.label}}
+                                </span>
+                                <small style="font-size: .82em; opacity: .5;">{{node.memberCount}}
+                                    {{'Members' | localize}},
+                                    {{node.roleCount}} {{'Roles' | localize}}</small>
+                            </div>
+                        </ng-template>
+                    </p-tree>
+                </tab>
+                <tab heading="地图">
+                    <p-tree [value]="layerTreeData" selectionMode="single" (onNodeSelect)="mapNodeSelect($event)">
+                        <ng-template let-node pTemplate="default">
+                            <div>
+                                <span>
+                                    {{node.label}}
+                                </span>
+                                <small style="font-size: .82em; opacity: .5;">{{node.data}}</small>
+
+                            </div>
+                        </ng-template>
+                    </p-tree>
+                </tab>
+            </tabset>
+
+
+
+            <button class="btn btn-primary" (click)="test()">测试</button>
+        </div>
+        <div class="col-9">
+            <aol-map [height]="'700px'" (onDblClick)="dbClick($event)">
+                <aol-interaction-default></aol-interaction-default>
+                <aol-control-defaults></aol-control-defaults>
+                <aol-control-fullscreen></aol-control-fullscreen>
+                <aol-view [projection]="projection" [zoom]="2" [center]="[512, 484]">
+                </aol-view>
+                <aol-layer-image *ngFor="let layer of currentLayer" [opacity]="layer.opacity" [extent]="layer.extent">
+                    <aol-source-imagestatic [url]="layer.url" [projection]="layer.projection"
+                        [imageExtent]="layer.imageExtent">
+                    </aol-source-imagestatic>
+                </aol-layer-image>
+            </aol-map>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,211 @@
+/* App level styles */
+@import "~ol/ol";
+
+.map {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.alert {
+    margin-bottom: 2px;
+    display: block;
+}
+.regionMap {
+    width: 100%;
+    height: 500px;
+    position: relative;
+}
+/*
+// #mapDiv .ol-zoom .ol-zoom-out {
+//     margin-top: 204px;
+// }
+
+// #mapDiv .ol-zoomslider {
+//     background-color: white;
+//     top: 2.3em;
+// }
+
+// #mapDiv .ol-touch .ol-zoom .ol-zoom-out {
+//     margin-top: 212px;
+// }
+
+// #mapDiv .ol-touch .ol-zoomslider {
+//     top: 2.75em;
+// }
+
+// #mapDiv .ol-zoom-in.ol-has-tooltip:hover [role=tooltip],
+// #mapDiv .ol-zoom-in.ol-has-tooltip:focus [role=tooltip] {
+//     top: 3px;
+// }
+
+// #mapDiv .ol-zoom-out.ol-has-tooltip:hover [role=tooltip],
+// #mapDiv .ol-zoom-out.ol-has-tooltip:focus [role=tooltip] {
+//     top: 232px;
+// }
+
+// #mapDiv .ol-zoom-extent {
+//     top: 20.643em;.slide_left
+// } */
+.list1_center {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding-top: 96px !important;
+    //background: #001a23;
+    background: rgba(0, 18, 51, .5)
+}
+
+.list1_center .det {
+    padding: 5px 20px;
+    height : 100%;
+}
+
+.list1_center .det .top .left a {
+    display       : block;
+    float         : left;
+    width         : 180px;
+    text-align    : center;
+    height        : 40px;
+    line-height   : 40px;
+    margin-right  : 1px;
+    //background    : #003f5c;
+    background: rgba(0, 179, 255, .4);
+    color         : #fff;
+    font-size     : 18px;
+    letter-spacing: 3px;
+    transition    : all 0.4s;
+}
+
+.list1_center .det .top .left .w_120 {
+    width: 120px !important
+}
+
+.list1_center .det .top .left a.active {
+    //background: #0e5e7d;
+    background: rgba(0, 179, 255, .6);
+}
+
+.list1_center .det .top .left a:hover {
+    //background: #0e5e7d;
+    background: rgba(0, 179, 255, .6);
+}
+
+td {
+    border: solid 1px #003446;
+}
+
+.list1_center .det .top .right a {
+    display      : block;
+    width        : 100px;
+    text-align   : center;
+    height       : 30px;
+    line-height  : 30px;
+    border-radius: 3px;
+    background   : #037ca3;
+    color        : #fff;
+    font-size    : 12px;
+    margin-top   : 15px;
+    transition   : all 0.4s;
+    border       : 1px solid transparent;
+}
+
+.list1_center .det .top .right a:hover {
+    background: #00b0e9;
+    border    : 1px solid #1facc0;
+    box-shadow: #125d70 0 0 20px inset;
+}
+
+.list1_center .det .down {
+    //background: #001118;
+    background: rgba(0, 36, 102, .3);
+    margin-top: 10px;
+    //border    : solid 1px #003446;
+    border: 1px solid #002466;
+    min-height: 445px;
+    //height: 100%;
+    height    : calc(100% - 96px);
+}
+
+.list1_center .det .down table {
+    //background: #003446;
+    background: rgba(0, 36, 102, .3);
+    width     : 100%;
+}
+
+.list1_center .det .down table td {
+    height    : 30px;
+    //background: #001118;
+    background: rgba(0, 36, 102, 0);
+    color     : #fff;
+    font-size : 13px;
+    text-align: center;
+}
+
+.list1_center .det .down table thead td {
+    //background: #012d3b;
+    //background: rgba(0, 36, 102, .5);
+    background: rgba(0, 179, 255, 0.4)
+}
+
+.list1_center .det .down table thead td:hover {
+    //background: #013b4e;
+    background: rgba(0, 49, 128, .3);
+    color     : rgb(255, 255, 255);
+}
+.paginator-main {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.down tbody tr:hover td {
+  cursor: pointer !important;
+  background: #013b4e !important;
+}
+.table_null {
+  text-align: center;
+  margin-top: 25px
+}
+.ui-toast {
+  z-index: 1102 !important;
+}
+.error_input {
+  border-color: red;
+}
+.alarm-toast .ui-toast-message {
+  background-color: #ff8080 !important
+}
+.ui-button {
+    background-color: #037ca3 !important;
+    border-color: #037ca3 !important;
+}
+.ui-button .ui-button-icon-only .ui-button-text {
+    padding: 0.45em;
+}
+body .ui-button.ui-button-text-icon-left .ui-button-text {
+    // padding: 0.429em 1em 0.3em 2em;
+}
+.ui-menu .ui-menuitem {
+    font-size: 12px;
+}
+body .ui-menu .ui-menuitem-link .ui-menuitem-text {
+    color: #fff;
+}
+.ui-menu .ui-menuitem:hover {
+    // color: #00FFFF !important;
+    // background-color: #001118 !important;
+}
+body .ui-button:enabled:focus {
+    box-shadow: 0 0 0 0 #8dcdff;
+}
+body .ui-splitbutton.ui-buttonset .ui-menu {
+    background-color: #012638;
+    color: #fff;
+}
+
+.ui-toast{
+    width: 25em !important;
+  }

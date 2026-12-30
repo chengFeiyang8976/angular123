@@ -1,0 +1,144 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="dropdown_center">
+      <div class="top clearFloat">
+        <div class="left fl">         
+          <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_200': true}" href="javascript:;">焊机绑定</a> 
+          <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_200': true}" href="javascript:;">灭火器绑定</a>               
+        </div>
+        <div class="fr" *ngIf="currentTabIdx == 0">
+          <div class="table_opera clearFloat">                      
+            <div class="operate_btn">                
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="create4GControl()" pButton type="button"
+                      label="添加焊机绑定关系"></button>
+                </div>             
+            </div>
+          </div>
+        </div>    
+        <div class="fr" *ngIf="currentTabIdx == 1">
+          <div class="table_opera clearFloat">                      
+            <div class="operate_btn">             
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDeviceFire()" pButton type="button"
+                      label="添加灭火器绑定关系"></button>
+                </div>             
+            </div>
+          </div>
+        </div> 
+      </div>
+    </div>
+
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 0">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                编号
+              </td>              
+              <td style="width: 110px">
+                电焊机名称
+              </td>
+              <td style="width: 110px">
+                蓝牙信标SN
+              </td>
+              <td style="width: 110px">
+                唯一识别码
+              </td>                        
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">  
+              <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.deviceName|| '--'}}
+              </td> 
+              <td style="width:110px">
+                {{record.beasonSN|| '--'}}
+              </td> 
+              <td style="width:110px">
+                {{record.imei || '--'}}
+              </td>  
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDevice4GControlManageModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceFire(record)">{{l('Delete')}}</a>                 
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>  
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 1">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                编号
+              </td>              
+              <td style="width: 110px">
+                灭火器名称
+              </td>
+              <td style="width: 110px">
+                报警内容
+              </td>
+              <td style="width: 110px">
+                唯一识别码
+              </td>                        
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">             
+             <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.deviceName|| '--'}}
+              </td> 
+              <td style="width:110px">
+                {{record.alarmContent|| '--'}}
+              </td> 
+              <td style="width:110px">
+                {{record.imei || '--'}}
+              </td>  
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceFireModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceFire(record)">{{l('Delete')}}</a> 
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div> 
+  </div>
+  <createOrEditDevice4GControlManageModal #createOrEditDevice4GControlManageModal (modalSave)="get4GControlList()">
+  </createOrEditDevice4GControlManageModal> 
+  <createOrEditDeviceFireModal #createOrEditDeviceFireModal (modalSave)="getDeviceFireList()">
+  </createOrEditDeviceFireModal>   
+</div>

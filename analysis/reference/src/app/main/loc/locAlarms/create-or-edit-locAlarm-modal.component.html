@@ -1,0 +1,292 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="locAlarm.id">{{l("EditLocAlarm")}}</span>
+                        <span *ngIf="!locAlarm.id">{{l("CreateNewLocAlarm")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="LocAlarm_Name" class="s-input"
+                                        placeholder="请输入报警名称" [(ngModel)]="locAlarm.name" name="Name" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="locAlarm.lMapId" [(ngModel)]="locAlarm.lMapId" type="text"
+                                hidden>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_AlarmType">{{l("AlarmType")}}</label>
+                                <div class="col-8">
+                                    <select class="s-input" name="AlarmType" id="LocAlarm_AlarmType"
+                                        [(ngModel)]="locAlarm.alarmType" (ngModelChange)="selectAlarmType($event)">
+                                        <option *ngFor="let item of aAlarmType" [value]="item.value">{{item.label}}
+                                        </option>
+                                        <option *ngIf="showBrounds" value="8">{{l('越界报警')}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LocAlarm_GatherRadius">{{l("GatherRadius")}}(m)</label>
+                                <div class="col-9">
+                                    <input type="number" placeholder="请输入"
+                                        [(disabled)]="labelDisabled.GatherRadiusDisabled" id="LocAlarm_GatherRadius"
+                                        class="s-input" [(ngModel)]="locAlarm.gatherRadius"
+                                        (change)="onChangeNumber($event, 'gatherRadius')" name="GatherRadius" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_BeginTime">{{l("BeginTime")}}</label>
+                                <div class="col-8">
+                                    <input type="time" [(disabled)]="isOutBounds" class="s-input" placeholder="请输入"
+                                        [(ngModel)]="startTime" name="locAlarm_BeginTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LocAlarm_EndTime">{{l("EndTime")}}</label>
+                                <div class="col-9">
+                                    <input type="time" [(disabled)]="isOutBounds" class="s-input" placeholder="请输入"
+                                        [(ngModel)]="endTime" name="locAlarm_EndTime" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_OverPersionCount">{{l("OverPersionCount")}}</label>
+                                <div class="col-8"><input type="number" placeholder="请输入"
+                                        [(disabled)]="labelDisabled.OverPersionCountDisabled"
+                                        id="LocAlarm_OverPersionCount" class="s-input"
+                                        [(ngModel)]="locAlarm.overPersionCount"
+                                        (change)="onChangeNumber($event, 'overPersionCount')" name="OverPersionCount" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LocAlarm_OverSecond"> {{ locAlarm.alarmType === 19 ? '超限距离(m)' : (l("OverSecond") + '(s)') }}</label>
+                                <div class="col-9">
+                                    <input type="number" placeholder="请输入" min="0" step="1"
+                                        [(disabled)]="labelDisabled.OverSecondDisabled" id="LocAlarm_OverSecond"
+                                        class="s-input" [(ngModel)]="locAlarm.overSecond"
+                                        (change)="onChangeNumber($event, 'overSecond')" name="OverSecond" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_FenceHeight">高度</label>
+                                <div class="col-8"><input type="number" placeholder="请输入"                                        
+                                        id="LocAlarm_FenceHeight" class="s-input"
+                                        [(ngModel)]="locAlarm.fenceHeight"
+                                         name="FenceHeight" />
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LocAlarm_FenceOpacity">透明度</label>
+                                <div class="col-9">
+                                    <input type="number" placeholder="请输入" min="0" step="1"
+                                         id="LocAlarm_FenceOpacity"
+                                        class="s-input" [(ngModel)]="locAlarm.fenceOpacity"
+                                         name="fenceOpacity" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">  
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_FenceOffset">离地高度</label>
+                                <div class="col-8">
+                                    <input type="number" placeholder="请输入" min="0" step="1"
+                                         id="LocAlarm_FenceOffset"
+                                        class="s-input" [(ngModel)]="locAlarm.fenceOffset"
+                                         name="fenceOffset" />
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="isOpenAlarm">是否启用</label>
+                                <div class="col-9">
+                                    <p-inputSwitch name="isOpenAlarm" (onChange)="handleChangeSwitch($event)" [(ngModel)]="locAlarm.isOpenAlarm"></p-inputSwitch>
+                                </div>
+                            </div>
+                        </div>                            
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="LocAlarm_OverSecond">监控方式</label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">
+                                    <span *ngFor="let item of alarmShowType;" class="col-2">
+                                        <p-checkbox name="grou_{{item.value}}" [value]="item.value"
+                                            (onChange)="checkMonitorStyle($event, item.value)"
+                                            [disabled]="!!item.disabled" [label]="item.label"
+                                            [(ngModel)]="selectedCategories" [inputId]="item.value"></p-checkbox>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="deviceInfo_colorSetting">颜色选择<i style="color: red;">*</i></label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">
+                                    <span  *ngFor="let item of aColor;" class="col-2 icon-radio">
+                                        <p-radioButton name="colorSetting" [value]="item.value" [(ngModel)]="locAlarm.colorSetting"></p-radioButton>
+                                        <span class="icon-color icon-img {{item.class}}"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row" [hidden]="isOutBounds">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab [heading]="disabledRegion ? '当前地图' : '区域选择'">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:400px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                            <tab heading="标签选择">
+                                <div style="height: 400px">
+                                    <p-tree [value]="markerTreeData" [filter]="false" [propagateSelectionUp]="false"
+                                        [propagateSelectionDown]="true"
+                                        [style]="{'background-color':'#00202f','color':'white', 'height': '400px'}"
+                                        selectionMode="checkbox" (onNodeUnselect)="onNodeUnselect($event)"
+                                        [(selection)]="selectedMarkers">
+                                        <ng-template let-node pTemplate="default">
+                                            <div>
+                                                <span>
+                                                    {{node.label}}
+                                                </span>
+                                            </div>
+                                        </ng-template>
+                                    </p-tree>
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                    <div [hidden]="!isOutBounds">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group row">
+                                    <label class="col-2" for="LocAlarm_A">A区域</label>
+                                    <div class="col-10 row">
+                                        <div class="col-12">
+                                            <input type="number" [(ngModel)]="outBoundsRegion[0]" placeholder="请输入左上X"
+                                                class="s-input bround-input" name="A-l-t-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[1]" placeholder="请输入左上Y"
+                                                class="s-input bround-input" name="A-l-t-y" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[2]" placeholder="请输入右上X"
+                                                class="s-input bround-input" name="A-r-t-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[3]" placeholder="请输入右上Y"
+                                                class="s-input bround-input" name="A-r-t-y" />
+                                        </div>
+                                        <div class="col-12" style="margin-top: 10px">
+                                            <input type="number" [(ngModel)]="outBoundsRegion[6]" placeholder="请输入左下X"
+                                                class="s-input bround-input" name="A-r-b-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[7]" placeholder="请输入左下Y"
+                                                class="s-input bround-input" name="A-r-b-y" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[4]" placeholder="请输入右下X"
+                                                class="s-input bround-input" name="A-l-b-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[5]" placeholder="请输入右下Y"
+                                                class="s-input bround-input" name="A-l-b-y" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group row">
+                                    <label class="col-2" for="LocAlarm_B">B区域</label>
+                                    <div class="col-10 row">
+                                        <div class="col-12">
+                                            <input type="number" [(ngModel)]="outBoundsRegion[8]" placeholder="请输入左上X"
+                                                class="s-input bround-input" name="B-l-t-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[9]" placeholder="请输入左上Y"
+                                                class="s-input bround-input" name="B-l-t-y" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[10]" placeholder="请输入右上X"
+                                                class="s-input bround-input" name="B-r-t-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[11]" placeholder="请输入右上Y"
+                                                class="s-input bround-input" name="B-r-t-y" />
+                                        </div>
+                                        <div class="col-12" style="margin-top: 10px">
+                                            <input type="number" [(ngModel)]="outBoundsRegion[14]" placeholder="请输入左下X"
+                                                class="s-input bround-input" name="B-r-b-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[15]" placeholder="请输入左下Y"
+                                                class="s-input bround-input" name="B-r-b-y" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[12]" placeholder="请输入右下X"
+                                                class="s-input bround-input" name="B-l-b-x" />
+                                            <input type="number" [(ngModel)]="outBoundsRegion[13]" placeholder="请输入右下Y"
+                                                class="s-input bround-input" name="B-l-b-y" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!locAlarmForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+
+</div>

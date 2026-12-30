@@ -1,0 +1,270 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+     aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="control.id">编辑控台</span>
+                        <span *ngIf="!control.id">新增控台</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="Control_Name">控台名称：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="Control_Name" class="s-input"
+                                                          placeholder="请输入控台名称" [(ngModel)]="control.controlTableName" name="controlTableName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LMapName">地图：</label>
+                                <div class="col-8">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                               placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                    type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                    (click)="setLMapIdNull()">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="control.lMapId" [(ngModel)]="control.lMapId" type="text"
+                                   hidden>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="controlTableAddress">Mac地址：</label>
+                                <div class="col-8"><input type="text" maxlength="8" id="controlTableAddress" class="s-input"
+                                                          (input)="setIdentify($event)"
+                                                          placeholder="请输入控台Mac地址" [(ngModel)]="control.controlTableAddress" name="controlTableAddress" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="departMentId">所属车间：</label>
+                                <div class="col-8">
+                                    <button class="btn btn-sm btn-primary blue" id="departMentId" (click)="reportOriganzationModel.show()"
+                                            type="button">{{ department ? department : '选择组织机构'}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="iP1">服务器IP1：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="iP1" class="s-input"
+                                                          placeholder="请输入控台服务器IP" [(ngModel)]="control.iP1" name="iP1" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="port1">服务器端口1：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="port1" class="s-input"
+                                                          placeholder="请输入控台服务器端口" [(ngModel)]="control.port1" name="port1" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="iP2">服务器IP2：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="iP2" class="s-input"
+                                                          placeholder="请输入控台服务器IP" [(ngModel)]="control.iP2" name="iP2" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="port2">服务器端口2：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="port2" class="s-input"
+                                                          placeholder="请输入控台服务器端口" [(ngModel)]="control.port2" name="port2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="ip">控台IP：</label>
+                                <div class="col-8">
+                                    <input type="text" maxlength="32" id="ip" class="s-input"
+                                                          placeholder="请输入控台IP" [(ngModel)]="control.ip" name="ip" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="firmwareVersion">固件版本：</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="firmwareVersion" class="s-input"
+                                                          placeholder="请输入控台固件版本" [(ngModel)]="control.firmwareVersion" name="firmwareVersion" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="principal">负责人：</label>
+                                <div class="col-8">
+                                    <button class="btn btn-sm btn-primary blue" id="principal" (click)="reportOriganzationModel.show({type: 2})"
+                                            type="button">{{ principal ? principal : '请选择负责人'}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="form-group row">
+                                <div class="col-12">
+                                    <p-checkbox name="group_open" [(ngModel)]="selectControlLink" label="链路一" value="isOpenLinkNum" inputId="num1" (onChange)="onChangeCheck($event, 'isOpenLinkNum')"></p-checkbox>
+<!--                                    <p-radioButton name="isOpenLinkNum" label="链路一" [value]="true" [(ngModel)]="control.isOpenLinkNum"></p-radioButton>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">网络号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入网络号" [(ngModel)]="control.networkNumber" name="networkNumber" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">通道号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入通道号" [(ngModel)]="control.channelNumber" name="channelNumber" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">传送模式：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入传送模式" [(ngModel)]="control.transferMode" name="transferMode" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="form-group row">
+                                <div class="col-12">
+                                    <p-checkbox name="group_open" [(ngModel)]="selectControlLink" label="链路二" value="isOpenLinkNum2" inputId="isOpenLinkNum2" (onChange)="onChangeCheck($event, 'isOpenLinkNum2')"></p-checkbox>
+<!--                                    <p-radioButton name="isOpenLinkNum2" label="链路二" [value]="true" [(ngModel)]="control.isOpenLinkNum2"></p-radioButton>-->
+<!--                                    <p-checkbox name="isOpenLinkNum2" label="链路二" [(ngModel)]="control.isOpenLinkNum2"></p-checkbox>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">网络号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入网络号" [(ngModel)]="control.networkNumber2" name="networkNumber2" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">通道号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入通道号" [(ngModel)]="control.channelNumber2" name="channelNumber2" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">传送模式：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入传送模式" [(ngModel)]="control.transferMode2" name="transferMode2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="form-group row">
+                                <div class="col-12">
+<!--                                    <p-radioButton name="isOpenLinkNum3" label="链路三" [value]="true" [(ngModel)]="control.isOpenLinkNum3"></p-radioButton>-->
+                                    <p-checkbox name="group_open" [(ngModel)]="selectControlLink" label="链路三" value="isOpenLinkNum3" inputId="isOpenLinkNum3" (onChange)="onChangeCheck($event, 'isOpenLinkNum3')"></p-checkbox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">网络号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入网络号" [(ngModel)]="control.networkNumber3" name="networkNumber3" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">通道号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入通道号" [(ngModel)]="control.channelNumber3" name="channelNumber3" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5" for="departMentId">传送模式：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入传送模式" [(ngModel)]="control.transferMode3" name="transferMode3" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="控台位置标记">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                     style="height:500px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                            (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue"
+                            [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+    <reportOriganzationModel #reportOriganzationModel (modalSave)="getSelectNode($event)"></reportOriganzationModel>
+</div>

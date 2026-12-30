@@ -1,0 +1,33 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal"
+     aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content orig_tree">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>设置时控计划</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group row">
+                            <label class="col-3">时控计划：</label>
+                            <div class="col-9 alarm_shows" style="line-height: 1">
+                                    <span *ngFor="let item of aChecks;" class="col-2">
+                                        <p-radioButton name="grou_{{item.id}}" [label]="item.timeControlName" [value]="item.id" [(ngModel)]="selectTime"></p-radioButton>
+                                    </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="setAndSave()">{{l("Save")}}</button>
+            </div>
+        </div>
+    </div>
+</div>

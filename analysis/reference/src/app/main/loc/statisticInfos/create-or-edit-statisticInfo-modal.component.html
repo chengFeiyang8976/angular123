@@ -1,0 +1,112 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #statisticInfoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="statisticInfo.id">{{l("EditStatisticInfo")}}</span>
+                        <span *ngIf="!statisticInfo.id">{{l("CreateNewStatisticInfo")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="StatisticInfo_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" id="StatisticInfo_Name" maxlength="8" class="s-input"
+                                        [(ngModel)]="statisticInfo.name" name="Name" placeholder="请输入统计名称"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">选择地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            type="text" disabled placeholder="请选择地图">
+                                        <div class="input-group-append">
+                                            <button class="btn  btn-sm  btn-primary blue"
+                                                (click)="openSelectLMapModal()" type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn  btn-sm  btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <input class="form-control" name="statisticInfo.lMapId" [(ngModel)]="statisticInfo.lMapId"
+                            type="text" hidden>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4"
+                                    for="StatisticInfo_BeginTime">{{l("BeginTime")}}</label>
+                                <div class="col-8">
+                                    <input type="time" class="s-input" [(ngModel)]="beginTime" name="StatisticInfo_BeginTime"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_EndTime">{{l("EndTime")}}</label>
+                                <div class="col-9">
+                                    <input type="time" class="s-input" [(ngModel)]="endTime" name="StatisticInfo_EndTime"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="区域选择">
+                                <div #regionMapDiv ref="regionMap" id="regionMap" class="regionMap"
+                                    style="height:400px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+
+                            <tab heading="标签选择" style="height: 400px;">
+                                <p-tree [value]="markerTreeData" [propagateSelectionUp]="false"
+                                [propagateSelectionDown]="true" (onNodeSelect)="onMapSelect($event)" [filter]="false"
+                                    [style]="{'background-color':'#00202f','color':'white', 'height': '400px'}" selectionMode="checkbox"
+                                    (onNodeUnselect)="onNodeUnselect($event)"
+                                    [(selection)]="selectedMarkers">
+                                    <ng-template let-node pTemplate="default">
+                                        <div>
+                                            <span>
+                                                {{node.label}}
+                                            </span>
+                                            <!-- <small style="font-size: .82em; opacity: .5;">{{node.memberCount}}
+                                                {{'Members' | localize}},
+                                                {{node.roleCount}} {{'Roles' | localize}}</small> -->
+                                        </div>
+                                    </ng-template>
+                                </p-tree>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue"
+                        [disabled]="!statisticInfoForm.form.valid" [buttonBusy]="saving"
+                        [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <statisticInfoLMapLookupTableModal #statisticInfoLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </statisticInfoLMapLookupTableModal>
+
+</div>

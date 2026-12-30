@@ -1,0 +1,57 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}" (onShown)="onShown()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{deviceFireInfo.id ? '编辑灭火器绑定信息' : '新增灭火器绑定信息'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceFireInfo_deviceName">灭火器名称<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写灭火器名称" maxlength="32" id="deviceFireInfo_deviceName"
+                                        class="s-input" [(ngModel)]="deviceFireInfo.deviceName" name="deviceName" />
+                                </div>                               
+                            </div> 
+                        </div>                        
+                    </div> 
+                     <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceFireInfo_alarmContent">报警内容<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写报警内容" maxlength="32" id="deviceFireInfo_alarmContent"
+                                        class="s-input" [(ngModel)]="deviceFireInfo.alarmContent" name="alarmContent" />
+                                </div>                               
+                            </div> 
+                        </div>                        
+                    </div> 
+                     <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceFireInfo_imei">唯一识别码<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写唯一识别码" maxlength="32" id="deviceFireInfo_imei"
+                                        class="s-input" [(ngModel)]="deviceFireInfo.imei" name="imei" />
+                                </div>                               
+                            </div> 
+                        </div>                        
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="saving"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div> 
+   
+</div>

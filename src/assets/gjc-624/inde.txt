@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>盈成展示项目</title>
+    <meta charset="utf-8">
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+        }
+    </style>
+    <script src="js/htcore.min.js"></script>
+    <script src="js/htcore.v1.0.1.js"></script>
+    <script src="js/HtMap.js"></script>
+    <script src="js/start.js"></script>
+</head>
+
+<body onload="Ok()">
+    <div id="bt" class="sidebar">
+        <button style="margin-top: 3px;" onclick="SetPoint()">添加人员</button>
+        <button style="margin-top: 3px;" onclick="testMove()">测试人员移动</button>
+        <button style="margin-top: 3px;" onclick="OffLine()">下线人员</button>
+        <button style="margin-top: 3px;" onclick="MonitorTo()">严控人员</button>
+        <button style="margin-top: 3px;" onclick="CancelMonitor()">取消严控</button>
+        <button style="margin-top: 3px;" onclick="DrowFence()">显示电子围栏</button>
+        <button style="margin-top: 3px;" onclick="CancelFence()">取消电子围栏</button>
+        <button style="margin-top: 3px;" onclick="ShowPersonTag()">显示人员标签</button>
+        <button style="margin-top: 3px;" onclick="CancelPersonTag()">取消人员标签</button>
+    </div>
+    <div style="height: 100%;width: 100%;" id="container"></div>
+    <script>
+        var start;
+        function Ok() {
+            start = new Starter();
+            start.initEngineContainer({
+                container: "container",
+                basicPath: "../src/",
+            }, function (res) {
+                //对象初始化成功
+                if (res.code == 0) {
+                    let sceneNames = res.sceneNames;
+                    let myDiv = document.getElementById("bt");
+                    for (let i = 0; i < sceneNames.length; i++) {
+                        let n = sceneNames[i];
+                        var html = myDiv.innerHTML;
+                        myDiv.innerHTML = html + '<button style="margin-top: 3px;" onclick="switchScene(`' + n + '`)">' + n + '</button>';
+                    }
+                }
+                //打印所有场景对象
+                console.log(res)
+                //场景切换监听
+                start.sceneChangeListener("sceneChange", function (res) {
+                    console.log(res);
+                });
+            })
+        }
+
+        //切换场景-ok
+        function switchScene(name) {
+            start.ChangeSceneto(name);
+        }
+        //添加人员坐标-ok
+        function SetPoint() {
+            var o = { map: "01", x: 552, y: 1387, id: "123" };
+            start.SetPoint(o);
+        }
+
+        //测试人员移动-ok
+        function testMove() {
+            var o = { map: "03", x: 952, y: 1387, id: "123" };
+            start.SetPoint(o);
+        }
+        //下线人员-ok
+        function OffLine() {
+            let o = { id: "123" };
+            start.OffLine(o);
+        }
+
+        //严控人员-ok
+        function MonitorTo(){
+            let o = { id: "123" };
+            start.MonitorTo(o,function(res){
+                console.log(res)
+            });
+        }
+
+        //取消严控-ok
+        function CancelMonitor(){
+            let o = { id: "123" };
+            start.CancelMonitor(o,function(res){
+                console.log(res)
+            });
+        }
+
+        //显示电子围栏-ok
+        function DrowFence(){
+            var o={id:"1区电子围栏",map:"01",color:0x0000CD,height:20,opacity:0.4,posintArr:[{x:566,y:1391},{x:955,y:1391},{x:789,y:1595}]};
+            start.DrowFence(o);
+        }
+
+        //取消电子围栏-ok
+        function CancelFence(){
+            let o = {id:"1区电子围栏"};
+            start.CancelFence(o);
+        }
+        //显示人员标签-ok
+        function ShowPersonTag(){
+            let o = {name:"小张",id:"123"};
+            start.ShowPersonTag(o);
+        }
+        //取消人员标签-ok
+        function CancelPersonTag(){
+            let o = {id:"123"};
+            start.CancelPersonTag(o);
+        }
+
+
+    </script>
+
+    <style>
+        .sidebar {
+            margin-top: 80px;
+            width: 5.5%;
+            height: 30px;
+            border-radius: 8px;
+            text-align: center;
+            left: 10px;
+            position: absolute;
+            z-index: 1;
+            opacity: 0.8;
+        }
+    </style>
+</body>
+
+</html>

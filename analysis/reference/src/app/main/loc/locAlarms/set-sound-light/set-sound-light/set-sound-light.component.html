@@ -1,0 +1,55 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+  aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form *ngIf="active" #lVideoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            <span>设置声光报警</span>
+          </h4>
+          <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-3" for="LMap_Name">IP地址</label>
+                <div class="col-9">
+                  <input type="text" maxlength="32" class="s-input" [(ngModel)]="form.ip" name="ip" placeholder="请输入IP地址" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-3" for="LMap_FilePath">端口</label>
+                <div class="col-9">
+                  <input type="number" class="s-input" placeholder="请输入端口" [(ngModel)]="form.port" name="port"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-3" for="LMap_Name">传输路</label>
+                <div class="col-9">
+                  <input type="number" maxlength="32" class="s-input" [(ngModel)]="form.channel" name="channel" placeholder="请输入传输路" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary" (click)="close()">取消</button>
+          <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')">
+            <i class="fa fa-save"></i>
+            <span>保存</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

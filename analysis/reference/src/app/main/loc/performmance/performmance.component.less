@@ -1,0 +1,170 @@
+.ol-popup {
+  position: absolute;
+  background-color: rgba(0, 32, 47, .9);
+  -webkit-filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.2));
+  padding: 15px;
+  border-radius: 10px;
+  bottom: 10px;
+  left: -50px;
+  min-width: 240px;
+  color: #00FFFF;
+}
+
+.ol-popup:after,
+.ol-popup:before {
+  top: 100%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  /* background-color: rgba(0, 32, 47, .9); */
+  position: absolute;
+  pointer-events: none;
+}
+
+.ol-popup:after {
+  border-top-color: rgba(0, 32, 47, .9);
+  border-width: 10px;
+  left: 48px;
+  margin-left: -10px;
+}
+
+.ol-popup:before {
+  border-top-color: rgba(0, 32, 47, .9);
+  border-width: 11px;
+  left: 48px;
+  margin-left: -11px;
+}
+
+.ol-popup-closer {
+  text-decoration: none;
+  position: absolute;
+  top: 2px;
+  right: 8px;
+}
+
+.ol-popup-closer:hover {
+cursor: pointer;
+}
+
+.ol-popup-closer:after {
+  content: "✖";
+} 
+.loading-box {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background-color: rgba(0,0,0,.5);
+}
+.loading-box i {
+  position: relative;
+  left: 50%;
+  top: 50%;
+}
+.calendar-time input {
+  width: 200px
+}
+.time-label {
+  display: inline-block;
+  width: 80px;
+  margin-top: auto;
+  margin-bottom: auto;
+  text-align: left;
+}
+.checkbox-margin {
+  margin-left: 15px
+}
+.operate {
+  width: 273px;
+  margin: 0 auto;
+  // background-color: #ff8080;
+}
+.ui-widget-content {
+  width: 100px !important;
+}
+// 轨迹进度条
+.scroll {
+  position: relative;
+  width: 260px;
+  height: 13px;
+  background-color: #001f30;
+  .mask{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 13px;
+    background-color: #00FFFF;
+    z-index: 1;
+  }
+  .bar {
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-block;
+    width: 2px;
+    height: 13px;
+    background-color: #369;
+    z-index: 2;
+  }
+  .bar::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #369;
+    z-index: 2;
+  }
+}
+.slider-time {
+  text-align: left;
+  margin: 10px 0;
+}
+.ban_tab {
+  width: 100%;
+  background: #0e5e7d;
+  text-align: center;
+  margin: 0 0 15px 0;
+  line-height: 36px;
+  color: #fff;
+  font-size: 18px;
+}
+.drop_list {
+  display: flex;
+  flex-direction: row;
+}
+.max_td {
+  // position: relative;
+  width: 180px;
+  margin: 0 auto;
+  // text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tootip_box {
+  display: inline-block;
+  max-height: 300px;
+  overflow: auto;
+}
+.ori_select_btn {
+  display: inline-block;
+  vertical-align: middle;
+  padding-top: .8em;
+  margin-left: 45px;
+  button {
+    width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    // margin: 0 10px;
+  }
+}

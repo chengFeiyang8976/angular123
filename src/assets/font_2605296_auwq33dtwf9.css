@@ -1,0 +1,86 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 2605296 */
+  /* src: url('//at.alicdn.com/t/font_2605296_auwq33dtwf9.woff2?t=1623896449855') format('woff2'),
+       url('//at.alicdn.com/t/font_2605296_auwq33dtwf9.woff?t=1623896449855') format('woff'),
+       url('//at.alicdn.com/t/font_2605296_auwq33dtwf9.ttf?t=1623896449855') format('truetype'); */
+       src: url('../assets/font_2605296_auwq33dtwf9.woff2') format('woff2'),
+       url('../assets/font_2605296_auwq33dtwf9.woff?t=1623896449855') format('woff'),
+       url('../assets/font_2605296_auwq33dtwf9.ttf?t=1623896449855') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-wenduxiajiang1:before {
+  content: "\e622";
+}
+
+.icon-wenduxiajiang:before {
+  content: "\e9ae";
+}
+
+.icon-iconku_Artboard:before {
+  content: "\e615";
+}
+
+.icon-icon_shibai:before {
+  content: "\e626";
+}
+
+.icon-jinru:before {
+  content: "\e600";
+}
+
+.icon-likaiim:before {
+  content: "\e609";
+}
+
+.icon-gaowenbaojing:before {
+  content: "\e63c";
+}
+
+.icon-lahuoche:before {
+  content: "\e60e";
+}
+
+.icon-gongren:before {
+  content: "\e625";
+}
+
+.icon-renyuanchaochubianjie:before {
+  content: "\e6f6";
+}
+
+.icon-jinggao:before {
+  content: "\e61e";
+}
+
+.icon-baojing:before {
+  content: "\e6a4";
+}
+
+.icon-chuku:before {
+  content: "\e67d";
+}
+
+.icon-dianliu:before {
+  content: "\e68a";
+}
+
+.icon-xiaofangyali:before {
+  content: "\e602";
+}
+
+.icon-gaowen:before {
+  content: "\e7a9";
+}
+
+.icon-SOS:before {
+  content: "\e79b";
+}
+

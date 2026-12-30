@@ -1,0 +1,204 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="dropdown_center">
+      <div class="top clearFloat">
+        <div class="left fl">         
+          <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_200': true}" href="javascript:;">WIFI设备管理</a> 
+          <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_200': true}" href="javascript:;">手持设备管理</a>          
+        </div>
+        <div class="fr" *ngIf="currentTabIdx == 0">
+          <div class="table_opera clearFloat">
+            <div class="t_m member_list analyze_center">
+              <label>设备选择：</label>
+              <p-dropdown [showClear]="true" [options]="devices" placeholder="请选择设备" [filter]="true"
+                [virtualScroll]="true" itemSize="30" (onChange)="onSelectMarker($event)">
+              </p-dropdown>
+            </div>           
+            <div class="operate_btn">
+                <!-- <div class="a_h">
+                    <button icon="pi pi-refresh" (click)="reset()" pButton type="button" label="重置查询"></button>
+                </div>  -->
+                <div class="a_h" *ngIf="PermissionView==false">
+                  <p-fileUpload customUpload="true" [disabled]="isImport" name="ExcelFileUpload" #ExcelFileUpload id="ExcelFileUpload"
+                    maxFileSize="10000000" mode="basic" accept=".xls,.xlsx" auto="auto"  (uploadHandler)="importDevice($event)"
+                    (onError)="onUploadiniError()" chooseLabel="导入">
+                  </p-fileUpload>
+                </div>
+                <div class="a_h" *ngIf="PermissionView==false">
+                  <button icon="pi pi-download" (click)="DownLoadDevice()" pButton type="button" label="导出"></button>
+                </div>
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDevice()" pButton type="button"
+                      label="添加WIFI设备"></button>
+                </div>             
+            </div>
+          </div>
+        </div>    
+        <div class="fr" *ngIf="currentTabIdx == 1">
+          <div class="table_opera clearFloat">                      
+            <div class="operate_btn">             
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDeviceInHand()" pButton type="button"
+                      label="添加手持设备"></button>
+                </div>             
+            </div>
+          </div>
+        </div>       
+      </div>
+    </div>
+
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 0">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                设备ID
+              </td>
+              <td style="width: 110px">
+                设备名称
+              </td>
+              <td style="width: 110px">
+                所在地图
+              </td>            
+              <td style="width: 110px">
+                设备SSID
+              </td>
+              <td style="width: 110px">
+                设备接收信号强度
+              </td>
+              <td style="width: 110px">
+                设备信道号
+              </td>
+              <td style="width: 180px">
+                备注
+              </td>
+              <td style="width: 110px">
+               添加时间
+              </td>              
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records">             
+              <td style="width:110px">
+                {{record.deviceMac}}
+              </td>
+              <td style="width:110px">
+                {{record.deviceName}}
+              </td> 
+              <td style="width:110px">
+                {{getMapByCode(record.mapCode-1) || '--'}}
+              </td>                        
+              <td style="width:110px">
+                {{record.ssid || '--'}}
+              </td>
+              <td style="width:110px">
+                {{record.signalIntension || '--'}}
+              </td>
+              <td style="width:110px">
+                {{record.channel || '--'}}
+              </td>
+              <!-- <td style="width:110px">
+                {{record.highPrecisionDeviceDto.lon==0?'--':record.highPrecisionDeviceDto.lon+'°'}}
+              </td>
+              <td style="width:110px">
+                {{record.highPrecisionDeviceDto.lat==0?'--':record.highPrecisionDeviceDto.lat+'°'}}
+              </td>
+              <td style="width:110px">
+                {{record.highPrecisionDeviceDto.alt==0?'--':record.highPrecisionDeviceDto.alt+'mm'}}
+                <!-- {{record.highPrecisionDeviceDto.alt+'mm' || '--'}} -->
+              <!-- </td>
+              <td style="width:110px">             
+                {{ deviceType[record.highPrecisionDeviceDto.deviceType]=='DatumPoint'?record.highPrecisionDeviceDto.initDistance+'mm' || '--':'--'}}
+              </td> -->
+              <td style="width:110px">
+                {{record.remake || '--'}}
+              </td>
+              <td style="width:110px">
+                <span *ngIf="record.addTime">
+                  {{record.addTime | momentFormat:'L'}}
+                </span>
+                <span *ngIf="!record.addTime">-</span>
+              </td>             
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceManageModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDevice(record)">{{l('Delete')}}</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>  
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 1">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                设备ID
+              </td>
+              <td style="width: 110px">
+                设备名称
+              </td>  
+              <td style="width: 110px">
+               添加时间
+              </td>              
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records">             
+              <td style="width:110px">
+                {{record.deviceMac}}
+              </td>
+              <td style="width:110px">
+                {{record.deviceName}}
+              </td>   
+              <td style="width:110px">
+                <span *ngIf="record.addTime">
+                  {{record.addTime | momentFormat:'L'}}
+                </span>
+                <span *ngIf="!record.addTime">-</span>
+              </td>             
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceInHandManageModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceInHand(record)">{{l('Delete')}}</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>    
+  </div>
+  <createOrEditDeviceManageModal #createOrEditDeviceManageModal (modalSave)="getDeviceList()">
+  </createOrEditDeviceManageModal> 
+  <createOrEditDeviceInHandManageModal #createOrEditDeviceInHandManageModal (modalSave)="getDeviceInHandInfoList()">
+  </createOrEditDeviceInHandManageModal> 
+    <!-- <reportOriganzationModel #reportOriganzationModel (modalSave)="getSelectNode($event)"></reportOriganzationModel> -->
+ 
+    
+
+</div>

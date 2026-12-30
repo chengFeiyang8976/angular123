@@ -1,0 +1,16 @@
+<div ktOffcanvas [options]="offcanvasOptions"  style="margin-left: 400px;" class="kt-header-menu-wrapper" id="kt_header_menu_wrapper">
+    <div id="kt_header_menu" ktMenu [options]="menuOptions" class="kt-header-menu kt-header-menu-mobile ">
+        <ul class="kt-menu__nav">
+            <ng-container *ngFor="let item of menu.items">
+                <li attr.aria-haspopup="true" style="padding-left: 10px;" *ngIf="showMenuItem(item)" data-ktmenu-submenu-toggle="click"
+                    routerLinkActive="kt-menu__item--active">
+                    <a *ngIf="!item.external" [routerLink]="item.route" [queryParams]="item.parameters"
+                        class="kt-menu__link">
+                        <img class="clickable-item" style="height: 70px;width:70px;" src="{{item.icon}}">
+                    </a>
+                </li>
+            </ng-container>
+
+        </ul>
+    </div>
+</div>

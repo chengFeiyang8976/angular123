@@ -1,0 +1,134 @@
+<div class="list1_center">
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a class="active" href="javascript:;">访客查询</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="t_m member_list">
+                        <label>到院日期：</label>
+                        <input class="e_input" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter" (bsValueChange)="onChangeTime()"
+                               type="datetime" bsDatepicker placeholder="到院日期" [(ngModel)]="minGenerateTimeFilter._d">
+                    </div>
+                    <div class="t_m member_list analyze_center">
+                        <label>人员选择：</label>
+                        <p-dropdown (onChange)="onChange($event)" [options]="markers"
+                                    [filter]="true" [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedMarker">
+                        </p-dropdown>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h">
+                            <button icon="pi pi-search" (click)="fetchArrend()" pButton type="button" label="查询"></button>
+                        </div>  
+                        <div class="a_h">
+                            <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload" #ExcelFileUpload
+                              maxFileSize="10000000" mode="basic" accept=".xls,.xlsx" (uploadHandler)="importMacAndRFID($event)"
+                              (onError)="onUploadiniError()" chooseLabel="导入">
+                            </p-fileUpload>
+                        </div>                     
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 150px">
+                            姓名
+                        </td>
+                        <td style="width: 80px">
+                            性别
+                         </td>
+                        <td style="width: 150px">
+                            身份证号
+                        </td>                       
+                        <td style="width: 150px">
+                            身份类型
+                        </td>
+                        <td style="width: 150px">
+                            进院时间
+                        </td>                       
+                        <td style="width: 150px">
+                            是否离院
+                        </td>
+                        <td style="width: 150px">
+                            离院时间
+                        </td>
+                        <td style="width: 150px">
+                            目标地点
+                        </td>
+                        <td style="width: 150px">
+                            创建时间
+                        </td>
+                        <td style="width: 150px">
+                            绑定RFID
+                         </td>
+                        <td style="width: 150px">
+                           绑定mac
+                        </td>
+                        <td style="width: 150px">
+                            操作
+                         </td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width:150px">
+                            {{record.personName}}
+                        </td>   
+                        <td style="width:80px">
+                            {{record.personSex}}
+                        </td>                   
+                        <td style="width:150px">
+                            {{record.identityCardId}}
+                        </td>  
+                        <td style="width:150px">
+                            {{record.identityType}}
+                        </td> 
+                        <td style="width:150px">
+                            {{record.bindTime}}
+                        </td>  
+                        <td style="width:150px">
+                            {{record.isLeave==true?'是':'否'}}
+                        </td> 
+                        <td style="width:150px">
+                            {{record.leaveTime}}
+                        </td> 
+                        <td style="width:150px">
+                            {{record.accessAddr}}
+                        </td>  
+                        <td style="width:150px">
+                            {{record.create_time | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+                        </td> 
+                        <td style="width:150px">
+                            {{record.rfidId}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.mac}}
+                        </td> 
+                        <td style="width:150px">
+                            <a href="javascript:;" 
+                            (click)="checkTrace(record)">查看轨迹</a>
+                        </td>  
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="totalRecordsCount"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>       
+    </div>
+</div>

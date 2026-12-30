@@ -1,0 +1,85 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="locRangeSetting.id">
+                            修改区域
+                        </span>
+                        <span *ngIf="!locRangeSetting.id">
+                            新增区域
+                        </span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="LocAlarm_Name" class="s-input"
+                                        placeholder="请输入区域名称" [(ngModel)]="locRangeSetting.name" name="Name" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="locRangeSetting.lMapId" [(ngModel)]="locRangeSetting.lMapId" type="text"
+                                hidden>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4">区域类型：</label>
+                                <p-dropdown class="col-8" (onChange)="onChangeClass($event)" [options]="classGroup"
+                                            [filter]="false" [virtualScroll]="false" [ngModelOptions]="{standalone: true}" itemSize="30" [(ngModel)]="selectClassInfo">
+                                </p-dropdown>
+                            </div>
+                        </div>                        
+                    </div>
+                   
+                    <div class="row" [hidden]="isOutBounds">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab [heading]="disabledRegion ? '当前地图' : '区域选择'">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:400px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>                            
+                        </tabset>
+                    </div>                   
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!locAlarmForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+
+</div>

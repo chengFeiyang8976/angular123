@@ -1,0 +1,174 @@
+/* You can add global styles to this file, and also import other style files */
+/*@import "~cesium/Build/Cesium/Widgets/widgets.css";*/
+.margin-left-5 {
+    margin-left: 5px !important;
+}
+
+.margin-right-5 {
+    margin-right: 5px !important;
+}
+
+.margin-top-5 {
+    margin-top: 5px !important;
+}
+
+.margin-top-15 {
+    margin-top: 15px !important;
+}
+
+.margin-bottom-5 {
+    margin-bottom: 5px !important;
+}
+
+.margin-bottom-5 {
+    margin-bottom: 5px !important;
+}
+
+.margin-bottom-15 {
+    margin-bottom: 15px !important;
+}
+
+.padding-left-5 {
+    padding-left: 5px !important;
+}
+
+.padding-right-5 {
+    padding-right: 5px !important;
+}
+
+.padding-top-5 {
+    padding-top: 5px !important;
+}
+
+.padding-bottom-5 {
+    padding-bottom: 5px !important;
+}
+
+.width-percent-5 {
+    width: 5%;
+}
+
+.width-percent-10 {
+    width: 10%;
+}
+
+.width-percent-15 {
+    width: 15%;
+}
+
+.width-percent-20 {
+    width: 20%;
+}
+
+.width-percent-30 {
+    width: 30%;
+}
+
+.width-percent-40 {
+    width: 40%;
+}
+
+.width-percent-50 {
+    width: 50%;
+}
+
+.width-percent-100 {
+    width: 100%;
+}
+
+/* Sweet alert */
+
+.swal2-title {
+    display: inline-block !important;
+}
+
+body.swal2-height-auto {
+    height: inherit !important;
+}
+
+.swal2-popup.swal2-toast {
+    padding: 12px 10px 12px 0px !important;
+}
+
+@keyframes glowing {
+    0% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: .3;
+    }
+}
+
+.glowing {
+    animation: glowing 2s infinite;
+}
+.bs-datepicker-predefined-btns button:last-of-type {
+    display: none !important;
+}
+.cesium-popup {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    text-align: left;
+}
+.cesium-popup-background {
+    background: rgba(35,72,72,.6);
+    border-radius: 6px;
+}
+.cesium-popup-content-wrapper {
+    text-align: center;
+    max-height: 600px;
+    overflow-y: auto;
+    box-shadow: 0 3px 14px rgba(0,0,0,.4);
+    text-align: left;
+    border-radius: 3px;
+}
+.cesium-popup-color {
+    color: white;
+}
+.cesium-popup-content {
+    margin: 15px 10px 10px;
+    line-height: 1.4;
+    font-size: 13px;
+    max-width: 439px;
+    min-width: 50px;
+}
+.cesium-popup-tip-container {
+    margin: 0 auto;
+    width: 40px;
+    height: 13px;
+    position: relative;
+    overflow: hidden;
+}
+.cesium-popup-tip {
+    box-shadow: 0 3px 14px rgba(0,0,0,.4);
+    width: 17px;
+    height: 17px;
+    padding: 1px;
+    margin: -10px auto 0;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+.cesium-popup-close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 4px 0 0;
+    text-align: center;
+    width: 18px;
+    height: 14px;
+    font: 16px/14px Tahoma,Verdana,sans-serif;
+    text-decoration: none;
+    font-weight: 700;
+    background: transparent;
+    z-index: 9999;
+}
+.cesium-popup-close-button:hover {
+    cursor: pointer;
+    color: #23527c;
+}

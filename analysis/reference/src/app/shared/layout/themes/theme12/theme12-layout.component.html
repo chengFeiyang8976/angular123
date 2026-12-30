@@ -1,0 +1,127 @@
+<div class="header" style="display: block;">
+    <div class="map_header clearfix index_top">
+        <div class="menu menu_left">
+                <div class="top_left fl">
+                    <span dropdown>
+                        <span class="clickable-item" dropdownToggle data-toggle="dropdown">
+                          <span>{{currentTitle}}</span>
+                            <img src="assets/images/index1.png" />
+                        </span>
+                        <ul *dropdownMenu class="dropdown-menu" style="z-index: 99999999">
+                            <ng-container *ngFor="let item of menu.items">
+                                <li *ngIf="isShowMenu(item)">
+                                    <a *ngIf="!item.external"
+                                        (click)="changeMenu(item.name)"
+                                        [routerLink]="item.route"
+                                        [queryParams]="item.parameters">
+                                        {{item.name}}
+                                    </a>
+                                </li>
+                                <li *ngIf="!isShowMenu(item)">
+                                    <a href="javascript:;" class="hide-menu">{{item.name}}</a>
+                                </li>
+                            </ng-container>
+                        </ul>
+                    </span>
+                </div>
+        </div>
+        <img src="assets/images/header_bg1.png">
+        <span class="main_title">
+            <!-- <p class="s_title">山东嘉兰华机电设备有限公司<br/>{{systemTitle}}</p> -->
+            <!-- <p class="s_title">陕煤集团小保当矿业有限公司<br/>{{systemTitle}}</p>            -->
+            <!-- <p class="s_title">XX集团XXXXXXXX有限公司<br/>{{systemTitle}}</p> -->
+            <p class="s_title">{{systemTitle}}</p>            
+            <!-- <p class="s_title">WIFI信号分析定位教学操作实践<br/>{{systemTitle}}</p> -->
+        </span>
+        <div class="menu menu_right">
+            <div class="date_time">
+                <div class="d_t_i time">
+                    <span>
+                        {{now|date:'HH:mm:ss'}}
+                    </span>
+                </div>
+                <div class="d_t_i date">
+                    <span>
+                        {{now|date:'yyyy-MM-dd'}}
+                    </span>
+                </div>
+            </div>
+<!--                <span class="socket_time">{{currentDateTime  | date:'yyyy-MM-dd HH:mm:ss'}}</span>-->
+                <div class="top_right fr">
+                    <span dropdown>
+                        <span class="clickable-item">
+                            <a href="javascript:;" style="vertical-align: middle">{{currentUser}}</a>
+                            <img dropdownToggle class="ig2 clickable-item" data-toggle="dropdown"
+                                src="assets/images/index3.png" />
+                        </span>
+                        <ul *dropdownMenu class="dropdown-menu" id="slide_menu1">
+                            <li (click)="toUsers()">
+                                <a href="javascript:;">用户管理</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" [routerLink]="['/app/admin/organization-units']">机构管理</a>
+                            </li>
+                            <li>
+                                <a href="javascript:;" (click)="logout()">退出</a>
+                            </li>
+                        </ul>
+                    </span>
+                </div>
+        </div>
+    </div>
+</div>
+<div class="index_center w1360">
+    <router-outlet></router-outlet>
+</div>
+<p-dialog width="300" header="请输入管理密码" [(visible)]="displayPasswordModel">
+    <form *ngIf="displayPasswordModel" #lVideoForm="ngForm" novalidate (ngSubmit)="toLogin()" autocomplete="off">
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group row">
+                        <label class="col-4" for="Admin_User">管理密码：</label>
+                        <div class="col-8">
+                            <input type="password" [(ngModel)]="menuInput.pswd" placeholder="请输入密码"
+                                id="Admin_User" class="s-input" name="user" />
+                        </div>
+                        <input type="text" hidden [(ngModel)]="menuInput.username" name="username" />
+                    </div>
+                    <p class="warn_text"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i>如忘记请联系工程人员</p>
+                </div>
+            </div>
+            <p-footer style="text-align: center;">
+                <div class="opera_btn">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="closePassword()">取消</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+                        [busyText]="l('SavingWithThreeDot')">
+                        <span>确定</span>
+                    </button>
+                </div>
+            </p-footer>
+        </div>
+    </form>
+</p-dialog>
+<div class="lightAlarm" *ngIf="isShowLightAlarm==true"> 
+    <span class="pi pi-times lightAlarmError" (click)="closelightAlarm()"></span>
+    <i class="pi pi-exclamation-triangle" style="font-size: 2em;vertical-align: middle;position: absolute;top: 6px;"></i>
+    <h5 style="display: inline;vertical-align: middle;position: absolute;top: 9px;left: 39px;">消息</h5>
+    <div *ngIf="light_alarm_list.length > 0" class="ui-g" style="margin-top: 16px;">
+        <div class="ui-g-6 alarm_type" *ngFor="let item of light_alarm_list"
+             (click)="toAlarmInfo(item)" style="cursor: pointer;">
+            <i [ngClass]="['iconfont', item.icon]" [ngStyle]="{'color': yellow}"></i>
+            {{item.alarmName}}
+            <span>({{item.alarmCount}})</span>
+        </div>
+    </div>
+    <!-- <ul class="c_lightAlarm" style="text-align: center;">
+        <li class="c_lightAlarmInfo open">过压报警：0</li>
+        <li class="c_lightAlarmInfo normal">欠压报警：0</li>
+        <li class="c_lightAlarmInfo close_l">高温报警：0</li>
+        <li class="c_lightAlarmInfo close_l">低温报警：0</li>
+        <li class="c_lightAlarmInfo close_l">掉电报警：0</li>           
+    </ul> -->
+</div>
+<!--<div class="index_foot2">-->
+<!--    <span style="color: #fff;margin-top: 20px;position: absolute;display: block;text-align: center;width: 100%;">{{currentCopyrightInfo}}</span>-->
+<!--    <span>版本号：2.2.7RC</span>-->
+<!--</div>-->

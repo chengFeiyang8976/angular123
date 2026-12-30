@@ -1,0 +1,143 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+     aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="form.id">编辑灯具</span>
+                        <span *ngIf="!form.id">新增灯具</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="lightName">灯具名称：</label>
+                                <div class="col-9"><input type="text" maxlength="32" id="lightName" class="s-input"
+                                                          placeholder="请输入灯具名称" [(ngModel)]="form.lightName" name="lightName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">地图：</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                               placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                    type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                    (click)="setLMapIdNull()">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="control.lMapId" [(ngModel)]="form.lMapId" type="text"
+                                   hidden>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="lightAddress">Mac地址：</label>
+                                <div class="col-9"><input type="text" maxlength="12" id="lightAddress" class="s-input"
+                                                          (input)="setIdentify($event)"
+                                                          placeholder="请输入设备Mac地址" [(ngModel)]="form.lightAddress" name="lightAddress" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="controlTableId">所属控台：</label>
+                                <div class="col-9">
+                                    <button class="btn btn-sm btn-primary blue" id="controlTableId" (click)="lightControlTableModel.show()"
+                                            type="button">{{ selectControlLabel ? selectControlLabel : '选择控台'}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="form.id">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3">所属链路：</label>
+                                <div class="col-9 alarm_shows" style="line-height: 1">
+                                    <span *ngFor="let item of aLink;" class="col-2">
+                                        <p-radioButton  name="grou_{{item.value}}" [value]="item.value" [label]="item.label"  [(ngModel)]="selectedCategories"
+                                                        [inputId]="item.value"  (onClick)="checkLinkNumber($event, item.value)"></p-radioButton>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3">灯具高度：</label>
+                                <div class="col-9">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入灯具高度" [(ngModel)]="form.lightHeight" name="lightHeight" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5">网络号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入网络号" [(ngModel)]="form.netWorkNumber" name="networkNumber" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5">通道号：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入通道号" [(ngModel)]="form.channelNumber" name="channelNumber" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-5">传送模式：</label>
+                                <div class="col-7">
+                                    <input type="text" maxlength="32" class="s-input"
+                                           placeholder="请输入传送模式" [(ngModel)]="form.transferMode" name="transferMode" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="设备位置标记">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                     style="height:500px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                            (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue"
+                            [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+    <lightControlTableModel #lightControlTableModel (modalSave)="getSelectNode($event)"></lightControlTableModel>
+</div>

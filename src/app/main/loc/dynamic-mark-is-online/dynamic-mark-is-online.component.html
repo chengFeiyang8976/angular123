@@ -1,0 +1,108 @@
+
+
+
+<div class="list1_center">
+  <div class="det">
+      <div class="top clearFloat">
+          <div class="left fl">
+              <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx == 0}" href="javascript:;">动态点名</a>            
+          </div>
+          <!-- <div class="fr">
+              <div class="table_opera clearFloat">
+                <div class="t_m date_list">
+                  <label class="ng-tns-c31-16">日期：</label>
+                  <input required class="e_input" type="datetime" bsDatepicker
+                  id="LocationMarker_EduTime"
+                  name="LocationMarker_EduTime">
+              </div>
+                <div class="operate_btn">  
+                  <div class="a_h">
+                      <button icon="pi pi-plus-circle" (click)="createLMap()" pButton type="button" label="查询"></button>
+                  </div>
+                </div>
+            </div>
+          </div> -->
+      </div>
+      <div class="row">
+        <tabset #bottomTabs style="width: 50%;padding: 20px 20px 20px 10px;">           
+            <tab heading="人员选择" style="background-color: rgba(0, 36, 102, 0.3);">
+                <div style="height: 740px;">
+                    <p-tree [value]="markerTreeData" [filter]="false" [propagateSelectionUp]="false"
+                        [propagateSelectionDown]="true"
+                        [style]="{'background-color':'rgba(0, 36, 102, 0.3)','color':'white', 'height': '100%'}"
+                        selectionMode="checkbox" (onNodeUnselect)="onNodeUnselect($event)"
+                        (onNodeSelect)="onNodeSelect($event)"                       
+                        [(selection)]="selectedMarkers">
+                        <ng-template let-node pTemplate="default">
+                            <div>
+                                <span>
+                                    {{node.label}}
+                                </span>
+                            </div>
+                        </ng-template>
+                    </p-tree>
+                </div>
+            </tab>
+        </tabset>
+        <tabset #bottomTabs style="width: 50%;padding: 20px 20px 20px 30px;">           
+          <tab heading="人员到岗情况查询" style="background-color: rgba(0, 36, 102, 0.3);">
+              <div style="height: 740px;">
+                <div class="table_opera clearFloat">
+                  <div class="t_m date_list">
+                    <label class="ng-tns-c31-16 c_date">查询日期：</label>
+                    <input required class="e_input" type="datetime" bsDatepicker
+                    id="CurrentGenerateTimeFilter"
+                    name="CurrentGenerateTimeFilter"
+                    [(ngModel)]="CurrentGenerateTimeFilter">
+                </div>
+                  <div class="c_btn">  
+                    <div class="a_h">
+                        <button icon="pi pi-search" (click)="GetResult()" pButton type="button" label="结果查询"></button>
+                        <!-- <button icon="pi pi-download" class="c_DownExcel" (click)="GetResult()" pButton type="button" label="结果导出"></button> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="c-context">
+                  <tabset #bottomTabs class="tabset1" style="width: 32%;padding: 30px 10px 10px 50px;display: inline-block;">           
+                    <tab heading="应到人员({{markerIds.length}}人)" style="background-color: rgba(0, 36, 102, 0.3);">
+                        <div style="height: 550px;">
+                          <div class="c_inner">
+                            <ul class="c_info">
+                              <li *ngFor="let record of markerIds">{{record.name}}({{record.mac}})<span></span></li>                            
+                            </ul>
+                          </div>                        
+                        </div>                        
+                    </tab>
+                    <button icon="pi pi-save" [buttonBusy]="saving" class="c_save" (click)="InfoSave()" pButton type="button" label="保存"></button>
+                  </tabset>
+                  <tabset #bottomTabs class="tabset2" style="width: 32%;padding: 30px 10px 10px 20px;display: inline-block;">           
+                    <tab heading="实到人员({{currentOnline.length}}人)" style="background-color: rgba(0, 36, 102, 0.3);">
+                        <div style="height: 570px;">
+                          <div class="c_inner">
+                            <ul class="c_info">
+                              <li *ngFor="let record of currentOnline">{{record.markName}}({{record.markMac}})<span></span></li>                            
+                            </ul>
+                          </div>                         
+                        </div>
+                    </tab>
+                  </tabset>
+                  <tabset #bottomTabs class="tabset3" style="width: 32%;padding: 30px 10px 10px 20px;display: inline-block;">           
+                    <tab heading="未到人员({{currentOutline.length}}人)" style="background-color: rgba(0, 36, 102, 0.3);">
+                        <div style="height: 570px;">
+                          <div class="c_inner">
+                            <ul class="c_info">
+                              <li *ngFor="let record of currentOutline">{{record.markName}}({{record.markMac}})<span></span></li>                            
+                            </ul>
+                          </div>
+                         
+                        </div>
+                    </tab>
+                  </tabset>
+                </div>
+                
+              </div>
+          </tab>
+        </tabset>
+    </div>
+
+</div>

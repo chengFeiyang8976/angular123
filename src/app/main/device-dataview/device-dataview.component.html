@@ -1,0 +1,225 @@
+<div class="kt-grid__item kt-grid__item--fluid home_main" [ngClass]="[highDefinition ? 'highDefinition' : '']">
+    <div id="tooltip-view" class="cesium-popup">     
+        <div class="cesium-popup-background" style="padding: 1px 0;">
+            <div id="tooltip-content" class="cesium-popup-content cesium-popup-color"></div>
+        </div>
+        <div class="cesium-popup-tip-container">
+            <div class="cesium-popup-tip  cesium-popup-background"></div>
+        </div>
+    </div>
+    <div class="row map_main">          
+       
+
+        <div style="margin-top: 0px;" class="content clear_fix">
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_left']" (click)="toOpen('left_menu_close')"
+            [nzType]="left_menu_close ? 'caret-right' : 'caret-left'" nzTheme="outline"></i>
+            <div [ngClass]="['tab', 'left_tab', left_menu_close ? 'left_tab_close' : '']" style="margin-top: 84px;">            
+                <div class="tab_content1 tab_content_bg1" style="height: 900px;">
+                    <perfect-scrollbar class="tree" style="width: 100%;height: 100%;">
+                      <p-tree [value]="markerTreeData" [filter]="true"  [loading]="origainalLoading" (onNodeExpand)="onNodeExpand($event)"
+                        (onNodeCollapse)="onNodeCollapse($event)"  filterPlaceholder="请输入测距卡名称" [style]="{'background-color':'rgba(19, 45, 79,0.5)','color':'white','height':'100%','padding':'1em 0 1em 0'}">
+                        <ng-template let-node pTemplate="default">
+                           
+                          <div class="treeMember" (contextmenu)="contextMenu($event, node)">
+                            <div>
+                              <span [ngStyle]="{'color': node.data.memberDianliang ? '#00FFFF' : '#C0C0C0'}">
+                                {{node.label}}
+                              </span>
+                              <small *ngIf="node.leaf" style="font-size: .82em; opacity: .5;">
+                                <!-- <i *ngIf="node.data.memberDianliang" class="fa fa-eye original-icon" aria-hidden="true" [ngStyle]="{'color': showYanKong(node) ? 'red' : ''}"></i> -->
+                                <i *ngIf="node.data.memberDianliang" [ngClass]="setPowerStyle(node.data.memberDianliang)" aria-hidden="true" style="font-size: 1.6rem; vertical-align: middle;"></i>
+                                <!-- <i *ngIf="node.data.memberSleeping" class="iconfont icon-biaoqian-shuimian-28" aria-hidden="true" style="font-size: 20px; vertical-align: middle;margin-left: 5px;font-weight: 800; -->
+                                <!-- color: red;"></i> -->
+                              </small>
+                            </div>
+                          </div>
+                        </ng-template>
+                      </p-tree>
+                    </perfect-scrollbar>
+                </div>
+              
+            </div> 
+            <!-- <div class="device-content tab_content_bg4">
+                <div class="title_tf clear_fix">
+                    <p class="tf_left">
+                        <span class="title_text">卡测距实时信息展示</span>
+                    </p>
+                </div>
+                <ul class="device_ul">
+                    <li>
+                        <p>数据上报时间</p>
+                        <p>所属组</p>
+                        <p>测距卡一</p>
+                        <p>测距卡二</p>
+                        <p>实时测距</p>
+                        <p>测距动画</p>
+                    </li>                   
+                    <li *ngFor="let item of cardRealDataInfo"> 
+                        <p style="line-height: 50px;">{{item.create_time| momentFormat:'YYYY/MM/DD HH:mm:ss'}}</p>
+                        <p style="line-height: 50px;">{{item.cardIntervalNum}}</p>
+                        <p style="line-height: 50px;">{{item.cardSN1}}</p>
+                        <p style="line-height: 50px;">{{item.cardSN2}}</p>
+                        <p style="line-height: 50px;">{{item.cardDistance/100.0}}m</p>
+                        <p>
+                            <i class="container">
+                                <div class="distance-container">
+                                    <div class="distance-tag" id="tag1_{{item.cardIntervalNum}}" [style.left]="(133) * (((30-(item.cardDistance / 100.0)))/2 / 30) + 'px'">A</div>
+                                    <div class="distance-tag" id="tag2_{{item.cardIntervalNum}}" [style.right]="(133) * (((30-(item.cardDistance / 100.0)))/2 / 30) + 'px'">B</div>
+                                    <div class="line" id="line"></div>
+                                    <div class="distance-info">
+                                        <div class="distance-value">{{item.cardDistance/100.0}}</div>
+                                        <div class="distance-unit">m</div>
+                                    </div>
+                                </div>
+                            </i>
+                        </p> 
+                    </li> 
+                </ul>
+            </div> -->
+            <div class="device-content tab_content_bg4">
+                <!-- <div class="title_tf clear_fix">
+                    <p class="tf_left">
+                        <span class="title_text">动火智能管控装置上传清单</span>
+                    </p>
+                </div> -->
+                <ul class="device_ul">
+                    <li>
+                        <p>动火安全作业票编号</p>
+                        <p>动火部位</p>
+                        <p>动火项目</p>
+                        <p>卡片编号</p>
+                        <p>电焊机编号</p>
+                        <p>动火人</p>
+                        <p>看火人</p>
+                        <p>配合人</p>
+                        <p>动火作业动态风险管控</p>
+                        <!-- <p>添加时间</p> -->
+                    </li>                   
+                    <li *ngFor="let item of workOrderEditList">
+                        <p>{{item.homeWorkNum}}</p>
+                        <p>{{item.homeWorkPartment}}</p>
+                        <p>{{item.homeWorkProject}}</p>
+                        <p>{{item.cardNum}}</p>  
+                        <p>{{item.deviceNum}}</p>  
+                        <p>{{item.workFirePeople}}</p>  
+                        <p>{{item.lookFirePeople}}</p>  
+                        <p>{{item.cooperatingPeople}}</p>  
+                        <p>{{item.homeWorkProjectCurrentState}}</p>      
+                         <!-- <p style="line-height: 50px;">{{item.addTime| momentFormat:'YYYY/MM/DD HH:mm:ss'}}</p>                  -->
+                    </li> 
+                </ul>
+            </div>
+            <div [ngClass]="['tab', 'right_tab', right_menu_close ? 'right_tab_close' : '']" style="padding-top: 96px;">
+                <perfect-scrollbar>
+                    <div class="tab_content tab_content_bg4">
+                        <div class="title_tf clear_fix">
+                            <p class="tf_left">
+                                <span class="title_text">设备监控</span>
+                            </p>
+                        </div>
+                        <div class="tab_content_main">
+                            <div class="gauge_container">
+                                <div class="gauge_static_main">
+                                    <div class="left_one_chart_sub">
+                                        <div class="left_one_name">
+                                            <i nz-icon nzType="bulb" style="color: rgb(82, 196, 26)" nzTheme="fill"></i>
+                                            <span>报警总量</span>
+                                        </div>
+                                        <span class="left_number">{{sumAlarmCount}}</span>                                    
+                                    </div>
+                                    <div class="left_one_chart_sub">
+                                        <div class="left_one_name">
+                                            <i nz-icon nzType="bulb" style="color: #eee" nzTheme="fill"></i>
+                                            <span>当天报警量</span>
+                                        </div>
+                                        <span class="left_number">{{todaySumAlarmCount}}</span>
+                                    </div>
+                                    <div class="left_one_chart_sub">
+                                        <div class="left_one_name">
+                                            <i nz-icon nzType="control" style="color: rgb(82, 196, 26)" nzTheme="fill"></i>
+                                            <span>未处理报警量</span>
+                                        </div>
+                                        <span
+                                            class="left_number left_number2">{{sumNotDealAlarmCount}}</span>
+                                    </div>
+                                    <div class="left_one_chart_sub">
+                                        <div class="left_one_name">
+                                            <i nz-icon nzType="control" style="color: #eee" nzTheme="fill"></i>
+                                            <span>已处理报警量</span>
+                                        </div>
+                                        <span
+                                            class="left_number left_number2">{{sumDealAlarmCount}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab_content1 tab_content_bg4" style="margin-top: 10px;height: 600px;">
+                        <div class="title_tf clear_fix">
+                            <p class="tf_left">
+                                <i class="iconfont icon-gongzhong"></i>
+                                <span class="title_text">告警记录</span>
+                            </p>                        
+                        </div>
+                        <div class="tab_content_main  alarm_list_info">
+                            <ul>
+                                <li *ngFor="let item of alarmHistoryInfo_filter">
+                                    <div class="alarm_info">
+                                        <i class="people_card_alarm{{item.alarmHistory.alarmType}}"></i>
+                                        <div class="alarm_time">
+                                            <!-- <p>告警时间：{{item.alarmHistory.generateTime | momentFormat:'HH:mm:ss'}}</p> -->
+                                            <p>告警时间：{{item.alarmHistory.generateTime| momentFormat:'HH:mm:ss'}}</p>                                          
+                                            <i class="deal_alarm" *ngIf="!item.alarmHistory.isDeal" (click)="onShowalarmDeal(item.alarmHistory.id)"></i>                                       
+                                        </div>
+                                        <div class="alarm_type_people">
+                                            <p>告警类型：{{item.alarmHistory.name}}</p>
+                                            <p>告警分组：{{item.alarmHistory.mac}}</p>
+                                        </div>
+                                        <div class="alarm_address">
+                                            <p>关联标签：{{item.alarmHistory.relateInfo}}</p>
+                                            <!-- <p>测距卡二：FF02(00000000FF02)</p>                                             -->
+                                        </div>
+                                        <i *ngIf="item.alarmHistory.isDeal" class="processed"></i>
+                                    </div>                                
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </perfect-scrollbar>                
+            </div>
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_right']" (click)="toOpen('right_menu_close')"
+                   [nzType]="right_menu_close ? 'caret-left' : 'caret-right'" nzTheme="outline"></i> 
+        </div> 
+    </div>
+   
+   
+   
+    <div id="alarmDeal" class="dialog_alarmDeal normal_dialog_alarmDeal">
+            <div class="dialog_alarmDeal_header">
+                <p>报警处理</p>
+                <span (click)="onHidealarmDeal()" id="dialog_alarmDeal_close" class="large-close">关闭</span>
+            </div>
+            <div class="dialog_alarmDeal_content">
+                <div class="dealDetail">
+                    <p>处理描述</p>
+                    <textarea cols="50" rows="4" id="alarmDealDetail" placeholder="请输入" class="s-input"
+                    [(ngModel)]="alarmDealDetail" name="alarmDealDetail"></textarea>
+                </div>
+                <div class="dealPerson">
+                    <p>处理人员</p>
+                    <input type="text" id="alarmDealPeople" placeholder="请输入" class="s-input"
+                    [(ngModel)]="alarmDealPeople" name="alarmDealPeople" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm  btn-primary"
+                      (click)="onHidealarmDeal()">取消</button>
+                    <button type="submit"   class="btn btn-sm  btn-primary blue" (click)="onSaveAlarmDeal()">
+                      <i class="fa fa-save"></i>
+                      <span>保存</span>
+                    </button>
+                  </div>
+            </div>  
+        </div> 
+   
+    
+</div>

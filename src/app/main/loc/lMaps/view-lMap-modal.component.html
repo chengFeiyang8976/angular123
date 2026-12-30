@@ -1,0 +1,126 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{l("Details")}}</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Code")}} :</h6>
+                        {{item.lMap.code}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Name")}} :</h6>
+                        {{item.lMap.name}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Type")}} :</h6>
+                        {{item.lMap.type}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("FilePath")}} :</h6>
+                        {{item.lMap.filePath}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Width")}} :</h6>
+                        {{item.lMap.width}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Height")}} :</h6>
+                        {{item.lMap.height}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CurrentLeftTopY")}} :</h6>
+                        {{item.lMap.currentLeftTopY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CurrentLeftTopX")}} :</h6>
+                        {{item.lMap.currentLeftTopX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CurrentRigthBottomY")}} :</h6>
+                        {{item.lMap.currentRigthBottomY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CurrentRigthBottomX")}} :</h6>
+                        {{item.lMap.currentRigthBottomX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoCurrentLeftTopY")}} :</h6>
+                        {{item.lMap.cankaoCurrentLeftTopY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoCurrentLeftTopX")}} :</h6>
+                        {{item.lMap.cankaoCurrentLeftTopX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoCurrentRigthBottomY")}} :</h6>
+                        {{item.lMap.cankaoCurrentRigthBottomY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoCurrentRigthBottomX")}} :</h6>
+                        {{item.lMap.cankaoCurrentRigthBottomX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoFullMapLeftTopY")}} :</h6>
+                        {{item.lMap.cankaoFullMapLeftTopY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoFullMapLeftTopX")}} :</h6>
+                        {{item.lMap.cankaoFullMapLeftTopX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoFullMapRigthBottomY")}} :</h6>
+                        {{item.lMap.cankaoFullMapRigthBottomY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("CankaoFullMapRigthBottomX")}} :</h6>
+                        {{item.lMap.cankaoFullMapRigthBottomX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("RelatedLeftTopX")}} :</h6>
+                        {{item.lMap.relatedLeftTopX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("RelatedLeftTopY")}} :</h6>
+                        {{item.lMap.relatedLeftTopY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("RelatedpRigthBottomX")}} :</h6>
+                        {{item.lMap.relatedpRigthBottomX}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("RelatedpRigthBottomY")}} :</h6>
+                        {{item.lMap.relatedpRigthBottomY}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("HorizontalSize")}} :</h6>
+                        {{item.lMap.horizontalSize}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("VerticalSize")}} :</h6>
+                        {{item.lMap.verticalSize}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("splitType")}} :</h6>
+                        {{l( mapSplitType[item.lMap.splitType])}}
+                    </div>
+
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+            </div>
+        </div>
+    </div>
+
+</div>

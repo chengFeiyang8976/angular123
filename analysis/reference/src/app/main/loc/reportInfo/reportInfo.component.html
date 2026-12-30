@@ -1,0 +1,212 @@
+<div class="list1_center">
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_120': true}" href="javascript:;">报表管理</a>
+                <a (click)="tabSelect(2)" [ngClass]="{'active': currentTabIdx === 2, 'w_120': true}" href="javascript:;">统计管理</a>               
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">                   
+                    <div class="t_m member_list">                      
+                        <button class="btn btn-sm btn-primary blue" id="departMentId" (click)="reportOriganzationGroupModel.show()"
+                                    type="button">{{ department ? department : '选择组织机构'}}</button>
+                    </div>
+                    <div class="t_m member_list">
+                        <label>查询班次：</label>
+                        <p-dropdown (onChange)="onChangeClass($event)" [options]="classGroup"
+                                    [filter]="true" [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedClass">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list">
+                        <label>查询日期：</label>
+                        <input class="e_input" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                               type="datetime" bsDatepicker placeholder="查询日期" [(ngModel)]="minGenerateTimeFilter._d">
+                    </div>
+                    <div class="t_m member_list" *ngIf="currentTabIdx == 2">
+                        <label>开始时间：</label>
+                        <input class="e_input" id="startTime" name="startTime" 
+                               type="time"  placeholder="开始时间" [(ngModel)]="startTime">
+                    </div>
+                    <div class="t_m member_list" *ngIf="currentTabIdx == 2">
+                        <label>结束时间：</label>
+                        <input class="e_input" id="endTime" name="endTime"
+                               type="time"  placeholder="结束时间" [(ngModel)]="endTime">
+                    </div>
+
+                    <!-- <div class="t_m member_list" *ngIf="currentTabIdx == 1">
+                        <label>时刻选择：</label>
+                        <input class="e_input" id="momentTime" name="momentTime"
+                               type="time"  placeholder="时刻选择：" [(ngModel)]="momentTime">
+                    </div> -->
+                   
+                    <div class="t_m member_list analyze_center">
+                        <label>人员选择：</label>
+                        <p-dropdown (onChange)="onChange($event)" [options]="markers"
+                                    [filter]="true" [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedMarker">
+                        </p-dropdown>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h">
+                            <button icon="pi pi-search" (click)="fetchArrend()" pButton type="button" label="查询"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 1">
+                            <button icon="pi pi-download" (click)="importStaticForJinJieReport()" pButton type="button" label="导出"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 2">
+                            <button icon="pi pi-download" (click)="importAttendHistories()" pButton type="button" label="导出"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 2">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 70px">
+                            姓名
+                        </td>
+                        <td style="width: 70px">
+                            MAC地址
+                        </td>
+                        <td style="width: 180px">
+                            部门
+                        </td>
+                        <td style="width: 80px">
+                            在线时长
+                        </td>
+                        <td style="width: 80px">
+                            在线总人数
+                        </td>
+                        <td style="width: 80px">
+                            查询时间区间
+                        </td>
+                        <td style="width: 80px">
+                            经过区域
+                        </td>                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width:70px">
+                            {{record.name}}
+                        </td>
+                        <td style="width:70px">
+                            {{record.macAddress}}
+                        </td>
+                        <td style="width:180px">
+                                <span *ngIf="record.groupInfo">
+                                    {{record.groupInfo}}
+                                </span>
+                            <span *ngIf="!record.groupInfo">--</span>
+                        </td>
+                        <td style="width:70px">                           
+                            {{ UpdateData(record.onlineMinute) || 0}}小时{{record.onlineMinute%60 || 0}}分
+                        </td>
+                        <td style="width:70px">
+                            {{record.onlinePeople}}人
+                        </td>
+                        <td style="width:180px">
+                                <span *ngIf="record.dateTimeStr">
+                                    {{record.dateTimeStr}}
+                                </span>
+                            <span *ngIf="!record.dateTimeStr">--</span>
+                        </td>
+                        
+                        <td style="width: 100px" (click)="showMore(record)">
+                            <div class="max_td" *ngIf="record.anyWhereInfo">
+                                    <span tooltip="单击查看所有" placement="left">
+                                        {{record.anyWhereInfo}}
+                                    </span>
+                            </div>
+                            <span *ngIf="!record.anyWhereInfo">--</span>
+                        </td>                        
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="totalRecordsCount"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 70px">
+                            姓名
+                        </td>
+                        <td style="width: 70px">
+                            MAC地址
+                        </td>
+                        <td style="width: 180px">
+                            部门
+                        </td>
+                        <td style="width: 80px">
+                            时间
+                        </td>
+                        <td style="width: 80px">
+                            所在位置
+                        </td>
+                        <td style="width: 80px">
+                            日期
+                        </td>                                               
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width:70px">
+                            {{record.name}}
+                        </td>
+                        <td style="width:70px">
+                            {{record.macAddress}}
+                        </td>
+                        <td style="width:180px">
+                                <span *ngIf="record.groupInfo">
+                                    {{record.groupInfo}}
+                                </span>
+                            <span *ngIf="!record.groupInfo">--</span>
+                        </td>
+                        <td style="width:70px">
+                            {{record.dateTimeStr}}
+                        </td>
+                        <td style="width:70px">
+                            {{record.anyWhereInfo}}
+                        </td>
+                        <td style="width:70px">
+                            {{record.dateInfo}}
+                        </td>                 
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="totalRecordsCount"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <p-dialog [style]="{width: '350px', height: '200px'}" [header]="titleDialog" [(visible)]="displayMoreDialog">
+            <div class="ui-g" *ngFor="let item of contentDialog">
+                <div class="ui-g-12" *ngIf="item[0]">{{item[0]}}</div>
+                <!-- <div class="ui-g-6" *ngIf="item[1]">{{item[1]}}</div> -->
+            </div>
+        </p-dialog>
+        <reportOriganzationGroupModel #reportOriganzationGroupModel (modalSave)="getSelectNode($event)"></reportOriganzationGroupModel>
+    </div>
+</div>

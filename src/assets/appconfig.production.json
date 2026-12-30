@@ -1,0 +1,45 @@
+{
+  "remoteServiceBaseUrl": "http://39.96.18.209:8887",
+  "appAutoLoginConifg":false,
+  "appBaseUrl": "http://39.96.18.209:8888",
+  "lightServiceBaseUrl": "http://39.96.18.209:8897",
+  "modelServiceBaseUrl": "http://39.96.18.209:9999/tileset.json",
+  "localeMappings": {
+    "angular": [
+      {
+        "from": "pt-BR",
+        "to": "pt"
+      },
+      {
+        "from": "zh-CN",
+        "to": "zh"
+      },
+      {
+        "from": "he-IL",
+        "to": "he"
+      },
+      {
+        "from": "es-MX",
+        "to": "es"
+      },
+      {
+        "from": "vi",
+        "to": "en"
+      }
+    ],
+    "moment": [
+      {
+        "from": "es-MX",
+        "to": "es"
+      },
+      {
+        "from": "zh-Hans",
+        "to": "zh-cn"
+      },
+      {
+        "from": "vi",
+        "to": "en-gb"
+      }
+    ]
+  }
+}

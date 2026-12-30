@@ -1,0 +1,71 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #lVideoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="userInput.user.id">编辑用户</span>
+                        <span *ngIf="!userInput.user.id">添加用户</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="Admin_User">用户名：</label>
+                                <div class="col-9"><input type="text" id="Admin_User" maxlength="32"  placeholder="请输入用户名" [(ngModel)]="userInput.user.userName" class="s-input" name="userName" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="Admin_Pwd">密码：</label>
+                                <div class="col-9"><input maxlength="16" type="password" id="Admin_Pwd" placeholder="请输入密码" [(ngModel)]="userInput.user.password" class="s-input" name="password" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="Admin_userAndRoleId">操作角色：</label>
+                                <div class="col-9">
+                                    <select class="s-input" name="userAndRoleId" id="Admin_userAndRoleId" [(ngModel)]="userInput.userAndRoleId" placeholder="请选择操作角色">
+                                        <option value="0">请选择</option>
+                                        <option *ngFor="let menu of menuRoleList" [value]="menu.id" >{{menu.name}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+<!--                    <div class="row">-->
+<!--                      <div class="col-12">-->
+<!--                          <div class="form-group row">-->
+<!--                              <label class="col-3" for="Admin_accordingRoleId">显示角色：</label>-->
+<!--                              <div class="col-9">-->
+<!--                                  <select class="s-input" name="accordingRoleId" id="Admin_accordingRoleId" [(ngModel)]="userInput.accordingRoleId" placeholder="请选择显示角色">-->
+<!--                                      <option value="0">请选择</option>-->
+<!--                                      <option *ngFor="let display of displayList" [value]="display.id" >{{display.name}}</option>-->
+<!--                                  </select>-->
+<!--                              </div>-->
+<!--                          </div>-->
+<!--                      </div>-->
+<!--                  </div>-->
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">取消</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+                        [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>保存</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

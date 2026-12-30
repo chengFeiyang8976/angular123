@@ -1,0 +1,186 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx == 0}" href="javascript:;">地图设置</a>
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx == 1}" href="javascript:;">摄像机设置</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx == 1">
+                        <label>摄像机选择：</label>
+                        <p-dropdown [showClear]="true" [options]="cameraList" placeholder="请选择摄像机" [filter]="true"
+                            [virtualScroll]="true" itemSize="30" (onChange)="onSelectCamera($event)">
+                        </p-dropdown>
+                    </div>
+                  <div class="operate_btn">
+                      <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                        <p-fileUpload *ngIf="!fileDisabled" [disabled]="fileDisabled" customUpload="true" name="IniFileUpload"
+                        #ExcelFileUpload maxFileSize="10000000" auto="auto" mode="basic" accept=".ini"
+                        (uploadHandler)="importLMap($event)" (onError)="onUploadiniError()" chooseLabel="导入">
+                    </p-fileUpload>
+                      </div>
+                      <div class="a_h" *ngIf="currentTabIdx == 1">
+                        <button icon="pi pi-plus-circle" (click)="createVideo()" *ngIf="isGranted('Pages.IpCameras.Create')"  pButton type="button" label="添加摄像头"></button>
+                    </div>
+                    <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                        <button icon="pi pi-plus-circle" (click)="createLMap()" pButton type="button" label="添加地图"></button>
+                    </div>
+                  </div>
+              </div>
+            </div>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 150px">
+                                编号
+                            </td>
+                            <td style="width: 150px">
+                                地图名称
+                            </td>
+                            <td style="width: 150px">
+                                类型
+                            </td>
+                            <td style="width: 150px">
+                                宽度
+                            </td>
+                            <td style="width: 150px">
+                                高度
+                            </td>
+                            <td style="width: 150px">
+                                分割类型
+                            </td>
+                            <td *ngIf="currentTabIdx == 0&&PermissionView==false"></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of primengTableHelper.records">
+                            <td style="width:150px">
+                                {{record.lMap.code}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.lMap.name}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.lMap.type}}
+                            </td>                         
+                            <td style="width:150px">
+                                {{record.lMap.width}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.lMap.height}}
+                            </td>
+                            <td style="width:150px">
+                                {{l( mapSplitType[record.lMap.splitType])}}
+                            </td>
+
+                            <td *ngIf="currentTabIdx == 0&&PermissionView==false">
+                                <a href="javascript:;" 
+                                    (click)="createOrEditLMapModal.show(record.lMap.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"                                   
+                                    (click)="deleteLMap(record.lMap)">{{l('Delete')}}</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="primengTableHelper['records'] && primengTableHelper['records'].length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+          <perfect-scrollbar>
+            <table cellpadding="0" cellspacing="1">
+                <thead>
+                    <tr>
+                        <td style="width: 150px">
+                            编号
+                        </td>
+                        <td style="width: 150px">
+                            摄像机视频地址
+                        </td>
+                        <td style="width: 150px">
+                            摄像机名称
+                        </td>
+                        <td style="width: 150px">
+                            所属地图
+                        </td>
+                        <td style="width: 100px">
+                            首页默认播放
+                        </td>
+                        <td style="width: 150px">
+                           高度
+                        </td>
+                        <td style="width: 150px">
+                            角度
+                        </td>
+                        <td style="width: 150px">
+                            摄像机code
+                        </td>
+                        <td style="width: 150px">
+                            是否启用
+                        </td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let record of camerasInfo.records; let i = index">
+                        <td style="width:150px">
+                            {{i + 1}}
+                        </td>
+                        <td style="width: 600px">
+                          {{record.ipCamera.urlAddress}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.ipCamera.name}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.lMapName}}
+                        </td>
+                        <td style="width:100px">
+                          <span class="default-video" [ngStyle]="{'background': record.ipCamera.isDefault ? '#67C23A' : '#909399'}"></span>
+                        </td>
+                        <td style="width:100px">
+                            {{record.ipCamera.cameraHeight}}
+                          </td>
+                          <td style="width:100px">
+                            {{record.ipCamera.cameraRotateAngle}}
+                          </td>
+                          <td style="width:150px">
+                            {{record.ipCamera.cameraCode}}
+                          </td>
+                          <td style="width:100px">
+                            <span class="default-video" [ngStyle]="{'background': record.ipCamera.isOpenCamera ? '#67C23A' : '#909399'}"></span>
+                          </td>
+                        <td>
+                            <a href="javascript:;"
+                                (click)="createVideo(record.ipCamera.id)">修改</a>
+                            <a style="padding-left: 10px;" href="javascript:;"
+                                (click)="deleteCamera(record.ipCamera)">删除</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table_null" *ngIf="camerasInfo.records.length === 0">
+                <span>暂无数据</span>
+            </div>
+            <div class="paginator-main" *ngIf="!isSearchList">
+                <p-paginator [rows]="maxResultCount" [totalRecords]="camerasInfo.totalRecordsCount"
+                    (onPageChange)="paginate1($event)">
+                </p-paginator>
+            </div>
+        </perfect-scrollbar>
+        </div>
+    </div>
+    <createOrEditLMapModal #createOrEditLMapModal (modalSave)="getLMaps()"></createOrEditLMapModal>
+    <viewLMapModal #viewLMapModal></viewLMapModal>
+    <createOrEditVideoModal #createOrEditVideoModal [videos]="camerasInfo.records" (modalSave)="getIpCameras()"></createOrEditVideoModal>
+</div>

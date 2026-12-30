@@ -1,0 +1,66 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{l("Details")}}</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Code")}} :</h6>
+                        {{item.locationMarker.code}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Name")}} :</h6>
+                        {{item.locationMarker.name}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("WorkType")}} :</h6>
+                        {{item.locationMarker.workType}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("IdentifyID")}} :</h6>
+                        {{item.locationMarker.identifyID}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("PhoneNum")}} :</h6>
+                        {{item.locationMarker.phoneNum}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("EduTime")}} :</h6>
+                        {{item.locationMarker.eduTime}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("JiaoDiTime")}} :</h6>
+                        {{item.locationMarker.jiaoDiTime}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("OtherInfo")}} :</h6>
+                        {{item.locationMarker.otherInfo}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("sex")}} :</h6>
+                        {{l( sex[item.locationMarker.sex])}}
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <h6>({{l("OrganizationUnit")}}) {{l("DisplayName")}} :</h6>
+                        {{item.organizationUnitDisplayName}}
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+            </div>
+        </div>
+    </div>
+
+</div>

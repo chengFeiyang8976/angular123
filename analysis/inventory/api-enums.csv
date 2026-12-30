@@ -1,0 +1,28 @@
+﻿area,enum,valueCount,values,source
+main,TenantAvailabilityState,3,"Available = 1, InActive = 2, NotFound = 3,",src/shared/service-proxies/service-proxies.ts
+main,AlarmType,22,"非法闯入 = 0, 非法闯出 = 1, 区域超员 = 2, 脱岗报警 = 3, 全域聚集 = 4, SOS = 5, 休眠报警 = 6, 工作报警 = 7, 越界报警 = 8, 滞留报警 = 9, 静默报警 = 10, 高风险闯入 = 11, 净污区闯入 = 12, 洗澡间滞留 = 13, 超员缺员报警 = 14, 交叉报警 = 15, 超速报警 = 16, 超时报警 = 17, 跌落报警 = 18, 人卡分离 = 19, 超距报警 = 20, 灭火器缺失 = 21,",src/shared/service-proxies/service-proxies.ts
+main,EntityChangeType,3,"Created = 0, Updated = 1, Deleted = 2,",src/shared/service-proxies/service-proxies.ts
+main,BathroomType,2,"脏区 = 0, 净区 = 1,",src/shared/service-proxies/service-proxies.ts
+main,FriendshipState,2,"Accepted = 1, Blocked = 2,",src/shared/service-proxies/service-proxies.ts
+main,ChatSide,2,"Sender = 1, Receiver = 2,",src/shared/service-proxies/service-proxies.ts
+main,ChatMessageReadState,2,"Unread = 1, Read = 2,",src/shared/service-proxies/service-proxies.ts
+main,CameraType,2,"大华RTSP = 0, 海康RTSP = 1,",src/shared/service-proxies/service-proxies.ts
+main,AllCardStatus,3,"离线 = 0, 在线 = 1, 全部 = 2,",src/shared/service-proxies/service-proxies.ts
+main,Sex,2,"男 = 0, 女 = 1,",src/shared/service-proxies/service-proxies.ts
+main,PersonType,5,"员工 = 0, 承包商 = 1, 访客 = 2, 司机 = 3, 押运员 = 4,",src/shared/service-proxies/service-proxies.ts
+main,ChartDateInterval,3,"Daily = 1, Weekly = 2, Monthly = 3,",src/shared/service-proxies/service-proxies.ts
+main,InspectLineType,2,"正常巡检 = 0, 按周巡检 = 1,",src/shared/service-proxies/service-proxies.ts
+main,InspectPointType,2,"巡检点巡检 = 0, 信标点巡检 = 1,",src/shared/service-proxies/service-proxies.ts
+main,MapSplitType,8,"整图 = 0, 上下二宫格 = 1, 左右二宫格 = 2, 上下三宫格 = 3, 左右三宫格 = 4, 四宫格 = 5, 上下六宫格 = 6, 左右六宫格 = 7,",src/shared/service-proxies/service-proxies.ts
+main,UserNotificationState,2,"Unread = 0, Read = 1,",src/shared/service-proxies/service-proxies.ts
+main,NotificationSeverity,5,"Info = 0, Success = 1, Warn = 2, Error = 3, Fatal = 4,",src/shared/service-proxies/service-proxies.ts
+main,PaymentPeriodType,2,"Monthly = 30, Annual = 365,",src/shared/service-proxies/service-proxies.ts
+main,EditionPaymentType,4,"NewRegistration = 0, BuyNow = 1, Upgrade = 2, Extend = 3,",src/shared/service-proxies/service-proxies.ts
+main,SubscriptionPaymentGatewayType,2,"Paypal = 1, Stripe = 2,",src/shared/service-proxies/service-proxies.ts
+main,SubscriptionPaymentStatus,5,"NotPaid = 1, Paid = 2, Failed = 3, Cancelled = 4, Completed = 5,",src/shared/service-proxies/service-proxies.ts
+main,RangeType,7,"吸附区域 = 0, 定位区域 = 1, 优化判断区 = 2, 优化模拟区 = 3, 优化区域 = 4, 模拟点位 = 5, 设备区域 = 6,",src/shared/service-proxies/service-proxies.ts
+main,WorkType,3,"工作区域 = 0, 敏感区域 = 1, 服务区域 = 2,",src/shared/service-proxies/service-proxies.ts
+main,SubscriptionPaymentType,3,"Manual = 0, RecurringAutomatic = 1, RecurringManual = 2,",src/shared/service-proxies/service-proxies.ts
+main,SalesSummaryDatePeriod,3,"Daily = 1, Weekly = 2, Monthly = 3,",src/shared/service-proxies/service-proxies.ts
+main,SubscriptionStartType,3,"Free = 1, Trial = 2, Paid = 3,",src/shared/service-proxies/service-proxies.ts
+main,SettingScopes,4,"Application = 1, Tenant = 2, User = 4, All = 7,",src/shared/service-proxies/service-proxies.ts

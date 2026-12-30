@@ -1,0 +1,109 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #ipCameraForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="ipCamera.id">{{l("EditIpCamera")}}</span>
+                        <span *ngIf="!ipCamera.id">{{l("CreateNewIpCamera")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+
+                    <div class="form-group m-form__group">
+                        <label for="LMapName">{{l("LMap")}}</label>
+                        <div class="input-group">
+                            <input class="form-control" id="LMapName" name="lMapName" [(ngModel)]="lMapName" type="text"
+                                disabled>
+                            <div class="input-group-append">
+                                <button class="btn btn-primary blue" (click)="openSelectLMapModal()" type="button">{{l("Pick")}}</button>
+                            </div>
+                            <div class="input-group-prepend">
+                                <button class="btn btn-danger btn-icon" type="button" (click)="setLMapIdNull()"><i
+                                        class="fa fa-times"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <input class="form-control" name="ipCamera.lMapId" [(ngModel)]="ipCamera.lMapId" type="text" hidden>
+
+
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label" for="IpCamera_UrlAddress">{{l("UrlAddress")}}</label>
+                            <div class="col-8"><input type="text" id="IpCamera_UrlAddress" class="form-control"
+                                    [(ngModel)]="ipCamera.urlAddress" name="UrlAddress" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label" for="IpCamera_Name">{{l("Name")}}</label>
+                            <div class="col-8"><input type="text" id="IpCamera_Name" class="form-control"
+                                    [(ngModel)]="ipCamera.name" name="Name" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label" for="IpCamera_CameraHeight">摄像机高度</label>
+                            <div class="col-8"><input type="text" id="IpCamera_CameraHeight" class="form-control"
+                                    [(ngModel)]="ipCamera.cameraHeight" name="CameraHeight" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label" for="IpCamera_CameraRotateAngle">摄像机角度</label>
+                            <div class="col-8"><input type="text" id="IpCamera_CameraRotateAngle" class="form-control"
+                                    [(ngModel)]="ipCamera.cameraRotateAngle" name="CameraRotateAngle" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label"
+                                for="IpCamera_geoRegionString">{{l("geoRegionString")}}</label>
+                            <div class="col-8"><input type="text" id="IpCamera_geoRegionString" class="form-control"
+                                    [(ngModel)]="ipCamera.geoRegionString" name="geoRegionString" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="form-group row">
+                            <label class="col-4 col-form-label" for="IpCamera_CameraType">{{l("CameraType")}}</label>
+                            <div class="col-8"><select class="form-control" name="CameraType" id="IpCamera_CameraType"
+                                    [(ngModel)]="ipCamera.cameraType">
+                                    <option value="0">{{l('大华RTSP')}}</option>
+
+                                    <option value="1">{{l('海康RTSP')}}</option>
+
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-default"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary blue" [disabled]="!ipCameraForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <ipCameraLMapLookupTableModal #ipCameraLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </ipCameraLMapLookupTableModal>
+
+</div>

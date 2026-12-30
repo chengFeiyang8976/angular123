@@ -1,0 +1,208 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locInspectForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="locInspect.id">{{l("EditLocInspect")}}</span>
+                        <span *ngIf="!locInspect.id">{{l("CreateNewLocInspect")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="row">
+                                <label class="col-4" for="LocInspect_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" id="LocInspect_Name" class="s-input"
+                                        [(ngModel)]="locInspect.name" name="Name" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="row">
+                                <label class="col-2" for="LMapName">地图</label>
+                                <div class="col-10">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="locInspect.lMapId" [(ngModel)]="locInspect.lMapId" type="text"
+                                hidden>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-left: 40px;">
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_MondayDo" class="m-checkbox">
+                                    <input id="LocInspect_MondayDo" type="checkbox" name="MondayDo"
+                                        [(ngModel)]="locInspect.mondayDo" />
+                                    {{l("MondayDo")}}
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_TuesdayDo" class="m-checkbox">
+                                    <input id="LocInspect_TuesdayDo" type="checkbox" name="TuesdayDo"
+                                        [(ngModel)]="locInspect.tuesdayDo">
+                                    {{l("TuesdayDo")}}
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_WednesdayDo" class="m-checkbox">
+                                    <input id="LocInspect_WednesdayDo" type="checkbox" name="WednesdayDo"
+                                        [(ngModel)]="locInspect.wednesdayDo">
+                                    {{l("WednesdayDo")}}
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+
+
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_ThursdayDo" class="m-checkbox">
+                                    <input id="LocInspect_ThursdayDo" type="checkbox" name="ThursdayDo"
+                                        [(ngModel)]="locInspect.thursdayDo">
+                                    {{l("ThursdayDo")}}
+                                    <span></span>
+                                </label>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row" style="margin-left: 40px;">
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_FridayDo" class="m-checkbox">
+                                    <input id="LocInspect_FridayDo" type="checkbox" name="FridayDo"
+                                        [(ngModel)]="locInspect.fridayDo">
+                                    {{l("FridayDo")}}
+                                    <span></span>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_SaturdayDo" class="m-checkbox">
+                                    <input id="LocInspect_SaturdayDo" type="checkbox" name="SaturdayDo"
+                                        [(ngModel)]="locInspect.saturdayDo">
+                                    {{l("SaturdayDo")}}
+                                    <span></span>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="col-3">
+                            <div class="m-checkbox-list row">
+                                <br />
+                                <label class="col-4" for="LocInspect_SundayDo" class="m-checkbox">
+                                    <input id="LocInspect_SundayDo" type="checkbox" name="SundayDo"
+                                        [(ngModel)]="locInspect.sundayDo">
+                                    {{l("SundayDo")}}
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="row">
+                                <label class="col-4"
+                                    for="LocInspect_BeginTime">{{l("BeginTime")}}</label>
+                                <div class="col-8">
+                                    <input type="time" class="s-input" [(ngModel)]="startTime"
+                                        name="locAlarm_BeginTime" />
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="row">
+                                <label class="col-4" for="LocInspect_EndTime">{{l("EndTime")}}</label>
+                                <div class="col-8"> <input type="time" class="s-input" [(ngModel)]="endTime"
+                                        name="locAlarm_EndTime" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="路线规划">
+                                <div #regionMapDiv ref="regionMap" id="regionMap" class="regionMap"
+                                    style="height:500px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+
+                            <tab heading="标签选择">
+                                <p-tree [value]="markerTreeData" [filter]="false"
+                                    [style]="{'background-color':'#00202f','color':'white'}" selectionMode="checkbox"
+                                    [(selection)]="selectedMarkers">
+                                    <ng-template let-node pTemplate="default">
+                                        <div>
+                                            <span>
+                                                {{node.label}}
+                                            </span>
+                                            <small style="font-size: .82em; opacity: .5;">{{node.memberCount}}
+                                                {{'Members' | localize}},
+                                                {{node.roleCount}} {{'Roles' | localize}}</small>
+                                        </div>
+                                    </ng-template>
+                                </p-tree>
+                            </tab>
+                        </tabset>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm btn-primary" [disabled]="!locInspectForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <statisticInfoLMapLookupTableModal #statisticInfoLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </statisticInfoLMapLookupTableModal>
+
+
+</div>

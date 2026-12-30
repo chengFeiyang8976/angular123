@@ -1,0 +1,59 @@
+<div class="kt-portlet" style="background-color: #fff0; padding-top: 96px">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title" style="color: #fff;">
+                机构管理
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc" style="color: #9ea7b4;padding-left: 30px;">
+                右键添加删除组织机构
+            </span>
+        </div>
+        <div class="kt-portlet__head-toolbar">
+            <div style="padding-right: 10px;">
+                <p-fileUpload customUpload="true" name="IniFileUpload" #ExcelFileUpload maxFileSize="10000000"
+                    auto="auto" mode="basic" accept=".ini" (uploadHandler)="importGroupInfo($event)"
+                    (onError)="onUploadiniError()" chooseLabel="导入">
+                </p-fileUpload>
+            </div>
+
+            <button 
+                (click)="addUnit(null)" class="btn btn-sm btn-primary">
+                <i class="fa fa-plus"></i> {{"AddRootUnit" | localize}}
+            </button>
+            <button (click)="importGroup()" class="btn btn-sm btn-primary" style="margin-left: 10px;">
+                <i class="pi pi-upload" style="font-size: 1rem"></i>导出
+            </button>
+        </div>
+    </div>
+    <div class="kt-portlet__body" style="height: 550px; overflow-y: auto;">
+        <p-tree [value]="treeData"
+            scrollHeight="200"
+            selectionMode="single"
+            [(selection)]="selectedOu" (onNodeSelect)="nodeSelect($event)"
+            [style]="{'background-color':'rgba(0, 36, 102, 0.3)','color':'white'}"
+            (onNodeDrop)="nodeDrop($event)"
+            [contextMenu]="ouContextMenu"
+            (onNodeExpand)="onNodeExpand($event)"
+            (onNodeCollapse)="onNodeCollapse($event)"
+            (onNodeContextMenuSelect)="onNodeContextMenuSelect($event)"
+            [draggableNodes]="canManageOrganizationUnits"
+            [droppableNodes]="canManageOrganizationUnits">
+            <ng-template let-node pTemplate="default">
+                <div>
+                    <span>
+                        {{node.label}}
+                    </span>
+                </div>
+            </ng-template>
+        </p-tree>
+        <p-contextMenu #ouContextMenu [model]="ouContextMenuItems" appendTo="body" baseZIndex="99999"></p-contextMenu>
+        <div *ngIf="!totalUnitCount" class="text-muted">
+            {{"NoOrganizationUnitDefinedYet" | localize}}
+        </div>
+    </div>
+</div>
+
+<createOrEditOrganizationUnitModal #createOrEditOrganizationUnitModal (unitCreated)="unitCreated($event)"
+    (unitUpdated)="unitUpdated($event)"></createOrEditOrganizationUnitModal>
+<entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>

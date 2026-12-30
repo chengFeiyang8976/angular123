@@ -1,0 +1,151 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}" (onShown)="onShown()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{deviceInfo.id ? '编辑WIFI设备' : '新增WIFI设备'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="deviceInfo_deviceMac">设备ID<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" #model="ngModel" minlength="2" maxlength="4"
+                                        placeholder="请填写设备ID" (input)="setIdentify($event)" id="deviceInfo_deviceMac"
+                                        class="s-input" [(ngModel)]="deviceInfo.deviceMac" name="deviceMac" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LMapName">地图<i style="color: red;">*</i></label>
+                                <div class="col-8">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="GmapCode" [(ngModel)]="GmapCode" type="text"
+                            hidden>                            
+                        </div>
+                    </div>  
+                   
+                    <div class="row"> 
+                        <div class="col-6"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceInfo_deviceName">设备名称<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写设备名称" maxlength="32" id="deviceInfo_deviceName"
+                                        class="s-input" [(ngModel)]="deviceInfo.deviceName" name="deviceName" />
+                                </div>                               
+                            </div> 
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="channel">信道号<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写信道号"
+                                        id="channel" class="s-input" maxlength="18" [(ngModel)]="deviceInfo.channel"
+                                        name="channel" />
+                                </div>
+                            </div> 
+                        </div>
+                    </div>      
+                    
+                      
+                    <div class="row">                        
+                        <div class="col-6"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceInfo_ssid">SSID<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写设备SSID" maxlength="32" id="deviceInfo_ssid"
+                                        class="s-input" [(ngModel)]="deviceInfo.ssid" name="ssid" />
+                                </div>                               
+                            </div> 
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="signalIntension">接收信号强度<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写接收信号强度"
+                                        id="signalIntension" class="s-input" maxlength="18" [(ngModel)]="deviceInfo.signalIntension"
+                                        name="signalIntension" />
+                                </div>
+                            </div> 
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="deviceInfo_colorSetting">形状选择<i style="color: red;">*</i></label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">                                    
+                                    <span class="col-2 icon-radio" *ngFor="let item of shape">
+                                        <p-radioButton name="imgContent" [value]="item.value" [(ngModel)]="deviceInfo.shapeSetting"></p-radioButton>
+                                        <img class="icon-img" [src]="item.class"/>                                        
+                                     </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="deviceInfo_colorSetting">颜色选择<i style="color: red;">*</i></label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">
+                                    <span  *ngFor="let item of aColor;" class="col-2 icon-radio">
+                                        <p-radioButton name="colorSetting" [value]="item.value" [(ngModel)]="deviceInfo.colorSetting"></p-radioButton>
+                                        <span class="icon-color icon-img {{item.class}}"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-1" for="remake">备注</label>
+                                <div class="col-11 line-col"><input type="text" placeholder="备注"
+                                        id="remake" class="s-input" maxlength="18" [(ngModel)]="deviceInfo.remake"
+                                        name="remake" />
+                                </div>
+                            </div>
+                        </div>                       
+                    </div>
+                    <input class="s-input" name="deviceInfo.remake"
+                    [(ngModel)]="deviceInfo.remake" type="text" hidden> 
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="选择设备位置">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:400px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>  
+                   
+                   
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="saving"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>  
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+</div>

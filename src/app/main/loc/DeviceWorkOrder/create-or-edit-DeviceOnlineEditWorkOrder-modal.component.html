@@ -1,0 +1,76 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="width: 1850px;height: 800px;margin-left: -515px;">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off" style="background-color: #001a23;height: 100%;">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                    <span>{{ g_orderGuid ? '编辑工单' : '新增工单' }}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                     <!-- 新增行按钮 -->
+                    <button type="button" class="btn btn-sm btn-primary btn-add" style="margin-bottom: 10px;" (click)="addRow()">
+                        <i class="fa fa-plus"></i> 新增一行
+                    </button>
+                    <!-- 表头 - 固定 -->
+                    <table class="table table-bordered table-wrapper" style="width:100%; table-layout:fixed;">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;color: white;">动火安全作业票编号</th>
+                            <th style="width: 100px;color: white;">被动火部门</th>
+                            <!-- <th style="width: 100px;color: white;">被动火作业区(单元)</th> -->
+                            <th style="width: 100px;color: white;">动火项目</th>
+                            <th style="width: 100px;color: white;">卡片编号</th>
+                            <th style="width: 100px;color: white;">电焊机编号</th>
+                            <th style="width: 100px;color: white;">动火人</th>
+                            <th style="width: 100px;color: white;">看火人</th>
+                            <th style="width: 100px;color: white;">配合人</th>
+                            <th style="width: 100px;color: white;">动火作业动态风险管控</th>
+                            <!-- <th style="width: 100px;color: white;">动火作业类型</th>
+                            <th style="width: 100px;color: white;">火灾风险因素</th>
+                            <th style="width: 100px;color: white;">火灾风险描述</th>
+                            <th style="width: 100px;color: white;">相应防火措施</th>
+                            <th style="width: 100px;color: white;">灭火应急措施</th>
+                            <th style="width: 100px;color: white;">一次LEC风险评价-L值</th>
+                            <th style="width: 100px;color: white;">一次LEC风险评价-E值</th>
+                            <th style="width: 100px;color: white;">一次LEC风险评价-C值</th>
+                            <th style="width: 100px;color: white;">一次LEC风险评价-D值</th>
+                            <th style="width: 100px;color: white;">风险等级</th>
+                            <th style="width: 100px;color: white;">备注日期</th> -->
+                            <th style="width: 60px;color: white;">操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let row of rows; let i = index">
+                            <!-- 逐列绑定 -->
+                            <td *ngFor="let key of keys; let j = index">
+                                <textarea [(ngModel)]="row[key]" name="chen" [name]="'cell_' + i + '_' + j" class="cell-input" ></textarea>
+                            </td>
+                            <td style="background-color: #001a23;"><button (click)="removeRow(i)" class="btn-del">删</button></td>
+                        </tr>
+                    </tbody>
+                    </table>
+
+                   
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" (click)="close()">取消</button>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                    <i class="fa fa-save"></i> 保存
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+<p-dialog [header]="mapTitle" [(visible)]="displayMap">
+<img class="view-map" [src]="currentPhotoUrl" />
+</p-dialog>
+   
+</div>

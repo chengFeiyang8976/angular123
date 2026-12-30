@@ -1,0 +1,38 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+  aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form *ngIf="active" #locOperateHours="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            巡检线路完成详情
+          </h4>
+        </div>
+        <div class="modal-body" style="max-height: 500px; overflow: auto;">
+          <p-table [value]="table_data">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>巡检点</th>
+                <th>巡检人员</th>
+                <th>是否完成</th>
+                <th>完成时间</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-service>
+              <tr>
+                <td>{{service.inspectPointName}}</td>
+                <td>{{service.markName || '--'}}</td>
+                <td>{{service.isComplete ? '完成' : '未完成'}}</td>
+                <td>{{(service.arriveTime | momentFormat:'YYYY-MM-DD HH:mm:ss') || '--'}}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="close()"><i
+              class="fa fa-times"></i>关闭</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,259 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="dropdown_center">
+      <div class="top clearFloat">
+        <div class="left fl">         
+          <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_200': true}" href="javascript:;">测距卡管理</a> 
+          <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_200': true}" href="javascript:;">Lora基站管理</a> 
+          <a (click)="tabSelect(2)" [ngClass]="{'active': currentTabIdx === 2, 'w_200': true}" href="javascript:;">测距卡分组管理</a>          
+        </div>
+        <div class="fr" *ngIf="currentTabIdx == 0">
+          <div class="table_opera clearFloat">
+            <div class="t_m member_list analyze_center">
+              <label>测距卡选择：</label>
+              <p-dropdown [showClear]="true" [options]="devices" placeholder="请选择测距卡" [filter]="true"
+                [virtualScroll]="true" itemSize="30" (onChange)="onSelectMarker($event)">
+              </p-dropdown>
+            </div>           
+            <div class="operate_btn">                
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDeviceCard()" pButton type="button"
+                      label="添加测距卡"></button>
+                </div>             
+            </div>
+          </div>
+        </div>    
+        <div class="fr" *ngIf="currentTabIdx == 1">
+          <div class="table_opera clearFloat">                      
+            <div class="operate_btn">             
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDeviceLora()" pButton type="button"
+                      label="添加Lora基站"></button>
+                </div>             
+            </div>
+          </div>
+        </div>  
+        <div class="fr" *ngIf="currentTabIdx == 2">
+          <div class="table_opera clearFloat">                      
+            <div class="operate_btn">             
+                <div class="a_h" *ngIf="PermissionView==false">
+                    <button icon="pi pi-plus-circle"  (click)="createDeviceGroup()" pButton type="button"
+                      label="添加测距卡分组"></button>
+                </div>             
+            </div>
+          </div>
+        </div>       
+      </div>
+    </div>
+
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 0">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                编号
+              </td>              
+              <td style="width: 110px">
+                测距卡名称
+              </td>
+              <td style="width: 110px">
+                测距卡SN
+              </td>
+              <td style="width: 110px">
+                所属组织架构
+              </td>
+              <td style="width: 110px">
+                所属Lora基站SN
+              </td>    
+              <td style="width: 110px">
+               添加时间
+              </td>              
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">             
+              <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.deviceCardDto.cardName}}
+              </td> 
+              <td style="width:110px">
+                {{record.deviceCardDto.cardSN}}
+              </td> 
+              <td style="width:110px">
+                {{record.organizationUnitDisplayName || '--'}}
+              </td>                        
+              <td style="width:110px">
+                {{record.loraSN || '--'}}
+              </td>            
+              <td style="width:110px">
+                <span *ngIf="record.deviceCardDto">
+                  {{record.deviceCardDto.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+                </span>
+                <span *ngIf="!record.deviceCardDto">-</span>
+              </td>             
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceCardModal.show(record.deviceCardDto.id,record.organizationUnitDisplayName)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceCard(record.deviceCardDto)">{{l('Delete')}}</a>
+                  <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="RemoveDeviceCard(record.deviceCardDto)">解除绑定</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>  
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 1">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                编号
+              </td>
+              <td style="width: 110px">
+                基站SN
+              </td>  
+              <td style="width: 110px">
+                基站IP地址
+              </td>  
+              <td style="width: 110px">
+                基站端口号
+              </td> 
+              <td style="width: 110px">
+                基站信道号
+              </td>  
+              <td style="width: 110px">
+                基站编号
+              </td>  
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">             
+              <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.loraSN}}
+              </td> 
+              <td style="width:110px">
+                {{record.loraIP}}
+              </td> 
+              <td style="width:110px">
+                {{record.loraPort}}
+              </td> 
+              <td style="width:110px">
+                {{record.loraChannel}}
+              </td> 
+              <td style="width:110px">
+                {{record.loraNum}}
+              </td>    
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceLoraManageModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceLora(record)">{{l('Delete')}}</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>   
+    <div class="down table_list" [busyIf]="isImport" *ngIf="currentTabIdx == 2">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>              
+              <td style="width: 110px">
+                编号
+              </td>
+              <td style="width: 110px">
+                分组名称
+              </td>  
+              <td style="width: 110px">
+                卡一名称
+              </td>             
+              <td style="width: 110px">
+                卡二名称
+              </td> 
+              <td style="width: 110px">
+                超限距离
+              </td>  
+              <td style="width: 110px">
+                时隙号
+              </td>      
+              <td style="width: 110px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records; let i = index;">             
+              <td style="width:110px">
+                {{i+1}}
+              </td>
+              <td style="width:110px">
+                {{record.groupName}}
+              </td> 
+              <td style="width:110px">
+                {{record.cardName1}}
+              </td> 
+              <td style="width:110px">
+                {{record.cardName2}}
+              </td> 
+              <td style="width:110px">
+                {{record.overDistance}}
+              </td>  
+              <td style="width:110px">
+                {{record.intervalNum}}
+              </td>     
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditDeviceGroupManageModal.show(record.id)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteDeviceGroup(record)">{{l('Delete')}}</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>  
+  </div>
+  <createOrEditDeviceCardModal #createOrEditDeviceCardModal (modalSave)="getDeviceCardList()">
+  </createOrEditDeviceCardModal> 
+  <createOrEditDeviceLoraManageModal #createOrEditDeviceLoraManageModal (modalSave)="getDeviceLoraList()">
+  </createOrEditDeviceLoraManageModal> 
+  <createOrEditDeviceGroupManageModal #createOrEditDeviceGroupManageModal (modalSave)="getDeviceGroupList()">
+  </createOrEditDeviceGroupManageModal> 
+</div>

@@ -1,0 +1,154 @@
+html,
+body {
+    //font-family: "微软雅黑";
+    //background: #000002;
+    background: rgba(255, 255, 255, .5);
+    min-width: 1360px;
+    margin: auto;
+}
+
+/* 登录 */
+.login_head {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 62px;
+    line-height: 62px;
+    //background: rgba(0, 43, 53, .6);
+    background: rgba(255, 255, 255, .1);
+    //border-bottom: solid 2px #003845;
+    z-index: 1;
+}
+
+.login_head span {
+    margin-left: 20px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.login_bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url("../assets/images/login_bg.png") no-repeat;
+    background-size: cover;
+    //top: 50%;
+    //margin-top: -220px;
+    //left: 20%;
+}
+
+.login_det {
+    position: absolute;
+    top: 50%;
+    margin-top: -108px;
+    right: 22%;
+    width: 250px;
+    //background: #022e3b;
+    //background: rgba(0, 43, 53, .6);
+    background: rgba(0, 43, 53, 0.4);
+    box-shadow:  0 0 15px 5px #013f51;
+    //border: solid 2px #013f51;
+    //box-shadow: 3px -4px 6px 1px #013f51;
+    border-radius: 8px;
+    padding: 15px 0 45px;
+}
+
+.login_det .fon {
+    padding: 0 18px;
+}
+
+.login_det .fon .top {
+    color: #86c3d5;
+    font-size: 18px;
+}
+
+.login_det .fon .in,
+.login_det .fon .code {
+    position: relative;
+    margin-top: 26px;
+    background: #001e29;
+    // border: solid 1px #005169;
+}
+.login_det .fon .code input {
+  background: #001e29;
+}
+.login_det .fon .code:hover {
+  cursor: pointer;
+}
+.login_det .fon .code img {
+  position: absolute;
+  right: 0;
+  height: 28px;
+}
+.login_det .fon .code input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 185px;
+  padding: 0 5px;
+  // background: transparent;
+  height: 29px;
+  line-height: 29px;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  outline: none;
+}
+.login_det .fon .in input {
+    position: absolute;
+    top: 0;
+    left: 30px;
+    width: 185px;
+    padding: 0 5px;
+    background: transparent;
+    height: 29px;
+    line-height: 29px;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+
+.login_det .fon .btn {
+    margin-top: 45px;
+}
+
+.login_det .fon .btn input {
+    margin: auto;
+    width: 180px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 3px;
+    border: none;
+    outline: none;
+    background: #00c5ff;
+    color: #fff;
+    font-size: 16px;
+    display: block;
+    cursor: pointer;
+    transition: all 0.4s;
+}
+
+.login_det .fon .btn input:hover {
+    background: #0492bc;
+}
+
+.swal2-popup {
+    background: #02252f;
+}
+.swal2-title{
+    color: white !important;
+}
+
+.login_icon {
+    width: 200px;
+    margin-top: -12px;
+    margin-left: 10px;
+}
+.login_title {
+    //color: #231815 !important
+    color: rgba(255, 255, 255, .8) !important
+}

@@ -1,0 +1,301 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+     aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="form.id">{{form.id ? '编辑计划' : '新增计划'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4" for="timeControlName">任务名称：</label>
+                                <div class="col-8"><input type="text" maxlength="32" [(ngModel)]="form.timeControlName" id="timeControlName" class="s-input"
+                                                          placeholder="请输入任务名称" name="timeControlName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row" *ngIf="IsOpenSeasonSetting === true">
+                                <label class="col-7">是否开启随季节变化：</label>
+                                <div class="col-5">
+                                    <!-- <input type="checkbox" (change)="checkedBoxChanged($event, 'isOpenSeasonSetting')" [(ngModel)]="form.isOpenSeasonSetting" [ngModelOptions]="{standalone: true}"> -->
+                                    <nz-switch [(ngModel)]="form.isOpenSeasonSetting" [disabled]="!seasonFlag" name="isOpenSeasonSetting" (ngModelChange)="switchChangeFlag($event, 'isOpenSeasonSetting')" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>计划一</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">开始时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagOne" maxlength="32" class="s-input" [(ngModel)]="form.timeControlOneStartTime"
+                                         (ngModelChange)="ngModelChange($event, 'timeControlOneStartTime')"   placeholder="请选择开始时间" name="timeControlOneStartTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">结束时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagOne" maxlength="32" [(ngModel)]="form.timeControlOneEndTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'timeControlOneEndTime')"   placeholder="请选择结束时间" name="timeControlOneEndTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4" for="timeControlOneType">类型：</label>
+                                <div class="col-8">
+                                    <select class="s-input" [(ngModel)]="form.timeControlOneType" name="timeControlOneType" id="timeControlOneType"
+                                            (ngModelChange)="selectTimeType($event, 'timeControlOneType')">
+<!--                                        <option value="-1">请选择</option>-->
+                                        <option *ngFor="let item of timeControlStatus" [value]="item.id">{{item.type}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">调光度：</label>
+                                <div class="col-8">
+                                    <input type="number" max="99" min="1" class="s-input" [(ngModel)]="form.timeControlOneBrighting"
+                                                       (input)="briChange($event, 'timeControlOneBrighting')" placeholder="请输入调光度" name="timeControlOneBrighting" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">是否开启：</label>
+                                <div class="col-8">
+                                    <nz-switch [(ngModel)]="form.timeControlFlagOne" name="timeControlFlagOne" (ngModelChange)="switchChangeFlag($event, 'timeControlFlagOne')" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4" *ngIf="form.timeControlOneType === 0">
+                            <div class="form-group row">
+                                <label class="col-4">灯具开关：</label>
+                                <div class="col-8">
+                                    <nz-switch [(ngModel)]="form.timeControlStaticOneStatus" name="timeControlStaticOneStatus" (ngModelChange)="switchChangeFlag($event, 'timeControlStaticOneStatus')" nzCheckedChildren="打开" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>计划二</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">开始时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagTwo" maxlength="32" class="s-input" [(ngModel)]="form.timeControlTwoStartTime"
+                                           (ngModelChange)="ngModelChange($event, 'timeControlTwoStartTime')"  placeholder="请选择开始时间" name="timeControlTwoStartTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">结束时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagTwo" maxlength="32" [(ngModel)]="form.timeControlTwoEndTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'timeControlTwoEndTime')"     placeholder="请选择结束时间" name="timeControlTwoEndTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4" for="timeControlTwoType">类型：</label>
+                                <div class="col-8">
+                                    <select class="s-input" [(ngModel)]="form.timeControlTwoType" name="timeControlTwoType" id="timeControlTwoType"
+                                            (ngModelChange)="selectTimeType($event, 'timeControlTwoType')">
+                                        <option *ngFor="let item of timeControlStatus" [value]="item.id">{{item.type}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">调光度：</label>
+                                <div class="col-8">
+                                    <input type="number" max="99" min="1"  class="s-input" [(ngModel)]="form.timeControlTwoBrighting"
+                                           (input)="briChange($event, 'timeControlTwoBrighting')"
+                                           placeholder="请输入调光度" name="timeControlTwoBrighting" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">是否开启：</label>
+                                <div class="col-8">
+                                    <nz-switch [ngModel]="form.timeControlFlagTwo" name="timeControlFlagTwo" (ngModelChange)="switchChangeFlag($event, 'timeControlFlagTwo')" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4" *ngIf="form.timeControlTwoType === 0">
+                            <div class="form-group row">
+                                <label class="col-4">灯具开关：</label>
+                                <div class="col-8">
+                                    <nz-switch [(ngModel)]="form.timeControlStaticTwoStatus" name="timeControlStaticTwoStatus" (ngModelChange)="switchChangeFlag($event, 'timeControlStaticTwoStatus')" nzCheckedChildren="打开" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>计划三</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">开始时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagThree" maxlength="32" class="s-input" [(ngModel)]="form.timeControlThreeStartTime"
+                                           (ngModelChange)="ngModelChange($event, 'timeControlThreeStartTime')"    placeholder="请选择开始时间" name="timeControlThreeStartTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">结束时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagThree" maxlength="32" [(ngModel)]="form.timeControlThreeEndTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'timeControlThreeEndTime')"   placeholder="请选择结束时间" name="timeControlThreeEndTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4" for="timeControlThreeType">类型：</label>
+                                <div class="col-8">
+                                    <select class="s-input" [(ngModel)]="form.timeControlThreeType" name="timeControlThreeType" id="timeControlThreeType"
+                                            (ngModelChange)="selectTimeType($event, 'timeControlThreeType')">
+                                        <option *ngFor="let item of timeControlStatus" [value]="item.id">{{item.type}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">调光度：</label>
+                                <div class="col-8">
+                                    <input type="number" max="99" min="1"  class="s-input" [(ngModel)]="form.timeControlThreeBrighting"
+                                           (input)="briChange($event, 'timeControlThreeBrighting')"
+                                           placeholder="请输入调光度" name="timeControlThreeBrighting" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">是否开启：</label>
+                                <div class="col-8">
+                                    <nz-switch [ngModel]="form.timeControlFlagThree" name="timeControlFlagThree" (ngModelChange)="switchChangeFlag($event, 'timeControlFlagThree')"  nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4" *ngIf="form.timeControlThreeType === 0">
+                            <div class="form-group row">
+                                <label class="col-4">灯具开关：</label>
+                                <div class="col-8">
+                                    <nz-switch [(ngModel)]="form.timeControlStaticThreeStatus" name="timeControlStaticThreeStatus" (ngModelChange)="switchChangeFlag($event, 'timeControlStaticThreeStatus')" nzCheckedChildren="打开" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>计划四</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">开始时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagFour" maxlength="32" class="s-input" [(ngModel)]="form.timeControlFourStartTime"
+                                           (ngModelChange)="ngModelChange($event, 'timeControlFourStartTime')"   placeholder="请选择开始时间" name="timeControlFourStartTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">结束时间：</label>
+                                <div class="col-8">
+                                    <input type="time" [disabled]="!form.timeControlFlagFour" maxlength="32" [(ngModel)]="form.timeControlFourEndTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'timeControlFourEndTime')"   placeholder="请选择结束时间" name="timeControlFourEndTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4" for="timeControlFourType">类型：</label>
+                                <div class="col-8">
+                                    <select class="s-input" [(ngModel)]="form.timeControlFourType" name="timeControlFourType" id="timeControlFourType"
+                                            (ngModelChange)="selectTimeType($event, 'timeControlFourType')">
+                                        <option *ngFor="let item of timeControlStatus" [value]="item.id">{{item.type}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">调光度：</label>
+                                <div class="col-8">
+                                    <input type="number" max="99" min="1"  class="s-input" [(ngModel)]="form.timeControlFourBrighting"
+                                           (input)="briChange($event, 'timeControlFourBrighting')"
+                                           placeholder="请输入调光度" name="timeControlFourBrighting" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group row">
+                                <label class="col-4">是否开启：</label>
+                                <div class="col-8">
+                                    <nz-switch [ngModel]="form.timeControlFlagFour" name="timeControlFlagFour" (ngModelChange)="switchChangeFlag($event, 'timeControlFlagFour')" nzCheckedChildren="启动" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4" *ngIf="form.timeControlFourType === 0">
+                            <div class="form-group row">
+                                <label class="col-4">灯具开关：</label>
+                                <div class="col-8">
+                                    <nz-switch [(ngModel)]="form.timeControlStaticFourStatus" name="timeControlStaticFourStatus" (ngModelChange)="switchChangeFlag($event, 'timeControlStaticFourStatus')" nzCheckedChildren="打开" nzUnCheckedChildren="关闭"></nz-switch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                            (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue"
+                            [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

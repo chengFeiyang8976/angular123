@@ -1,0 +1,49 @@
+{
+  "_from": "dbTool@^1.0.9",
+  "_id": "dbTool@1.0.9",
+  "_inBundle": false,
+  "_integrity": "sha512-VWjBJvbvOODFJ+nOWMaEK5JrePxLAZmB+hwmCs1dhC/e8ztvYOERCIqofw+jvtDkAyqzraZv1zVsLIjIYWz+EA==",
+  "_location": "/dbTool",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "range",
+    "registry": true,
+    "raw": "dbTool@^1.0.9",
+    "name": "dbTool",
+    "escapedName": "dbTool",
+    "rawSpec": "^1.0.9",
+    "saveSpec": null,
+    "fetchSpec": "^1.0.9"
+  },
+  "_requiredBy": [
+    "/htengine3d"
+  ],
+  "_resolved": "http://101.43.135.245:10039/dbTool/-/dbTool-1.0.9.tgz",
+  "_shasum": "0497b417af18c1fef7694fd08a90abe94b7a2475",
+  "_spec": "dbTool@^1.0.9",
+  "_where": "F:\\1207ZHUI\\angular\\node_modules\\htengine3d",
+  "author": "",
+  "bundleDependencies": false,
+  "dependencies": {},
+  "deprecated": false,
+  "description": "dbTool",
+  "devDependencies": {
+    "typescript": "^3.4.5"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "license": "ISC",
+  "main": "dist/index.js",
+  "name": "dbTool",
+  "scripts": {
+    "build": "npx tsc -p .",
+    "enc": "node encry/encry",
+    "pub": "npm publish",
+    "unpub": "npm unpublish dbTool --force",
+    "upgra": "npm version patch"
+  },
+  "types": "dist/index.d.ts",
+  "version": "1.0.9"
+}

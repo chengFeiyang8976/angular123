@@ -1,0 +1,360 @@
+<div class="kt-grid__item kt-grid__item--fluid home_main">
+    <div id="tooltip-view" class="cesium-popup">
+        <!--        <a class="cesium-popup-close-button cesium-popup-color" (click)="closePop()">x</a>-->
+        <div class="cesium-popup-background" style="padding: 1px 0;">
+            <div id="tooltip-content" class="cesium-popup-content cesium-popup-color"></div>
+        </div>
+        <div class="cesium-popup-tip-container">
+            <div class="cesium-popup-tip  cesium-popup-background"></div>
+        </div>
+    </div>
+    <div class="row map_main">
+        <div style="width: 100%; height: 100%;">
+            <!-- 地图 -->
+            <!-- <div class="view-container" ng-controller="viewController as view" [ngSwitch]="current" style="width: 100%; height: 100%;">                
+                <div #mapDiv id="container" ref="map" class="map"></div>
+            </div> -->
+            <div style="width: 100%; height: 100%;position: relative;">
+                <div #mapDiv id="container" class="map"></div>
+              </div>
+              <div id="popup" class="ol-popup">
+                 <div id="popup-content"></div>
+            </div>
+        </div>
+        <div style="margin-top: 86px;" class="person_static">
+            <div class="person_s_item">
+                <span class="title">在线人数</span>
+                <div class="box" id="person_n">
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                </div>
+            </div>
+            <div class="person_s_item">
+                <span class="title">总灯数</span>
+                <div class="box" id="light_n">
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                    <p class="box-item">
+                        <span class="person_number">0123456789</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 56px;" class="content clear_fix">
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_left']" (click)="toOpen('left_menu_close')"
+               [nzType]="left_menu_close ? 'caret-right' : 'caret-left'" nzTheme="outline"></i>
+            <div [ngClass]="['tab', 'left_tab', left_menu_close ? 'left_tab_close' : '']">
+                <div class="tab_content" style="margin-top: 30px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">人员统计</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div echarts [options]="ePieChartOptions" (chartInit)="onChartInit($event, 1)"
+                             class="home_pie"></div>
+                    </div>
+                </div>
+                <div class="tab_content max_h_45">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">人员详情</span>
+                        </p>
+                        <span class="title_pip">{{ori_label}}</span>
+                    </div>
+                    <div class="tab_content_main">
+                        <!-- <i class="tab_nav t_left" (click)="carousel_1.pre()" nz-icon nzType="left" nzTheme="outline"></i> -->
+                        <nz-carousel #carousel_1 nzDotPosition="bottom" (nzAfterChange)="tabChange($event)"
+                                     [nzDots]="false">
+                            <!-- <div nz-carousel-content class="alarm_static h_350">
+                                <div echarts [options]="personChartOptions" (chartInit)="onChartInit($event, 3)"
+                                     class="home_pie person_z"></div>
+                            </div> -->
+                            <div nz-carousel-content class="alarm_static h_350">
+                                <div class="tab_table">
+                                    <div class="t_head">
+                                        <span>姓名</span>
+                                        <span>人员类别</span>
+                                        <span>位置</span>
+                                        <span>状态</span>
+                                    </div>
+                                    <div class="t_body">
+                                        <div class="t_item" *ngFor="let item of ori_markers;"
+                                             (contextmenu)="contextmenu($event, item)">
+                                            <span>{{item.displayName}}</span>
+                                            <span>{{item.locationMaker.workType || '--'}}</span>
+                                            <!-- <span>{{item.original.split('-')[2] || '--'}}</span> -->
+                                            <span>{{item.MacInMapNameInfo || '--'}}</span>
+                                            <span
+                                                [ngStyle]="{'color': item.dianLiang ? '#52c41a' : ''}">{{item.dianLiang ? '在线' : '离线'}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-carousel>
+                        <!-- <i class="tab_nav t_right" (click)="carousel_1.next()" nz-icon nzType="right" nzTheme="outline"></i> -->
+                    </div>
+                </div>
+                <div class="tab_content">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">报警信息</span>
+                        </p>
+                        <span class="title_pip">{{tabAlarmTitle}}</span>
+                    </div>
+                    <div class="tab_content_main">
+                        <i class="tab_nav t_left" (click)="carousel.pre()" nz-icon nzType="left" nzTheme="outline"></i>
+                        <nz-carousel #carousel nzDotPosition="bottom" (nzAfterChange)="tabChange($event)"
+                                     [nzDots]="false">
+                            <div nz-carousel-content class="alarm_static">
+                                <div *ngIf="light_alarm_list.length > 0" class="ui-g">
+                                    <div class="ui-g-6 alarm_type" *ngFor="let item of light_alarm_list"
+                                         (click)="toAlarm(item)">
+                                        <i [ngClass]="['iconfont', item.icon]" [ngStyle]="{'color': item.color}"></i>
+                                        {{item.alarmName}}
+                                        <span>({{item.alarmCount}})</span>
+                                    </div>
+                                </div>
+                                <p *ngIf="light_alarm_list.length === 0">暂无数据</p>
+                            </div>
+                            <div nz-carousel-content class="alarm_static">
+                                <div *ngIf="person_alarm_list.length > 0" class="ui-g">
+                                    <div class="ui-g-6 alarm_type" *ngFor="let item of person_alarm_list"
+                                         (click)="toAlarm(item)">
+                                        <i [ngClass]="['iconfont', item.icon]" [ngStyle]="{'color': item.color}"></i>
+                                        {{item.alarmName}}
+                                        <span>({{item.alarmCount}})</span>
+                                    </div>
+                                </div>
+                                <p *ngIf="person_alarm_list.length === 0">暂无数据</p>
+                            </div>
+                        </nz-carousel>
+                        <i class="tab_nav t_right" (click)="carousel.next()" nz-icon nzType="right"
+                           nzTheme="outline"></i>
+                    </div>
+                </div>
+            </div>
+            <div [ngClass]="['tab', 'right_tab', right_menu_close ? 'right_tab_close' : '']">
+                <div class="tab_content" style="margin-top: 30px;">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">设备监控</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="gauge_container">
+                            <div class="gauge_static_main">
+                                <div class="left_one_chart_sub" (click)="toEquiment(1,1)">
+                                    <div class="left_one_name">
+                                        <i nz-icon nzType="bulb" style="color: rgb(82, 196, 26)" nzTheme="fill"></i>
+                                        <span>在线灯具</span>
+                                    </div>
+                                    <span class="left_number">{{equipmentStatic['onlineLightCount']}}</span>                                    
+                                </div>
+                                <div class="left_one_chart_sub" (click)="toEquiment(1,0)">
+                                    <div class="left_one_name">
+                                        <i nz-icon nzType="bulb" style="color: #eee" nzTheme="fill"></i>
+                                        <span>离线灯具</span>
+                                    </div>
+                                    <span class="left_number">{{equipmentStatic['offlineLightCount']}}</span>
+                                </div>
+                                <div class="left_one_chart_sub" (click)="toEquiment(2,1)">
+                                    <div class="left_one_name">
+                                        <i nz-icon nzType="control" style="color: rgb(82, 196, 26)" nzTheme="fill"></i>
+                                        <span>在线控台</span>
+                                    </div>
+                                    <span
+                                        class="left_number left_number2">{{equipmentStatic['onlineControlTableCount']}}</span>
+                                </div>
+                                <div class="left_one_chart_sub" (click)="toEquiment(2,0)">
+                                    <div class="left_one_name">
+                                        <i nz-icon nzType="control" style="color: #eee" nzTheme="fill"></i>
+                                        <span>离线控台</span>
+                                    </div>
+                                    <span
+                                        class="left_number left_number2">{{equipmentStatic['offlineControlTableCount']}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab_content">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">电量峰值</span>
+                        </p>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="line_chart">
+                            <div echarts [options]="lineChartOptions" (chartInit)="onChartInit($event, 4)"
+                                 class="home_line"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab_content max_h_45">
+                    <div class="title_tf clear_fix">
+                        <p class="tf_left">
+                            <span class="title_text">车间列表统计</span>
+                        </p>
+                        <div class="search">
+                            <input class="search_name" (input)="onInputSearch($event)" name="search_light"
+                                   placeholder="请输入灯具名称"/>
+                            <i class="pi pi-search"></i>
+                        </div>
+                    </div>
+                    <div class="tab_content_main">
+                        <div class="light_list" *ngIf="showLightList">
+                          <span class="act_ac">
+                              <i class="action_return" (click)="showLightList=false" nz-icon nzType="left-circle"
+                                 nzTheme="fill"></i>
+                              <span>返回</span>
+                          </span>
+                            <table class="light_table">
+                                <tr>
+                                    <th>灯具</th>
+                                    <th>电流（A）</th>
+                                    <th>电压（V）</th>
+                                    <th>状态</th>
+                                </tr>
+                                <tr class="light_i" *ngFor="let item of light_list" (click)="toSwitchLight(item)">
+                                    <td>{{item.lightName || '--'}}</td>
+                                    <td>{{item.electricity || '--'}}</td>
+                                    <td>{{item.voltage || '--'}}</td>
+                                    <td><span
+                                        [ngClass]="{'line_text': true, 's_line':  item.lightStatus === 1}">{{item.lightStatus === 1 ? '在线' : '离线'}}</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="c_static_list" *ngIf="!showLightList">
+                            <div class="c_s_item" *ngFor="let item of lightListStatic; let i = index;"
+                                 (click)="clickLightItem($event, item)">
+                                <div class="tab_index">
+                                    <nz-tag [nzColor]="'#108ee9'">{{i + 1}}</nz-tag>
+                                </div>
+                                <div class="c_s_content">
+                                    <!-- 张家峁改为按地图显示灯具 -->
+                                    <h3 class="c_s_title">{{getMapLabel(item.departMentId)}}
+                                        （共{{item.sumLightNum}}盏）</h3>
+                                    <div class="c_s_process">
+                                        <span>在线率</span>
+                                        <nz-progress [nzPercent]="item.onlineRate"
+                                                     [nzSuccessPercent]="item.openlightsNumber / item.sumLightNum"></nz-progress>
+                                    </div>
+                                    <ul class="c_s_static">
+                                        <li class="c_s_static_item open">常亮灯数：{{item.openlightsNumber}}</li>
+                                        <li class="c_s_static_item normal">人来灯亮：{{item.peopleLight}}</li>
+                                        <li class="c_s_static_item close_l">亮灯数：{{item.closelightsNumber}}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <i nz-icon [ngClass]="['close_icon', 'close_icon_right']" (click)="toOpen('right_menu_close')"
+               [nzType]="right_menu_close ? 'caret-left' : 'caret-right'" nzTheme="outline"></i>
+        </div>
+        <ul style="margin-top: 66px;" id="model_operate" [ngClass]="['model_operate', right_menu_close ? 'tab_close' : '']">
+            <li *ngFor="let item of modelOperates; let i = index;" [id]="item.title+i" [title]="item.title"
+                [ngClass]="{'active': item.checked}" (click)="showLabel($event, i)">
+                <!-- <i nz-icon [nzType]="item.icon" nzTheme="fill"></i>                 -->
+                <i [ngClass]="['pi', 'pi-' + item.icon]" style="font-size: 1.5em; line-height: 40px;color: #7FFF00;"></i>
+            </li>
+            <!-- <li title="模型复位" (click)="modelReset()">
+                <i class="pi pi-refresh" style="font-size: 1.5em; line-height: 40px;"></i>
+            </li>
+            <li title="返回上一级" (click)="modelGoBack()">
+                <i class="pi pi-chevron-left" style="font-size: 1.5em; line-height: 40px;"></i>
+            </li> -->
+        </ul>
+        <div style="margin-top: 100px;" class="footer_tool clearfix">
+            <div class="f_tool_maps">
+                <i class="tool_left" nz-icon nzType="caret-left" (click)="mapScroll('l')" nzTheme="outline"></i>
+                <div class="f_tool_check">
+                    <div #footMapList class="model_switch_main">
+                        <nz-radio-group class="tool_radio_main" nzButtonStyle="solid" [(ngModel)]="currentSelectedModel" name="currentSelectedModel" id="currentSelectedModel"
+                                        (ngModelChange)="ngModelMapSelect($event)">
+                            <ng-container *ngFor="let item of aTile_list">
+                                <label *ngIf="item.show" nz-radio-button [nzValue]="item.id">{{item.label}}</label>
+                            </ng-container>
+                        </nz-radio-group>
+                    </div>
+                </div>
+                <i class="tool_right" nz-icon nzType="caret-right" (click)="mapScroll('r')" nzTheme="outline"></i>
+            </div>           
+        </div>        
+        <div style="margin-top: 50px;" class="footer_tool clearfix chen-ModelName">
+            <div class="f_tool_check">
+                <div #footMapList class="model_switch_main">
+                    <nz-radio-group class="tool_radio_main" nzButtonStyle="solid" [(ngModel)]="selectMap">                                   
+                        <label nz-radio-button  [nzValue]="1">{{currentSelectedModelName}}</label>
+                    </nz-radio-group>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p-dialog [header]="markerTemp.head" [(visible)]="displayModel" (onHide)="onHideMarker()">
+        <div class="dialog_detail">
+            <div *ngIf="locationMaker">
+                <div class="clearFloat">
+                    <div class="d_detail">
+                        <p>姓名：{{locationMaker.name}}</p>
+                        <p>性别：{{locationMaker.sex}}</p>
+                        <p>部门：{{locationMaker.original.split('-')[2]|| '--'}}</p>
+                        <p>人员类别：{{locationMaker.workType || '--'}}</p>
+                        <!--
+                        <p>电话：{{locationMaker.phoneNum || '--'}}</p> -->
+                       
+                    </div>
+                    <div class="d_detail_imgs"
+                         [ngStyle]="{'background-size': 'contain', 'background-size': 'contain', 'background-image': 'url(' + locationMaker.imgUrl + ')'}"></div>
+                </div>
+                <div>
+                    <p>ID：{{locationMaker.identifyID}}</p>                   
+                    <!-- <p>发放时间：{{locationMaker.eduTime}}</p>
+                    <p>回收时间：{{locationMaker.jiaoDiTime}}</p> -->
+                    <p>其他信息：{{locationMaker.otherInfo || '--'}}</p>
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+   
+    <p-dialog [header]="markerTemp1.head" [(visible)]="displayModel1" (onHide)="onHideMarker1()">
+        <div class="dialog_detail" style="padding: 10px 15px;">
+            <div style="width: 100%;">
+                <button  type="button" class="btn btn-primary blue" (click)="openSingleLight(currentClickLightMac)" style="width: 46%;margin-right: 4%;">开灯</button>
+                <button type="button" class="btn btn-primary blue" (click)="closeSingleLight(currentClickLightMac)" style="width: 46%;margin-left: 4%;">关灯</button>
+            </div>
+            <div style="width: 100%;margin-top: 10px;">
+                <button  type="button" class="btn btn-primary blue" (click)="switchSingleModeD(currentClickLightMac)" style="width: 46%;margin-right: 4%;">切换手动</button>
+                <button  type="button" class="btn btn-primary blue" (click)="switchSingleModeP(currentClickLightMac)" style="width: 46%;margin-left: 4%;">切换自动</button>
+            </div> 
+        </div>
+    </p-dialog>
+    <p-dialog width="300" header="需充电人员" [(visible)]="displayElectronModel">
+        {{electronTemp}}
+    </p-dialog>
+    <p-dialog width="400" header="车间列表" class="lightAlarmInfos" [(visible)]="displayfactoryModel" >
+        <div style="width: 50%;padding: 10px 0 10px 0;display: inline-block;" *ngFor="let item of aTitle_list_Factory">
+            <button  type="button" class="btn btn-primary blue" (click)="ngModelMapSelect(item.id)" style="width: 90%;margin: 0 0 0 5%;">{{item.label}}</button>            
+        </div>
+    </p-dialog>
+    <div class="loading_main" *ngIf="!showLoading">
+        <nz-progress nzType="circle" *ngIf="!showLoading" [nzPercent]="loadingPercent" [nzStrokeColor]="{ '0%': '#108ee9', '50%': '#2db7f5', '100%': '#87d068' }"></nz-progress>
+    </div>
+</div>

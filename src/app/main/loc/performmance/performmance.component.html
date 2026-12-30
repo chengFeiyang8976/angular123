@@ -1,0 +1,159 @@
+<div class="analyze_center clearFloat">
+    <div class="ana_left fl list1_center">
+        <div class="det">
+            <div class="ana_box down table_list" [busyIf]="isLoading">
+                <perfect-scrollbar>
+                    <table cellpadding="0" cellspacing="1">
+                        <thead>
+                            <tr>
+                                <td style="width: 70px">
+                                    标签ID
+                                </td>
+                                <td style="width: 180px">
+                                    姓名
+                                </td>
+                                <td style="width: 80px">
+                                    部门
+                                </td>
+                                <td style="width: 150px">
+                                    人员类别
+                                </td>
+                                <td style="width: 80px">
+                                    电量状态
+                                </td>
+                                <td style="width: 280px">
+                                    进出场时间段
+                                </td>
+                                <td style="width: 100px">
+                                    状态
+                                </td>
+                                <td style="width: 80px">
+                                    最后位置
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let record of primengTableHelper.records">
+                                <td style="width:70px">
+                                    {{record.sncard}}
+                                </td>
+                                <td style="width:180px">
+                                    {{record.name}}
+                                </td>
+                                <td style="width:80px">
+                                    {{record.department}}
+                                </td>
+                                <td style="width:80px">
+                                    <div class="max_td" *ngIf="record.workinfo">
+                                        <span class="tootip_box">
+                                            {{record.workinfo}}
+                                        </span>
+                                    </div>
+                                    <span *ngIf="!record.workinfo">--</span>
+                                </td>
+                                <td style="width:80px">
+                                    <div class="max_td" *ngIf="record.dianliang">
+                                        <span class="tootip_box">
+                                            {{record.dianliang}}
+                                        </span>
+                                    </div>
+                                    <span *ngIf="!record.dianliang">--</span>
+                                </td>
+                                <td style="width: 280px">
+                                    <div class="max_td" *ngIf="record.intervaltime">
+                                        <span class="tootip_box" (click)="openInterval(record.intervaltime)">
+                                            {{record.intervaltime}}
+                                        </span>
+                                    </div>
+                                    <span *ngIf="!record.intervaltime">--</span>
+                                </td>
+                                <td style="width: 100px">
+                                    {{record.status}}
+                                </td>
+                                <td>
+                                    <a style="padding-left: 10px;" (click)="drawMapModal.show('', record)" href="javascript:;">查看</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table_null" *ngIf="recordsHisTotal === 0">
+                        <span>暂无数据</span>
+                    </div>
+                    <div class="paginator-main" *ngIf="!isSearchList">
+                      <p-paginator
+                        [rows]="performParams.maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                      </p-paginator>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+        </div>
+    </div>
+    <div class="ana_right fr">
+        <div class="ban_tab">
+            进出统计
+        </div>
+        <div style="padding: 0 45px; width: 100%;">
+            <p-calendar *ngIf="performParams.selectedMarker"
+            [readonlyInput]="true"
+            [inline]="true"
+            [locale]="en"
+            [maxDate]="maxDate"
+            [disabledDates]="datesDisabled"
+            (onMonthChange)="onMonthChange($event)"
+            (onSelect)="onSelectDate($event)"
+            [(ngModel)]="performParams.selectDate">
+            <ng-template pTemplate="date" let-date>
+                <span style="color: #81C784; font-size: 10px;font-weight: bold">{{date.day}}</span>
+            </ng-template>
+        </p-calendar>
+        </div>
+        <div class="operate">
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">开始时间：</span>
+                <p-calendar styleClass="calendar-time" [(ngModel)]="performParams.beginTime" [timeOnly]="true">
+                </p-calendar>
+            </div>
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">结束时间：</span>
+                <p-calendar styleClass="calendar-time" [(ngModel)]="performParams.endTime" [timeOnly]="true">
+                </p-calendar>
+            </div>
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">选择组织：</span>
+                <button class="btn btn-sm btn-primary blue" (click)="perOriModal.show()" type="button">{{oriBtnText}}</button>
+            </div>
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">选择标签：</span>
+                <p-dropdown [style]="{'width': '100%'}" [options]="markers" [filter]="true" [virtualScroll]="true"
+                itemSize="24" (onChange)="onChangeMarker($event)"  placeholder="选择标签"  [(ngModel)]="performParams.selectedMarker">
+            </p-dropdown>
+            </div>
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">地图选择：</span>
+                <p-dropdown [style]="{'width': '100%'}" [options]="aMaps" [virtualScroll]="true"
+                itemSize="30" (onChange)="onChange($event)" [(ngModel)]="performParams.selectedMap">
+                </p-dropdown>
+            </div>
+            <div class="row" style="margin:15px 5px;">
+                <span class="time-label">绘制区域：</span>
+                <button class="btn btn-sm btn-primary blue" (click)="drawMapModal.show(performParams.regionGeojsonStr)" type="button">{{performParams.regionGeojsonStr === '' ? '点击绘制' : '重新绘制'}}</button>
+            </div>
+        </div>
+        <div class="select opera_btn">
+            <button type="button" icon="pi pi-search" (click)="generateRoute()" class="btn btn-sm btn-primary">查询结果</button>
+            <button type="button" icon="pi pi-search" (click)="importExcel()" class="btn btn-sm btn-primary">导出报表</button>
+        </div>
+    </div>
+    <!-- 地图区域绘制 -->
+    <drawMapModal #drawMapModal [mapVaule]="currentMap" (modalSave)="getNewLMapId($event)"></drawMapModal>
+    <!-- 组织选择 -->
+    <perOriModal #perOriModal (modalSave)="onChangeOri($event)"></perOriModal>
+    <!-- 进出时间段 -->
+    <p-dialog width="650"  header="进出场时间段" [(visible)]="displayIntervalTime">
+        <div *ngFor='let item of currentIntervalTime'>
+           <p>{{item}}</p>
+        </div>
+    </p-dialog>
+</div>

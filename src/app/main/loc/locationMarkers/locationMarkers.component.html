@@ -1,0 +1,228 @@
+<div class="list1_center" [@routerTransition]>
+  <div class="det">
+    <div class="dropdown_center">
+      <div class="top clearFloat">
+        <div class="left fl">
+          <a class="active" href="javascript:;">标签管理</a>
+        </div>
+        <div class="fr">
+          <div class="table_opera clearFloat">
+            <div class="t_m member_list analyze_center">
+              <label>标签选择：</label>
+              <p-dropdown [showClear]="true" [options]="markers" placeholder="请选择标签" [filter]="true"
+                [virtualScroll]="true" itemSize="30" (onChange)="onSelectMarker($event)">
+              </p-dropdown>
+            </div>
+            <div class="t_m member_list">
+                <label>组织机构选择：</label>
+                <button class="btn btn-sm btn-primary blue" id="departMentId" (click)="reportOriganzationModel.show()"
+                        type="button">{{ organizationUnitDisplayNameFilter ? organizationUnitDisplayNameFilter : '选择组织机构'}}</button>
+            </div>
+            <div class="operate_btn">
+                <div class="a_h">            
+                    <button icon="pi pi-refresh" (click)="reset()" pButton type="button" label="重置查询"></button>
+                </div>
+              <div class="a_h" *ngIf="PermissionView==false">
+                <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload" #ExcelFileUpload
+                  maxFileSize="10000000" mode="basic" accept=".xls,.xlsx" (uploadHandler)="importLocationMarker($event)"
+                  (onError)="onUploadiniError()" chooseLabel="导入">
+                </p-fileUpload>
+              </div>
+              <div class="a_h" *ngIf="PermissionView==false">
+                <button icon="pi pi-download" (click)="importMarkers()" pButton type="button" label="导出"></button>
+              </div>
+              <div class="a_h" *ngIf="PermissionView==false">
+                <button icon="pi pi-trash" (click)="displayPwd(true)" pButton type="button" label="全部删除"></button>
+              </div>
+              <div class="a_h" *ngIf="PermissionView==false">
+                <button icon="pi pi-plus-circle"  (click)="createLocationMarker()" pButton type="button"
+                  label="添加标签"></button>
+              </div>
+              <!-- <div class="a_h">
+                <button icon="pi pi-plus-circle" (click)="SetDistance()" pButton type="button"
+                  label="设置感应距离"></button>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="down table_list" [busyIf]="isImport">
+      <perfect-scrollbar>
+        <table cellpadding="0" cellspacing="1">
+          <thead>
+            <tr>
+              <td style="width: 120px; position: relative;">
+                <input type="checkbox" class="check_box" style="height: 13px;" (change)="checkedBoxChanged($event)"
+                  [(ngModel)]="markerCondition.checkedAccountAll">
+                <span class="check_text" (click)="batchDelete()" *ngIf="markerCondition.checked.length > 0">删除</span>
+              </td>
+              <td style="width: 110px">
+                {{l('IdentifyID')}}
+              </td>
+              <td style="width: 80px">
+                {{l('Name')}}
+              </td>
+              <td style="width: 50px">
+                性别
+              </td>
+              <td style="width: 180px">
+                所在组织
+              </td>
+              <!-- <td style="width: 180px">
+                绑定设备名称
+              </td>
+              <td style="width: 180px">
+                绑定设备Mac
+              </td> -->
+              <td style="width: 150px">
+                人员类别
+              </td>
+              <td style="width: 150px">
+                证件号码
+              </td>
+              <td style="width: 150px">
+                {{l('PhoneNum')}}
+              </td>
+              <!-- <td style="width: 150px">
+                发放时间
+              </td>
+              <td style="width: 150px">
+                回收时间
+              </td> -->
+              <td style="width: 150px">
+                {{l('OtherInfo')}}
+              </td>
+              <td style="width: 80px" *ngIf="PermissionView==false"></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of primengTableHelper.records">
+              <td>
+                <input type="checkbox" (change)="checkedBoxChanged(record)" [(ngModel)]="record.checked" style="zoom:110%;">
+              </td>
+              <td style="width:110px">
+                {{record.locationMarker.identifyID}}
+              </td>
+              <td style="width:80px">
+                {{record.locationMarker.name}}
+              </td>
+              <td style="width:50px">
+                {{l( sex[record.locationMarker.sex])}}
+              </td>
+              <td style="width:180px">
+                <!-- {{record.organizationUnitDisplayName}} -->
+                <div class="max_td" *ngIf="record.organizationUnitDisplayName">
+                  <span tooltip="{{record.organizationUnitDisplayName}}" placement="left">
+                      {{record.organizationUnitDisplayName}}
+                  </span>
+              </div>
+              <span *ngIf="!record.organizationUnitDisplayName">--</span>
+              </td>
+              <!-- <td style="width:180px">             
+                <div class="max_td" *ngIf="record.deviceInHandName">
+                  <span tooltip="{{record.deviceInHandName}}" placement="left">
+                      {{record.deviceInHandName}}
+                  </span>
+              </div>
+              <span *ngIf="!record.deviceInHandName">--</span>
+              </td>
+              <td style="width:180px">
+              
+                <div class="max_td" *ngIf="record.deviceInHandMac">
+                  <span tooltip="{{record.deviceInHandMac}}" placement="left">
+                      {{record.deviceInHandMac}}
+                  </span>
+              </div>
+              <span *ngIf="!record.deviceInHandMac">--</span>
+              </td> -->
+              <td style="width:150px">
+                <!-- {{record.locationMarker.workType || '--'}} -->
+                <div class="max_td" *ngIf="record.locationMarker.workType">
+                  <span tooltip="{{record.locationMarker.workType}}" placement="left">
+                      {{record.locationMarker.workType}}
+                  </span>
+              </div>
+              <span *ngIf="!record.locationMarker.workType">--</span>
+              </td>
+              <td style="width:150px">
+                {{record.locationMarker.idNumber || '--'}}
+              </td>
+              <td style="width:150px">
+                {{record.locationMarker.phoneNum || '--'}}
+              </td>
+              <!-- <td style="width:150px">
+                <span *ngIf="record.locationMarker.eduTime">
+                  {{record.locationMarker.eduTime | momentFormat:'L'}}
+                </span>
+                <span *ngIf="!record.locationMarker.eduTime">-</span>
+              </td>
+              <td style="width:150px">
+                <span *ngIf="record.locationMarker.jiaoDiTime">
+                  {{record.locationMarker.jiaoDiTime | momentFormat:'L'}}
+                </span>
+                <span *ngIf="!record.locationMarker.jiaoDiTime">-</span>
+              </td> -->
+              <td style="width:150px">
+                {{record.locationMarker.otherInfo || '--'}}
+              </td>
+              <td style="width: 80px" *ngIf="PermissionView==false">
+                <a href="javascript:;" 
+                  (click)="createOrEditLocationMarkerModal.show(record.locationMarker.id, record.organizationUnitDisplayName)">{{l('Edit')}}</a>
+                <a style="padding-left: 10px;" href="javascript:;"                 
+                  (click)="deleteLocationMarker(record.locationMarker)">{{l('Delete')}}</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+          <span>暂无数据</span>
+        </div>
+        <div class="paginator-main" *ngIf="!isSearchList">
+          <p-paginator [rows]="maxResultCount" [totalRecords]="primengTableHelper.totalRecordsCount"
+            (onPageChange)="paginate($event)">
+          </p-paginator>
+        </div>
+      </perfect-scrollbar>
+    </div>
+  </div>
+  <createOrEditLocationMarkerModal #createOrEditLocationMarkerModal (modalSave)="getLocationMarkers()">
+  </createOrEditLocationMarkerModal>
+    <reportOriganzationModel #reportOriganzationModel (modalSave)="getSelectNode($event)"></reportOriganzationModel>
+  <!-- <sureLoginModel #sureLoginModel></sureLoginModel> -->
+  <p-dialog width="300" header="请输入管理密码" [(visible)]="visiblePwd">
+    <form *ngIf="visiblePwd" #lVideoForm="ngForm" novalidate (ngSubmit)="toLogin()" autocomplete="off">
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-group row">
+                        <label class="col-4" for="Admin_User">管理密码：</label>
+                        <div class="col-8">
+                            <input type="password" [(ngModel)]="menuInput.pswd" placeholder="请输入密码"
+                                id="Admin_User" class="s-input" name="user" />
+                        </div>
+                        <input type="text" hidden [(ngModel)]="menuInput.username" name="username" />
+                    </div>
+                </div>
+            </div>
+            <p-footer style="text-align: center;">
+                <div class="opera_btn">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="displayPwd(false)">取消</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+                        [busyText]="l('SavingWithThreeDot')">
+                        <span>确定</span>
+                    </button>
+                </div>
+            </p-footer>
+        </div>
+    </form>
+</p-dialog>
+
+<!-- <p-dialog header="设置感应距离" [(visible)]="displayModelChenSetDistance" [style]="{width: '80vw'}" [transitionOptions]="'100ms'">
+  <div style="height: 400px;display: flex;">
+                 
+  </div> 
+</p-dialog> -->
+</div>

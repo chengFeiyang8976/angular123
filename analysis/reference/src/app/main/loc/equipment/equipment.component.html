@@ -1,0 +1,625 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(4)" [ngClass]="{'active': currentTabIdx === 4, 'w_120': true}" href="javascript:;">控台监控</a>
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0, 'w_120': true}" href="javascript:;">灯具监控</a>
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1, 'w_120': true}" href="javascript:;">时控计划</a>
+                <a (click)="tabSelect(2)" [ngClass]="{'active': currentTabIdx === 2, 'w_120': true}" href="javascript:;">统计分析</a>
+                <a (click)="tabSelect(3)" [ngClass]="{'active': currentTabIdx === 3, 'w_120': true}" href="javascript:;">灯具异常</a>
+                <div class="left fl" *ngIf="IsOpenSeasonSetting === true">
+                    <a (click)="tabSelect(5)"  [ngClass]="{'active': currentTabIdx === 5, 'w_120': true}" href="javascript:;">季节时间</a>
+                </div>                
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="t_m date_list" *ngIf="[2, 3].includes(currentTabIdx)">
+                        <label>日期：</label>
+                        <input type="text"
+                               name="date"
+                               class="e_input"
+                               placeholder="请选择日期"
+                               bsDaterangepicker
+                               [maxDate]="maxDate"
+                               [bsValue]="bsInlineRangeValue"
+                               (bsValueChange)="dateSelectChange($event)"
+                               [bsConfig]="bsRangeConfig">
+                    </div>
+                    <!-- <div class="t_m date_list" *ngIf="currentTabIdx === 2">
+                        <label>名称：</label>
+                        <input type="text"
+                               name="lightName"
+                               class="e_input"
+                               [(ngModel)]="lightName"
+                               placeholder="请输入灯具名称"
+                               >
+                    </div> -->
+                    <div class="t_m date_list" *ngIf="currentTabIdx == 3">
+                        <label>报警类型：</label>
+                        <select class="e_input" name="AlarmType" id="LocAlarm_AlarmType"
+                                [(ngModel)]="alarmTypeFilter">
+                            <option value="-1">全部</option>
+                            <option *ngFor="let item of aAlarmType;" [value]="item.value">
+                                {{item.label}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 0">
+                        <!-- <label>设备选择：</label> -->
+                        <p-dropdown [showClear]="true" [options]="aLMap" placeholder="请选择地图" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectLMap($event)">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 2">
+                        <label>地图选择：</label>
+                        <p-dropdown [showClear]="true" [options]="aLMap" placeholder="请选择地图" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectLMap($event)">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 0">
+                        <!-- <label>设备选择：</label> -->
+                        <p-dropdown [showClear]="true" [options]="aEquipment" placeholder="请选择设备" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectLight($event)">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 2">
+                        <label>设备选择：</label>
+                        <p-dropdown [showClear]="true" [options]="aEquipment" placeholder="请选择设备" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectLight($event)">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list analyze_center" *ngIf="currentTabIdx === 0">
+                        <!-- <label>控台选择：</label> -->
+                        <p-dropdown [showClear]="true" [options]="aContronl" placeholder="请选择控台" [filter]="true"
+                                    [virtualScroll]="true" itemSize="30" (onChange)="onSelectMarker($event)">
+                        </p-dropdown>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h" *ngIf="[2, 3].includes(currentTabIdx)">
+                            <button icon="pi pi-search"  (click)="search()" pButton type="button" label="查询"></button>
+                        </div>
+                        <div class="a_h" *ngIf="[0, 4].includes(currentTabIdx)">
+                            <button icon="pi pi-replay" (click)="toReplay()" pButton type="button" label="刷新"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="toTimeSync()" pButton type="button" label="同步时间"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="toSwitchMode1()" pButton type="button" label="切换手动"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="toSwitchMode2()" pButton type="button" label="切换自动"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="toOpenAllLight()" pButton type="button" label="开灯"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="toCloseAllLight()" pButton type="button" label="关灯"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="setSwitchModel.show(this.primengTableHelper.records,true)" pButton type="button" label="设置光亮"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-clock" (click)="setTimeControlModel.show(this.primengTableHelper.records,true)" pButton type="button" label="设置时控"></button>
+                        </div>                       
+                        <div class="a_h" *ngIf="currentTabIdx == 2">
+                            <button icon="pi pi-clock" (click)="importRepot()" pButton type="button" label="导出报表"></button>
+                        </div>
+                        <!-- <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-info-circle" (click)="showDialogModel()" pButton type="button" label="生成报表"></button>
+                        </div> -->
+                        <!-- <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-clock" (click)="toSwitchLightBright()" pButton type="button" label="设置光亮"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-clock" (click)="toSwitchTimeControl()" pButton type="button" label="绑定时控"></button>
+                        </div> -->
+                        <div class="a_h" *ngIf="currentTabIdx == 1&&PermissionView==false">
+                            <button icon="pi pi-plus" (click)="lightTaskModel.show()" pButton type="button" label="新增"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 3&&PermissionView==false">
+                            <button icon="pi pi-plus" (click)="alarmEditModel.show()" pButton type="button" label="设置"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 5&&PermissionView==false">
+                            <button icon="pi pi-plus" pButton type="button" (click)="seasonSettingModel.show()" label="新增"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>   
+                        <td style="width: 120px; position: relative;">
+                            <input type="checkbox" class="check_box" (change)="checkedBoxChanged($event)" [(ngModel)]="markerCondition.checkedAccountAll" style="height: 13px;">                           
+                        </td>   
+                        <td style="width: 310px" *ngIf="PermissionView==false">灯具操控</td> 
+                        <td style="width: 120px" *ngIf="PermissionView==false">控制模式</td>
+                        <td style="width: 120px">时控计划</td>                 
+                        <td style="width: 50px">
+                            序号
+                        </td>
+                        <td style="width: 160px">更新时间</td>
+                        <td style="width: 160px">上报时间</td>
+                        <td>状态</td>
+                        <td style="width: 160px">
+                            灯具名称
+                        </td>                         
+                        <td style="width: 150px"> 
+                            MAC地址
+                        </td>
+                        
+                        
+                        <td style="width: 120px">地图名称</td>
+                        <!-- <td style="width: 150px">
+                            控台名称
+                        </td>
+                        <td style="width: 120px">
+                            控台MAC
+                        </td>
+                        <td style="width: 90px">
+                            链路号
+                        </td> -->
+                        <td style="width: 80px">电压</td>
+                        <td style="width: 120px">耗电量</td>
+                        <td style="width: 80px">电流</td>
+                        <td style="width: 80px">温度</td>
+                        <td style="width: 80px">功率</td>
+                        <td style="width: 80px">光亮</td>
+                        
+                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis; let i = index;">
+                        <td>
+                            <input type="checkbox" (change)="checkedBoxChanged(record)" [(ngModel)]="record.checked"  style="zoom:110%;">
+                        </td>
+                        <td class="operate_main" *ngIf="PermissionView==false">                            
+                            <a href="javascript:;" class="o_btn" (click)="setSwitchModel.show(record,false)">设置光亮</a>
+                            <a href="javascript:;" class="o_btn" (click)="setTimeControlModel.show(record,false)">绑定时控</a>
+                           <nz-switch class="operate_switch" [disabled]="record.lightStatus === 0" [nzControl]="true" (click)="openLight($event, record, i)" [ngModel]="record.lightOpenOrCloseStatus" nzCheckedChildren="开" nzUnCheckedChildren="关"></nz-switch>
+                        </td>
+                        <td style="width: 120px" *ngIf="PermissionView==false">
+                            <nz-switch [(ngModel)]="record.lightMode" [disabled]="record.lightStatus === 0" (ngModelChange)="onChangeSwitchType($event, record)" nzCheckedChildren="自动" nzUnCheckedChildren="手动"></nz-switch>
+                        </td>
+                        <td style="width: 120px">
+                            {{record.timeControlName || '--'}}
+                        </td>
+                        <td>
+                            {{record.number}}
+                        </td>
+                        <td style="width:160px">
+                            {{ record.updateTime }}
+                        </td>
+                        <td style="width:160px">
+                            {{ record.currentTime }}
+                        </td>
+                        <td style="width:90px">
+                            <span [ngClass]="{'light_status': true, 'line':  record.lightStatus === 1}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.lightStatus === 1}">{{record.lightStatus === 1 ? '在线' : '离线'}}</span>
+                        </td>
+                        <td style="width:130px">
+                            {{ record.lightName || '--' }}
+                        </td>
+                        <td style="width:150px">
+                            {{ record.lightAddress }}
+                        </td>
+                      
+                       
+                        <td>{{getMapLabel(record.lMapId)}}</td>
+                        <!-- <td>
+                            {{ record.controlTableName || '--' }}
+                        </td>
+                        <td>
+                            {{record.controlTableMac}}
+                        </td>
+                        <td>
+                            {{ record.linkNumber || '--' }}
+                        </td> -->
+                        <td>{{record.voltage}}</td>
+                        <td>{{toFixed(record.electricityConsumption)}}</td>
+                        <td>{{record.electricity}}</td>
+                        <td>{{record.temperature}}</td>
+                        <td style="width: 80px">
+                            {{record.power}}
+                        </td>
+                        <td style="width: 80px">
+                            {{record.brightness}}
+<!--                            <a href="javascript:;" (click)="setSwitchModel.show(record)">点击设置</a>-->
+                        </td>
+                       
+                       
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)"
+                        [rowsPerPageOptions]="predefinedRecordsCountPerPage">
+                    </p-paginator>
+                    <!-- <div class="PerPageCount">                      
+                        <p-dropdown [showClear]="true" [options]="pageInfo" placeholder="请选择页码" [filter]="true"
+                            [virtualScroll]="true" itemSize="30" (onChange)="onPageInfo($event)">
+                        </p-dropdown>
+                    </div> -->
+                </div>
+            </perfect-scrollbar> 
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 230px">
+                            任务名称
+                        </td>
+                        <td style="width: 230px" *ngIf="IsOpenSeasonSetting === true">
+                            季节
+                        </td>
+                        <td style="width: 220px">
+                            时控一
+                        </td>
+                        <td style="width: 220px">
+                            时控二
+                        </td>
+                        <td style="width: 220px">
+                            时控三
+                        </td>
+                        <td style="width: 220px">时控四</td>
+                        <td style="width: 200px">创建时间</td>
+                        <td *ngIf="PermissionView==false"></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td>
+                            {{ record.timeControlName || '--' }}
+                        </td>
+                        <td *ngIf="IsOpenSeasonSetting === true">
+                            {{ record.currentSeason || '无' }}
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>调光度：</span>{{record.timeControlOneBrighting}}｜<span>状态：</span><i [ngClass]="['pi', record.timeControlFlagOne ? 'pi-check-circle' : 'pi-times-circle' ]" [ngStyle]="{'color': record.timeControlFlagOne ? '#67C23A' : '#F56C6C'}"></i></p>
+                                <p class="t_i"><span>时间段：</span>{{record.timeControlOneStartTime | momentFormat:'HH:mm'}}-{{record.timeControlOneEndTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>调光度：</span>{{record.timeControlTwoBrighting}}｜<span>状态：</span><i [ngClass]="['pi', record.timeControlFlagTwo ? 'pi-check-circle' : 'pi-times-circle' ]" [ngStyle]="{'color': record.timeControlFlagTwo ? '#67C23A' : '#F56C6C'}"></i></p>
+                                <p class="t_i"><span>时间段：</span>{{record.timeControlTwoStartTime | momentFormat:'HH:mm'}}-{{record.timeControlTwoEndTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>调光度：</span>{{record.timeControlThreeBrighting}}｜<span>状态：</span><i [ngClass]="['pi', record.timeControlFlagThree ? 'pi-check-circle' : 'pi-times-circle' ]" [ngStyle]="{'color': record.timeControlFlagThree ? '#67C23A' : '#F56C6C'}"></i></p>
+                                <p class="t_i"><span>时间段：</span>{{record.timeControlThreeStartTime | momentFormat:'HH:mm'}}-{{record.timeControlThreeEndTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>调光度：</span>{{record.timeControlFourBrighting}}｜<span>状态：</span><i [ngClass]="['pi', record.timeControlFlagFour ? 'pi-check-circle' : 'pi-times-circle' ]" [ngStyle]="{'color': record.timeControlFlagFour ? '#67C23A' : '#F56C6C'}"></i></p>
+                                <p class="t_i"><span>时间段：</span>{{record.timeControlFourStartTime | momentFormat:'HH:mm'}}-{{record.timeControlFourEndTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>{{record.addTime}}</td>
+                        <td class="operate_main" *ngIf="PermissionView==false">
+                            <a href="javascript:;"  class="o_btn" (click)="SetAllLightTimeControl(record.id)">下发</a>
+                            <a href="javascript:;"  class="o_btn" (click)="lightTaskModel.show(record.id)">编辑</a>
+                            <a href="javascript:;"  class="o_btn" (click)="deleteTime(record.id)">删除</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list chen-table" *ngIf="currentTabIdx == 2">
+            <div class="chen-table-content">
+                <perfect-scrollbar>
+                    <table cellpadding="0" cellspacing="1">
+                        <thead>
+                        <tr>
+                            <td style="width: 120px">
+                                灯具名称
+                            </td>
+                            <td style="width: 120px">
+                                灯具地址
+                            </td>
+                            <td style="width: 180px">
+                                控台地址
+                            </td>
+                            <td style="width: 180px">
+                                电量总消耗（kw.h）
+                            </td>
+                            <td style="width: 180px">
+                                亮灯总时长（min）
+                            </td>
+                            <td style="width: 120px">
+                                异常报警数量
+                            </td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let record of recordsHis">
+                            <td>{{record.lightName || '--'}}</td>
+                            <td>{{record.lightAddress || '--'}}</td>
+                            <td>{{record.controlTableAddress || '--'}}</td>
+                            <td>{{flex(record.electricityConsumptionLength)}}</td >
+                            <td>{{flex(record.openLightLength)}}</td>
+                            <td>{{record.dayDate}}</td>
+                            <!-- <td>{{formatDay(record.dayDate)}}</td> -->
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="table_null" *ngIf="recordsHis.length === 0">
+                        <span>暂无数据</span>
+                    </div>
+                    <div class="paginator-main" *ngIf="!isSearchList">
+                        <p-paginator
+                            [rows]="maxResultCount"
+                            [totalRecords]="recordsHisTotal"
+                            (onPageChange)="paginate($event)">
+                        </p-paginator>
+                    </div>
+                </perfect-scrollbar>
+            </div>
+            <div class="chen-table-content" style="position: relative;">
+                <div class="chen-date" style="display: flex;position: absolute;top: 10px;left: 50%;transform: translateX(-50%);z-index: 999;">
+                    <span (click)="getLightDay()">日</span>
+                    <span (click)="getLightMonth()">月</span>
+                    <span (click)="getLightYear()">年</span>
+                </div>
+                <div style="height: 370px;display: flex;padding-top: 20px;">
+                    <div style="background-color: rgba(0, 21, 64, 1);height: 100%;width: 100%;overflow: hidden;">
+                        <div echarts [options]="chenChartData3" (chartInit)="onChartInit($event, 1)"
+                        class="home_line"></div>
+                    </div>  
+               </div>
+               <div style="height: 350px;display: flex;">  
+                    <div style="background-color: rgba(0, 21, 64, 1);height: 100%;width: 50%;overflow: hidden;">
+                        <div echarts [options]="chenChartData2" (chartInit)="onChartInit($event, 2)"
+                        class="home_line"></div>
+                    </div>    
+                    <div style="background-color: rgba(0, 21, 64, 1);height: 100%;width: 50%;overflow: hidden;">
+                        <div echarts [options]="chenChartData4" (chartInit)="onChartInit($event, 3)"
+                        class="home_line"></div>
+                    </div> 
+                </div>
+            </div>
+            
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 3">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td>
+                            控台名称
+                        </td>
+                        <td>
+                            灯具名称
+                        </td>
+                        <td style="width: 250px">
+                            灯具地址
+                        </td>
+                        <td style="width: 150px">
+                            报警类型
+                        </td>
+                        <td style="width: 250px">报警时间</td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td>
+                            {{ record.controlTableName || '--' }}
+                        </td>
+                        <td>{{record.lightName || '--'}}</td>
+                        <td>{{record.lightAlarmAddress}}</td>
+                        <td>{{record.lightAlarmStr}}</td>
+                        <td>{{record.addTime}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 4">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 50px">
+                            序号
+                        </td>
+                        <td style="width: 150px">
+                            控台地址
+                        </td>
+                        <td style="width: 150px">
+                            控台名称
+                        </td>
+                        <td style="width: 150px">
+                            所属车间
+                        </td>
+                        <td style="width: 150px">
+                            地图名称
+                        </td>
+                        <td style="width: 150px">
+                            负责人
+                        </td>
+                        <td style="width: 150px">
+                            状态
+                        </td>
+                        <td style="width: 150px">
+                            更新时间
+                        </td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width: 50px">
+                            {{record.number}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.controlTableAddress}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.controlTableName || '--'}}
+                        </td>
+                        <td style="width:150px">
+                            {{getDepartmentLabel(record.departMentId)}}
+                        </td>
+                        <td style="width:150px">
+                            {{getMapLabel(record.lMapId)}}
+                        </td>
+                        <td style="width:150px">
+                            {{getMarkerLabel(record.principal)}}
+                        </td>
+                        <td>
+<!--                            {{record.controlTableStatus === 1 ? '在线' : '离线'}}-->
+                            <span [ngClass]="{'light_status': true, 'line':  record.controlTableStatus === 1}"></span>
+                            <span [ngClass]="{'line_text': true, 's_line':  record.controlTableStatus === 1}">{{record.controlTableStatus === 1 ? '在线' : '离线'}}</span>
+                        </td>
+                        <td>{{record.updateTime}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>                
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 5">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 100px">
+                            时间段
+                        </td>
+                        <td style="width: 320px">
+                            春天
+                        </td>
+                        <td style="width: 320px">
+                            夏天
+                        </td>
+                        <td style="width: 320px">
+                            秋天
+                        </td>
+                        <td style="width: 320px">
+                            冬天
+                        </td>                       
+                        <td *ngIf="PermissionView==false"></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td>
+                           白天
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>春天起止时间：</span>{{record.springStartDate | momentFormat:'YYYY/MM/DD'}}--{{record.springEndDate | momentFormat:'YYYY/MM/DD'}}</p>
+                                <p class="t_i"><span>白天时间段：</span>{{record.springStartDayTime | momentFormat:'HH:mm'}}-{{record.springEndDayTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>夏天起止时间：</span>{{record.summerStartDate | momentFormat:'YYYY/MM/DD'}}--{{record.summerEndDate | momentFormat:'YYYY/MM/DD'}}</p>
+                                <p class="t_i"><span>白天时间段：</span>{{record.summerStartDayTime | momentFormat:'HH:mm'}}-{{record.summerEndDayTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>秋天起止时间：</span>{{record.autumnStartDate | momentFormat:'YYYY/MM/DD'}}--{{record.autumnEndDate | momentFormat:'YYYY/MM/DD'}}</p>
+                                <p class="t_i"><span>白天时间段：</span>{{record.autumnStartDayTime | momentFormat:'HH:mm'}}-{{record.autumnEndDayTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="time_item">
+                                <p class="t_i"><span>冬天起止时间：</span>{{record.winterStartDate | momentFormat:'YYYY/MM/DD'}}--{{record.winterEndDate | momentFormat:'YYYY/MM/DD'}}</p>
+                                <p class="t_i"><span>白天时间段：</span>{{record.winterStartDayTime | momentFormat:'HH:mm'}}-{{record.winterEndDayTime | momentFormat:'HH:mm'}}</p>
+                            </div>
+                        </td>                      
+                        <td class="operate_main" *ngIf="PermissionView==false">
+                            <a href="javascript:;"  class="o_btn" (click)="seasonSettingModel.show(record.id)">编辑</a>
+                            <a href="javascript:;"  class="o_btn" (click)="deleteSeasonSetting(record.id)">删除</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <setSwitchModel #setSwitchModel (modalSave)="saveSwitch()"></setSwitchModel>
+        <lightTaskModel #lightTaskModel (modalSave)="saveTask($event)"></lightTaskModel>
+        <seasonSettingModel #seasonSettingModel (modalSave)="saveSeason($event)"></seasonSettingModel>
+        <alarmEditModel #alarmEditModel (modalSave)="saveAlarm($event)"></alarmEditModel>
+        <setTimeControlModel #setTimeControlModel (modalSave)="saveTime($event)"></setTimeControlModel>
+    </div>
+    <!-- <p-dialog header="报表" [(visible)]="displayModelChen" [style]="{width: '80vw'}" [transitionOptions]="'100ms'">
+       <div style="height: 400px;display: flex;">
+            <div style="background-color: aqua;height: 100%;width: 50%;">
+                <div echarts [options]="chenChartData1" (chartInit)="onChartInit($event, 4)"
+                class="home_line"></div>
+            </div> 
+            <div style="background-color: darkorange;height: 100%;width: 50%;">
+                <div echarts [options]="chenChartData2" (chartInit)="onChartInit($event, 4)"
+                class="home_line"></div>
+            </div>            
+       </div>
+       <div style="height: 400px;display: flex;">        
+            <div style="background-color: greenyellow;height: 100%;width: 50%;">
+                <div echarts [options]="chenChartData3" (chartInit)="onChartInit($event, 4)"
+                class="home_line"></div>
+            </div> 
+            <div style="background-color: slategrey;height: 100%;width: 50%;">
+                <div echarts [options]="chenChartData4" (chartInit)="onChartInit($event, 4)"
+                class="home_line"></div>
+            </div> 
+        </div>
+    </p-dialog> -->
+</div>

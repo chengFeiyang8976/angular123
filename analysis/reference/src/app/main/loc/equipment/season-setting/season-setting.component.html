@@ -1,0 +1,209 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+     aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #SeasonForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{form.id ? '编辑季节时间' : '新增季节时间'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-12" for="timeControlName">时间段：白天</label>                              
+                            </div>
+                        </div>
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>春天</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">春天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.springStartDate"
+                                         (ngModelChange)="ngModelChange($event, 'springStartDate')"   placeholder="请选择开始时间" name="springStartDate" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">春天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" [(ngModel)]="form.springEndDate"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'springEndDate')"   placeholder="请选择结束时间" name="springEndDate" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.springStartDayTime"
+                                         (ngModelChange)="ngModelChange($event, 'springStartDayTime')"   placeholder="请选择开始时间" name="springStartDayTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" [(ngModel)]="form.springEndDayTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'springEndDayTime')"   placeholder="请选择结束时间" name="springEndDayTime" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>夏天</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">夏天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.summerStartDate"
+                                         (ngModelChange)="ngModelChange($event, 'summerStartDate')"   placeholder="请选择开始时间" name="summerStartDate" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">夏天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" [(ngModel)]="form.summerEndDate"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'summerEndDate')"   placeholder="请选择结束时间" name="summerEndDate" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.summerStartDayTime"
+                                         (ngModelChange)="ngModelChange($event, 'summerStartDayTime')"   placeholder="请选择开始时间" name="summerStartDayTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" [(ngModel)]="form.summerEndDayTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'summerEndDayTime')"   placeholder="请选择结束时间" name="summerEndDayTime" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>秋天</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">秋天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.autumnStartDate"
+                                         (ngModelChange)="ngModelChange($event, 'autumnStartDate')"   placeholder="请选择开始时间" name="autumnStartDate" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">秋天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" [(ngModel)]="form.autumnEndDate"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'autumnEndDate')"   placeholder="请选择结束时间" name="autumnEndDate" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.autumnStartDayTime"
+                                         (ngModelChange)="ngModelChange($event, 'autumnStartDayTime')"   placeholder="请选择开始时间" name="autumnStartDayTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" [(ngModel)]="form.autumnEndDayTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'autumnEndDayTime')"   placeholder="请选择结束时间" name="autumnEndDayTime" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <p class="title_tip">
+                        <i nz-icon nzType="tag" nzTheme="fill"></i>
+                        <span>冬天</span>
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">冬天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.winterStartDate"
+                                         (ngModelChange)="ngModelChange($event, 'winterStartDate')"   placeholder="请选择开始时间" name="winterStartDate" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">冬天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="date" [disabled]="false" maxlength="32" [(ngModel)]="form.winterEndDate"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'winterEndDate')"   placeholder="请选择结束时间" name="winterEndDate" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天开始时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" class="s-input" [(ngModel)]="form.winterStartDayTime"
+                                         (ngModelChange)="ngModelChange($event, 'winterStartDayTime')"   placeholder="请选择开始时间" name="winterStartDayTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-5">白天结束时间设定：</label>
+                                <div class="col-7">
+                                    <input type="time" [disabled]="false" maxlength="32" [(ngModel)]="form.winterEndDayTime"  class="s-input"
+                                                          (ngModelChange)="ngModelChange($event, 'winterEndDayTime')"   placeholder="请选择结束时间" name="winterEndDayTime" />
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                            (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue"
+                            [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

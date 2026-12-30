@@ -1,0 +1,13 @@
+{
+  "databases": [
+      {
+          "name": "local",
+          "url": "http://127.0.0.1:6379"
+      },
+      {
+          "name": "production",
+          "addr": "http://production-address:9091",
+          "pwd": "super_secret_password"
+      }
+  ]
+}

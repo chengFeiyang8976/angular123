@@ -1,0 +1,76 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{workOrder.id ? '编辑工单' : '新增工单'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="line-col makrer-info" style="width: 100%;">                        
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="workOrder_submitPeople">上传人员姓名<i style="color: red;">*</i></label>
+                            <div class="col-9 line-col"><input type="text" placeholder="请填写上传人员姓名" maxlength="32" id="workOrder_submitPeople"
+                                    class="s-input" [(ngModel)]="workOrder.submitPeople" name="submitPeople" />
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label class="col-3">选择工单照片</label>
+                            <div class="col-9 line-col">
+                            <p-fileUpload [auto]="true" [chooseLabel]="isLoading ? '工单照片上传中……' : '选择工单照片（*jpg）'" (onBeforeSend)="onBeforeUpload($event)"
+                            (onBeforeUpload)="onBeforeLoad($event)" (onError)="onError($event)"
+                                (onUpload)="onUpload($event)" mode="basic" name="FilePath" [url]="uploadUrl" multiple="false"
+                                accept="image/*">
+                            </p-fileUpload>
+                            <div class="map-file" (click)="viewMap($event)"
+                                [ngStyle]="{ 'background-image': 'url('+ currentPhotoUrl +')'}"></div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                             <label class="col-3">选择工单文件</label>
+                              <div class="col-9 line-col">
+                                  <textarea  type="text" placeholder="" id="workOrder_uploadExcelPath" readonly="true"
+                                    class="s-input" [(ngModel)]="workOrder.uploadExcelPath" name="uploadExcelPath" style="width: 55%;display: inline-block;line-height: 13px;"></textarea>
+                                 <p-fileUpload [auto]="true" [chooseLabel]="isLoading1 ? '工单文件上传中……' : '选择工单文件（*xlx）'" (onBeforeSend)="onBeforeUpload1($event)"
+                                (onBeforeUpload)="onBeforeLoad1($event)" (onError)="onError1($event)"
+                                    (onUpload)="onUpload1($event)" mode="basic" name="FilePath" [url]="uploadExcelUrl" multiple="false"
+                                    accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel">
+                            </p-fileUpload>
+                          
+                              </div>                            
+                        </div> 
+                         <div class="form-group" style="width: 100%;">
+                            <label class="col-3" for="workOrder_remake">选择分组</label>
+                            <div class="col-9 line-col">
+                                <select class="s-input" name="remake" id="workOrder_remake"
+                                            [(ngModel)]="workOrder.remake" >
+                                        <option value="-1" selected>请选择</option>
+                                        <option *ngFor="let item of DeviceGroupList" [value]="item.id">{{item.label}}</option>
+                                </select>    
+                                
+                            </div>
+
+                        </div>
+                    </div>                   
+                   
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="!locationMarkerForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+<p-dialog [header]="mapTitle" [(visible)]="displayMap">
+<img class="view-map" [src]="currentPhotoUrl" />
+</p-dialog>
+   
+</div>

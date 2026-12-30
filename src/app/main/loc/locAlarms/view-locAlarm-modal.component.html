@@ -1,0 +1,58 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{l("Details")}}</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        <h6>{{l("Name")}} :</h6>
+                        {{item.locAlarm.name}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("alarmType")}} :</h6>
+                        {{l( alarmType[item.locAlarm.alarmType])}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("BeginTime")}} :</h6>
+                        {{item.locAlarm.beginTime}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("EndTime")}} :</h6>
+                        {{item.locAlarm.endTime}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("OverPersionCount")}} :</h6>
+                        {{item.locAlarm.overPersionCount}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("OverSecond")}} :</h6>
+                        {{item.locAlarm.overSecond}}
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h6>{{l("GatherRadius")}} :</h6>
+                        {{item.locAlarm.gatherRadius}}
+                    </div>
+
+                    <div class="col-6 mb-3">
+                        <h6>({{l("LMap")}}) {{l("Name")}} :</h6>
+                        {{item.lMapName}}
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,417 @@
+{
+    "moveTargets":[        
+		{
+            "number":"type_1",
+            "src":"resources/factor/gr.png",
+            "describe":"普通工人——红色",
+            "name":"工人",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_2",
+            "src":"resources/factor/gr1.png",
+            "describe":"普通工人——黄色",
+            "name":"工人",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_3",
+            "src":"resources/factor/gr3.png",
+            "describe":"普通工人——蓝色",
+            "name":"工人",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_4",
+            "src":"resources/factor/gr4.png",
+            "describe":"普通工人——灰色",
+            "name":"工人",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_5",
+            "src":"resources/factor/gr5.png",
+            "describe":"普通工人——紫色",
+            "name":"工人",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_6",
+            "src":"resources/factor/gr6.png",
+            "describe":"灯——黄色",
+            "name":"灯",
+            "anchor":[0.5,0.5]
+        },
+		{
+            "number":"type_7",
+            "src":"resources/factor/gr7.png",
+            "describe":"灯——灰色",
+            "name":"灯",
+            "anchor":[0.5,0.5]
+        }
+    ],
+    "mapInfo":[
+		{
+            "isFirstScene":true,
+            "mapName":"陕西神延煤炭",
+            "mapNum":0,
+            "src":"map/map_gb/陕西神延煤炭.jpg",
+            "extent":[0, 0, 4800, 3156],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },
+        {
+            "isFirstScene":false,
+            "mapName":"2号转载站1层",
+            "mapNum":1,
+            "src":"map/map_gb/2号转载站1层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"2号转载站负1层",
+            "mapNum":2,
+            "src":"map/map_gb/2号转载站-1层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"2号转载站2层",
+            "mapNum":3,
+            "src":"map/map_gb/2号转载站2层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"2号转载站至汽车快速定量装车塔",
+            "mapNum":4,
+            "src":"map/map_gb/2号转载站至汽车快速定量装车塔.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"初级破碎站至缓冲仓栈桥",
+            "mapNum":5,
+            "src":"map/map_gb/初级破碎站至缓冲仓栈桥.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"缓冲仓顶层",
+            "mapNum":6,
+            "src":"map/map_gb/缓冲仓顶层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"缓冲仓一层",
+            "mapNum":7,
+            "src":"map/map_gb/缓冲仓一层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"缓冲仓至筛分破碎车间栈桥",
+            "mapNum":8,
+            "src":"map/map_gb/缓冲仓至筛分破碎车间栈桥.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓二层",
+            "mapNum":9,
+            "src":"map/map_gb/混煤仓二层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓三层",
+            "mapNum":10,
+            "src":"map/map_gb/混煤仓三层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓四层",
+            "mapNum":11,
+            "src":"map/map_gb/混煤仓四层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓五层",
+            "mapNum":12,
+            "src":"map/map_gb/混煤仓五层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓一层",
+            "mapNum":13,
+            "src":"map/map_gb/混煤仓一层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"混煤仓至二号转载站栈桥",
+            "mapNum":14,
+            "src":"map/map_gb/混煤仓至二号转载站栈桥.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"块煤仓1层",
+            "mapNum":15,
+            "src":"map/map_gb/块煤仓1层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"块煤仓2层",
+            "mapNum":16,
+            "src":"map/map_gb/块煤仓2层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"块煤仓3层",
+            "mapNum":17,
+            "src":"map/map_gb/块煤仓3层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"块煤仓4层",
+            "mapNum":18,
+            "src":"map/map_gb/块煤仓4层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站1c",
+            "mapNum":19,
+            "src":"map/map_gb/汽车快速定量装车站1c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站2c",
+            "mapNum":20,
+            "src":"map/map_gb/汽车快速定量装车站2c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站3c",
+            "mapNum":21,
+            "src":"map/map_gb/汽车快速定量装车站3c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站4c",
+            "mapNum":22,
+            "src":"map/map_gb/汽车快速定量装车站4c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站5c",
+            "mapNum":23,
+            "src":"map/map_gb/汽车快速定量装车站5c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站6c",
+            "mapNum":24,
+            "src":"map/map_gb/汽车快速定量装车站6c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站7c",
+            "mapNum":25,
+            "src":"map/map_gb/汽车快速定量装车站7c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"汽车快速定量装车站8c",
+            "mapNum":26,
+            "src":"map/map_gb/汽车快速定量装车站8c.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间至混煤仓栈桥1",
+            "mapNum":27,
+            "src":"map/map_gb/筛分破碎车间至混煤仓栈桥1.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间至混煤仓栈桥2",
+            "mapNum":28,
+            "src":"map/map_gb/筛分破碎车间至混煤仓栈桥2.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间至块煤仓栈桥1",
+            "mapNum":29,
+            "src":"map/map_gb/筛分破碎车间至块煤仓栈桥1.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间至块煤仓栈桥2",
+            "mapNum":30,
+            "src":"map/map_gb/筛分破碎车间至块煤仓栈桥2.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"一号转载站二层",
+            "mapNum":31,
+            "src":"map/map_gb/一号转载站二层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"一号转载站一层",
+            "mapNum":32,
+            "src":"map/map_gb/一号转载站一层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"一号转载站至二号转载站暗道及栈桥",
+            "mapNum":33,
+            "src":"map/map_gb/一号转载站至二号转载站暗道及栈桥.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间负1层",
+            "mapNum":34,
+            "src":"map/map_gb/筛分破碎车间负1层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间1层",
+            "mapNum":35,
+            "src":"map/map_gb/筛分破碎车间1层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间2层",
+            "mapNum":36,
+            "src":"map/map_gb/筛分破碎车间2层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间3层",
+            "mapNum":37,
+            "src":"map/map_gb/筛分破碎车间3层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间4层",
+            "mapNum":38,
+            "src":"map/map_gb/筛分破碎车间4层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        },{
+            "isFirstScene":false,
+            "mapName":"筛分破碎车间5层",
+            "mapNum":39,
+            "src":"map/map_gb/筛分破碎车间5层.jpg",
+            "extent":[0, 0, 2400, 1578],
+            "zoom":2,
+            "maxZoom":8,
+            "minZoom":1
+        }
+    ]
+}

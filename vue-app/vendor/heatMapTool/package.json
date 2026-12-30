@@ -1,0 +1,40 @@
+{
+  "_from": "heatMapTool@^1.0.4",
+  "_id": "heatMapTool@1.0.4",
+  "_inBundle": false,
+  "_integrity": "sha512-is4wvEnFqj1zLhAsdGoFVIPA+mD2P2UpZwjUFgUCocrUyU3gAGgGuWdknt63k6FuzsbH7N6ABjNb1mM2r3Rbow==",
+  "_location": "/heatMapTool",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "range",
+    "registry": true,
+    "raw": "heatMapTool@^1.0.4",
+    "name": "heatMapTool",
+    "escapedName": "heatMapTool",
+    "rawSpec": "^1.0.4",
+    "saveSpec": null,
+    "fetchSpec": "^1.0.4"
+  },
+  "_requiredBy": [
+    "/htengine3d"
+  ],
+  "_resolved": "http://101.43.135.245:10039/heatMapTool/-/heatMapTool-1.0.4.tgz",
+  "_shasum": "7c2b457e473708ed0230b5e867de0e091119e020",
+  "_spec": "heatMapTool@^1.0.4",
+  "_where": "F:\\1207ZHUI\\angular\\node_modules\\htengine3d",
+  "author": "",
+  "bundleDependencies": false,
+  "dependencies": {},
+  "deprecated": false,
+  "description": "heatMapTool",
+  "devDependencies": {},
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "license": "ISC",
+  "main": "dist/heatmap.js",
+  "name": "heatMapTool",
+  "scripts": {},
+  "version": "1.0.4"
+}

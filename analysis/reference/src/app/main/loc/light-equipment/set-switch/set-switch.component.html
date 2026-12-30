@@ -1,0 +1,57 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal"
+     aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content orig_tree">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>设置光亮和开关</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group row" style="position: relative">
+                            <label class="col-4">光亮：</label>
+                            <div class="col-8">
+                                <p-slider [max]="99" [min]="1" [(ngModel)]="lightPower" [style]="{marginTop: '10px', 'width': '10em'}"  [animate]="true"></p-slider>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group row" style="position: relative">
+                            <label class="col-4">亮度：</label>
+                            <div class="col-8">
+                                <span>{{lightPower}}</span>
+                            </div>
+                        </div>
+                    </div>
+<!--                    <div class="col-6">-->
+<!--                        <div class="form-group row">-->
+<!--                            <label class="col-4">开关：</label>-->
+<!--                            <div class="col-8">-->
+<!--                                <nz-switch [ngModel]="true" nzCheckedChildren="开" nzUnCheckedChildren="关"></nz-switch>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                </div>
+<!--                <div class="row">-->
+<!--                    <div class="col-6">-->
+<!--                        <div class="form-group row" style="position: relative">-->
+<!--                            <label class="col-4">亮度：</label>-->
+<!--                            <div class="col-8">-->
+<!--                                <span>{{lightPower}}</span>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+            <div class="modal-footer">
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="close()">{{l("Close")}}</button>
+                <button [disabled]="saving" type="button" class="btn btn-primary blue" (click)="setAndSave()">{{l("Save")}}</button>
+            </div>
+        </div>
+    </div>
+</div>

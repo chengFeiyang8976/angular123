@@ -1,0 +1,145 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{locAlarm.id ? '编辑巡检路线' : '添加巡检路线'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="locRoute_Name">巡检路线名称</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="locRoute_Name" class="s-input"
+                                        placeholder="请输入训练路线名称" [(ngModel)]="locRoute.name" name="Name" />
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="locAlarm.lMapId" [(ngModel)]="locAlarm.lMapId" type="text"
+                                hidden>
+                        </div> -->
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_BeginTime">{{l("BeginTime")}}</label>
+                                <div class="col-8">
+                                    <input type="time" [(disabled)]="isOutBounds" class="s-input" placeholder="请输入"
+                                        [(ngModel)]="startTime" name="locAlarm_BeginTime" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LocAlarm_EndTime">{{l("EndTime")}}</label>
+                                <div class="col-9">
+                                    <input type="time" [(disabled)]="isOutBounds" class="s-input" placeholder="请输入"
+                                        [(ngModel)]="endTime" name="locAlarm_EndTime" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="LocAlarm_OverSecond">告警方式</label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">
+                                    <span *ngFor="let item of alarmShowType;" class="col-2">
+                                        <p-checkbox name="group_{{item.value}}" [value]="item.value"
+                                            (onChange)="checkMonitorStyle($event, item.value)"
+                                            [disabled]="!!item.disabled" [label]="item.label"
+                                            [(ngModel)]="selectedCategories" [inputId]="item.value"></p-checkbox>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-2" for="LocAlarm_OverSecond">重复类别</label>
+                                <div class="col-10 alarm_shows" style="line-height: 1">
+                                    <span *ngFor="let item of weekShowType;" class="col-2">
+                                        <p-checkbox [name]="item.prop" [value]="item.prop"
+                                            (onChange)="checkWeekStyle($event, item.prop)" [label]="item.label"
+                                            [(ngModel)]="selectedWeek" [inputId]="item.value"></p-checkbox>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" [hidden]="isOutBounds">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="巡检线路查看">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:500px; background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                            <tab heading="巡检点选择">
+                                <div style="height: 250px;">
+                                    <span *ngFor="let item of inspectsPoints;" class="col-2">
+                                        <p-checkbox [name]="item.id" [value]="item.id"
+                                            (onChange)="checkInspectsPoint($event, item.id)"
+                                            [label]="item.inspectPointName" [(ngModel)]="selectedInspectPoint"
+                                            [inputId]="item.id"></p-checkbox>
+                                    </span>
+                                </div>
+                            </tab>
+                            <tab heading="标签选择">
+                                <div style="height: 250px">
+                                    <p-tree [value]="markerTreeData" [filter]="false" [propagateSelectionUp]="false"
+                                        [propagateSelectionDown]="true"
+                                        [style]="{'background-color':'#00202f','color':'white', 'height': '250px'}"
+                                        selectionMode="checkbox" (onNodeUnselect)="onNodeUnselect($event)"
+                                        [(selection)]="selectedMarkers">
+                                        <ng-template let-node pTemplate="default">
+                                            <div>
+                                                <span>
+                                                    {{node.label}}
+                                                </span>
+                                            </div>
+                                        </ng-template>
+                                    </p-tree>
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!locAlarmForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+
+</div>

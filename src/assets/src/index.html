@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+        }
+        .sidebar {
+            width: 5.5%;
+            height: 30px;
+            border-radius: 8px;
+            text-align: center;
+            left: 3px;
+            position: absolute;
+            z-index: 1;
+            opacity: 0.8;
+        }
+    </style>
+     <link rel="stylesheet" type="text/css" href="./src/css/ol.css">
+    <link rel="stylesheet" type="text/css" href="./src/css/mainCore.css">
+    <script src="./src/js/ol.js"></script>
+    <script src="./src/js/mainCore.v1.0.js"></script>
+    <script src="./src/js/start.js"></script>
+</head>
+<body onload="isOk()">
+    <div id="qtqh" class="sidebar">
+        <h3 style="color:blueviolet;">地图切换</h3>
+        <button style="margin-top: 3px;" onclick="setPoint()">设置位置</button>
+        <button style="margin-top: 3px;" onclick="setPoint1()">设置位置1</button>
+        <button style="margin-top: 3px;" onclick="MonitorTo()">严控</button>
+        <button style="margin-top: 3px;" onclick="CancelMonitor()">取消严控</button>
+        <button style="margin-top: 3px;" onclick="OffLine()">下线</button>
+        <button style="margin-top: 3px;" onclick="DrowFence()">显示电子围栏</button>
+        <button style="margin-top: 3px;" onclick="CancelFence()">关闭电子围栏</button>
+        <button style="margin-top: 3px;" onclick="showHistoryDate()">显示轨迹</button>
+        <button style="margin-top: 3px;" onclick="playHistoryDate()">播放轨迹</button>
+    </div>
+    <div id="popup" class="ol-popup">
+		<div id="popup-content"></div>
+	</div>
+    <div style=" height: 100%;width: 100%;" id="container"></div>
+    <script>
+
+        var start;
+        function isOk(){
+            start = new Starter();
+            start.initEngineContainer(null, function (res) {
+                let myDiv = document.getElementById("qtqh");
+                for(let i = 0;i<res.length;i++){
+                    let n = res[i].name;
+                    let map = res[i].mapnum;
+                    var html = myDiv.innerHTML;
+                    myDiv.innerHTML = html + '<button style="margin-top: 3px;" onclick="switchScene(`' + map + '`)">' + n + '</button>';
+                }
+            })
+        }
+
+        function switchScene(map){
+            let o = {"map":map};
+            start.ChangeSceneto(o);
+        }
+
+        function setPoint(){
+            let obj = {
+                        map:0,
+                        mac:"123456",
+                        position:{
+                            x:10,
+                            y:1000
+                        },
+                        type:"type_1"
+                    }
+            start.SetPoint(obj);
+        }
+
+        function setPoint1(){
+            let obj1 = {
+                        map:1,
+                        mac:"123456",
+                        position:{
+                            x:300,
+                            y:500
+                        },
+                        type:"type_1"
+                    }
+                    start.SetPoint(obj1);
+        }
+
+        function MonitorTo(){
+            let o = { id: "123456" };
+            start.MonitorTo(o,function(res){
+                console.log(res)
+            });
+        }
+
+        function CancelMonitor(){
+            start.CancelMonitor();
+        }
+
+
+        function OffLine(){
+            let o = { id: "123456" };
+            start.OffLine(o);
+        }
+
+        function DrowFence(){
+            let o = {
+                id:"区域一",
+                map:0,
+                width:15,
+                color:"red",
+                points:[
+                    [790,1148],
+                    [1098,527],
+                    [1524,517]
+                ]
+            }
+            start.DrowFence(o);
+        }
+
+        function CancelFence(){
+            let o = {id:"区域一"};
+            start.CancelFence(o);
+        }
+
+        function showHistoryDate(){
+            let historyDate=[];
+            let o = {
+                map:0,
+                points:[
+                    [790.5025,1148.237015],
+                    [1096.5025,871.247015],
+                    [1098.4925,527.237015],
+                    [1524.5025,517.237015],
+                    [1479.5025,1134.237015]
+                ]
+            }
+            start.showHistoryDate(o);
+        }
+
+        function playHistoryDate(){
+            let o = {times:1};
+            start.playHistoryDate(o);
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #lVideoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="lVideo.id">编辑摄像机信息</span>
+                        <span *ngIf="!lVideo.id">添加摄像机</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_Url">摄像机视频地址</label>
+                                <div class="col-9"><input type="text" placeholder="请输入摄像机rtsp地址" id="StatisticInfo_Url" class="s-input"
+                                        [(ngModel)]="lVideo.urlAddress" name="urlAddress" />
+                                </div>
+                            </div>
+                        </div>
+                        <input class="form-control" name="lVideo.lMapId" [(ngModel)]="lVideo.lMapId"
+                            type="text" hidden>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_Name">摄像机名称</label>
+                                <div class="col-9"><input type="text" placeholder="请输入名称" maxlength="32" id="StatisticInfo_Name" class="s-input"
+                                        [(ngModel)]="lVideo.name" name="Name" />
+                                </div>
+                            </div>
+                        </div>
+                        <input class="form-control" name="lVideo.lMapId" [(ngModel)]="lVideo.lMapId"
+                            type="text" hidden>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_CameraHeight">摄像机高度</label>
+                                <div class="col-9"><input type="number" placeholder="请输入" maxlength="32" id="StatisticInfo_CameraHeight" class="s-input"
+                                        [(ngModel)]="lVideo.cameraHeight" name="CameraHeight" />
+                                </div>
+                            </div>
+                        </div>                       
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_CameraRotateAngle">摄像机角度</label>
+                                <div class="col-9"><input type="number" placeholder="请输入" maxlength="32" id="StatisticInfo_CameraRotateAngle" class="s-input"
+                                        [(ngModel)]="lVideo.cameraRotateAngle" name="CameraRotateAngle" />
+                                </div>
+                            </div>
+                        </div>                       
+                    </div>  
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="StatisticInfo_Name">摄像机code</label>
+                                <div class="col-9"><input type="text" placeholder="请输入摄像机code" maxlength="32" id="StatisticInfo_Name" class="s-input"
+                                        [(ngModel)]="lVideo.cameraCode" name="cameraCode" />
+                                </div>
+                            </div>
+                        </div>                       
+                    </div>                 
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">选择地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" placeholder="请选择地图" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn  btn-sm  btn-primary blue"
+                                                (click)="openSelectLMapModal()" type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn  btn-sm  btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">默认播放</label>
+                                <div class="col-9">
+                                    <p-inputSwitch name="isDefault" [(disabled)]="disabledSwitch" (onChange)="handleChangeSwitch($event)" [(ngModel)]="lVideo.isDefault"></p-inputSwitch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">是否启用</label>
+                                <div class="col-9">
+                                    <p-inputSwitch name="isOpenCamera" (onChange)="handleChangeSwitch1($event)" [(ngModel)]="lVideo.isOpenCamera"></p-inputSwitch>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="摄像头和区域选择">
+                                <div #regionMapDiv ref="regionMap" id="regionMap" class="regionMap"
+                                    style="height:400px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">取消</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!lVideoForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>保存</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <videoLMapLookupTableModal #videoLMapLookupTableModal (modalSave)="getNewLMapId()">
+      </videoLMapLookupTableModal>
+</div>

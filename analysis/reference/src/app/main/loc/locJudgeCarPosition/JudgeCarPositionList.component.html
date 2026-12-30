@@ -1,0 +1,98 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det" [busyIf]="primengTableHelper.isLoading">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">车位门限设置</a>              
+            </div>
+            <div class="fr">               
+                <div class="table_opera clearFloat" *ngIf="currentTabIdx !== 1">
+                    <div class="operate_btn">
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-plus" (click)="createOrEditJudgeCarPositionModal.show()" pButton
+                                type="button" label="添加车位信息"></button>
+                        </div>                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="down" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 50px">
+                                序号
+                            </td>
+                            <td style="width: 200px">
+                                车位名称
+                            </td>
+                            <td style="width: 200px">
+                               车头信标Mac
+                            </td>
+                            <td style="width: 200px">
+                                车尾信标Mac
+                            </td>
+                            <td style="width: 200px">
+                                车头定位Mac
+                            </td>
+                            <td style="width: 200px">
+                                 车尾定位Mac
+                            </td>                            
+                            <td style="width: 200px">
+                                信标门限值
+                            </td>
+                            <td style="width: 200px">
+                                所属地图
+                            </td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of recordsHis; let i = index;">
+                            <td style="width:50px">
+                                {{i + 1}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.judgeCarPositionName}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.beaconMac}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.beaconMac1}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.positionMac}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.positionMac1}}
+                            </td>                           
+                            <td style="width:200px">
+                                {{record.beaconValue}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.mapName}}
+                            </td>
+                            <td>
+                                <a href="javascript:;"
+                                    (click)="createOrEditJudgeCarPositionModal.show(record.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"
+                                    (click)="deleteLocInspect(record.id)">{{l('Delete')}}</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator [rows]="maxResultCount" [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>      
+    </div>   
+    <createOrEditJudgeCarPositionModal #createOrEditJudgeCarPositionModal (modalSave)="getLocInspects()">
+    </createOrEditJudgeCarPositionModal>    
+</div>

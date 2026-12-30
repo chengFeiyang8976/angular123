@@ -1,0 +1,107 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locAlarmForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{locPoint.id ? '编辑巡检点' : '添加巡检点'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="LocAlarm_Name">{{l("Name")}}</label>
+                                <div class="col-8"><input type="text" maxlength="32" id="inspect_Point_Name" class="s-input"
+                                        placeholder="请输入巡检点名称" [(ngModel)]="locPoint.inspectPointName" name="inspectPointName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-3" for="LMapName">地图</label>
+                                <div class="col-9">
+                                    <div class="input-group">
+                                        <input class="s-input-s" id="LMapName" name="lMapName" [(ngModel)]="lMapName"
+                                            placeholder="请选择地图" type="text" disabled>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-primary blue" (click)="openSelectLMapModal()"
+                                                type="button"> {{l("Pick")}}</button>
+                                        </div>
+                                        <div class="input-group-prepend">
+                                            <button class="btn btn-sm btn-danger btn-icon" type="button"
+                                                (click)="setLMapIdNull()"><i class="fa fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <input class="s-input" name="locPoint.mapCode" [(ngModel)]="locPoint.mapCode" type="text"
+                                hidden>
+                        </div>
+                    </div>                   
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="inspect_Point_staySecond">最小停留时间（s）</label>
+                                <div class="col-8"><input type="number" id="inspect_Point_staySecond" class="s-input"
+                                        placeholder="请输入巡检点最小停留时间（s）" [(ngModel)]="locPoint.staySecond" name="inspectPointstaySecond" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-3" for="inspect_Point_staySecond">巡检点类型</label>
+                                <div class="col-9 line-col"><select class="s-input" name="Sex" id="inspect_Point_staySecond"
+                                        [(ngModel)]="locPoint.inspectPointType">
+                                        <option value="0">{{l('巡检点巡检')}}</option>
+                                        <option value="1">{{l('信标点巡检')}}</option>
+                                    </select>
+                                </div>
+                            </div> 
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group row">
+                                <label class="col-4" for="inspect_Point_inspectBeaconMac">信标mac</label>
+                                <div class="col-8"><input type="text" id="inspect_Point_inspectBeaconMac" class="s-input"
+                                        placeholder="请输入巡检点信标mac" [(ngModel)]="locPoint.inspectBeaconMac" name="inspectBeaconMac" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6"> 
+                            <div class="form-group row">
+                                <label class="col-4" for="inspect_Point_beaconValue">信标门限值</label>
+                                <div class="col-8"><input type="number" id="inspect_Point_beaconValue" class="s-input"
+                                        placeholder="请输入巡检点信标门限值" [(ngModel)]="locPoint.beaconValue" name="inspectPointbeaconValue" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>             
+                    <div class="row" [hidden]="isOutBounds">
+                        <tabset #bottomTabs style="width: 100%;">
+                            <tab heading="选择巡检点">
+                                <div #alarmRegionMapDiv ref="alarmRegionMap" id="alarmRegionMap" class="regionMap"
+                                    style="height:500px;background-color: #001a23;width: 100%;">
+                                </div>
+                            </tab>
+                        </tabset>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary blue" [disabled]="!locAlarmForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <locAlarmLMapLookupTableModal #locAlarmLMapLookupTableModal (modalSave)="getNewLMapId()">
+    </locAlarmLMapLookupTableModal>
+</div>

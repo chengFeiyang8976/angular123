@@ -1,0 +1,50 @@
+{
+  "_from": "htengine3d@latest",
+  "_id": "htengine3d@8.0.21",
+  "_inBundle": false,
+  "_integrity": "sha512-qO1FqBP1+qJic7rCIDq/m9nfEL9AGUNfDnDOBq7o79lpAx8QdJOQjWJrQ91axVBcMrX2N2YvDZiTAefJ9kdbhQ==",
+  "_location": "/htengine3d",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "tag",
+    "registry": true,
+    "raw": "htengine3d@latest",
+    "name": "htengine3d",
+    "escapedName": "htengine3d",
+    "rawSpec": "latest",
+    "saveSpec": null,
+    "fetchSpec": "latest"
+  },
+  "_requiredBy": [
+    "#USER",
+    "/"
+  ],
+  "_resolved": "http://43.143.223.187:4873/htengine3d/-/htengine3d-8.0.21.tgz",
+  "_shasum": "387e89eb4d5a58c6e82449710896a0e7836f34d5",
+  "_spec": "htengine3d@latest",
+  "_where": "F:\\1207ZHUI\\angular",
+  "author": "",
+  "bundleDependencies": false,
+  "dependencies": {
+    "axios": "0.26.1",
+    "dbTool": "file:../dbTool",
+    "heatMapTool": "file:../heatMapTool",
+    "jszip": "^3.10.1",
+    "three": "0.155.0"
+  },
+  "deprecated": false,
+  "description": "HT 3d web location engine",
+  "devDependencies": {
+    "typescript": "^3.4.5"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [],
+  "license": "ISC",
+  "main": "dist/index.js",
+  "name": "htengine3d",
+  "scripts": {},
+  "types": "dist/index.d.ts",
+  "version": "8.0.21"
+}

@@ -1,0 +1,78 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}" (onShown)="onShown()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{deviceLoraInfo.id ? '编辑Lora基站信息' : '新增Lora基站信息'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group row">
+                                <label class="col-4" for="deviceLoraInfo_loraSN">Lora SN<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" #model="ngModel" minlength="2" maxlength="4"
+                                        placeholder="请填写Lora SN" (input)="setIdentify($event)" id="deviceLoraInfo_loraSN"
+                                        class="s-input" [(ngModel)]="deviceLoraInfo.loraSN" name="loraSN" />
+                                </div>
+                            </div>
+                        </div>                       
+                    </div>  
+                   
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceLoraInfo_loraNum">Lora 编号<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="number" placeholder="请填写Lora 编号" maxlength="32" id="deviceLoraInfo_loraNum"
+                                        class="s-input" [(ngModel)]="deviceLoraInfo.loraNum" name="loraNum" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>  
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceLoraInfo_loraIP">Lora IP<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写Lora IP" maxlength="32" id="deviceLoraInfo_loraIP"
+                                        class="s-input" [(ngModel)]="deviceLoraInfo.loraIP" name="loraIP" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>    
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceLoraInfo_loraPort">Lora 端口号<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="number" placeholder="请填写Lora 端口号" maxlength="32" id="deviceLoraInfo_loraPort"
+                                        class="s-input" [(ngModel)]="deviceLoraInfo.loraPort" name="loraPort" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>  
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceLoraInfo_loraChannel">Lora 通道号<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="number" placeholder="请填写Lora 通道号" maxlength="32" id="deviceLoraInfo_loraChannel"
+                                        class="s-input" [(ngModel)]="deviceLoraInfo.loraChannel" name="loraChannel" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="!locationMarkerForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>     
+</div>

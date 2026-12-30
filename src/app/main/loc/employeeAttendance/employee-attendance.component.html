@@ -1,0 +1,136 @@
+<div class="list1_center">
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a class="active" href="javascript:;">考勤查询</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="t_m member_list">
+                        <label>考勤日期：</label>
+                        <input class="e_input" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                               type="datetime" bsDatepicker placeholder="考勤日期" [(ngModel)]="minGenerateTimeFilter._d">
+                    </div>
+                    <div class="t_m member_list analyze_center">
+                        <label>人员选择：</label>
+                        <p-dropdown (onChange)="onChange($event)" [options]="markers"
+                                    [filter]="true" [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedMarker">
+                        </p-dropdown>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h">
+                            <button icon="pi pi-search" (click)="fetchArrend()" pButton type="button" label="查询"></button>
+                        </div>
+                        <div class="a_h">
+                            <button icon="pi pi-download" (click)="importAttendHistories()" pButton type="button" label="导出"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>
+                        <td style="width: 70px">
+                            姓名
+                        </td>
+                        <td style="width: 180px">
+                            部门
+                        </td>
+                        <td style="width: 80px">
+                            日期
+                        </td>
+                        <td style="width: 80px">
+                            进场时间
+                        </td>
+                        <td style="width: 80px">
+                            离场时间
+                        </td>
+                        <td style="width: 80px">
+                            工作时长
+                        </td>
+                        <td style="width: 100px">
+                            脱岗时间段
+                        </td>
+                        <td style="width: 150px">
+                            报警信息
+                        </td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width:70px">
+                            {{record.markInfo}}
+                        </td>
+                        <td style="width:180px">
+                                <span *ngIf="record.groupInfo">
+                                    {{record.groupInfo}}
+                                </span>
+                            <span *ngIf="!record.groupInfo">--</span>
+                        </td>
+                        <td style="width:80px">
+                                <span *ngIf="record.dayDate">
+                                    {{formatDate(record.dayDate)}}
+                                </span>
+                            <span *ngIf="!record.dayDate">--</span>
+                        </td>
+                        <td style="width:80px">
+                                <span *ngIf="record.comeInTime">
+                                    {{record.comeInTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                            <span *ngIf="!record.comeInTime">--</span>
+                        </td>
+                        <td style="width:80px">
+                                <span *ngIf="record.getOutTime">
+                                    {{record.getOutTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                            <span *ngIf="!record.getOutTime">--</span>
+                        </td>
+                        <td style="width: 80px">
+                                <span *ngIf="record.workHour || record.workMinute">
+                                    {{record.workHour || 0}}小时{{record.workMinute || 0}}分
+                                </span>
+                            <span *ngIf="!record.workHour && !record.workMinute">--</span>
+                        </td>
+                        <td style="width: 100px" (click)="showMore(record)">
+                            <div class="max_td" *ngIf="record.leaveInterval">
+                                    <span tooltip="单击查看所有" placement="left">
+                                        {{record.leaveInterval}}
+                                    </span>
+                            </div>
+                            <span *ngIf="!record.leaveInterval">--</span>
+                        </td>
+                        <td style="width: 150px">
+                            <div class="max_td" *ngIf="record.alarmInfo">
+                                    <span tooltip="{{record.alarmInfo}}">
+                                        {{record.alarmInfo}}
+                                    </span>
+                            </div>
+                            <span *ngIf="!record.alarmInfo">--</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="totalRecordsCount"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <p-dialog [style]="{width: '350px', height: '200px'}" [header]="titleDialog" [(visible)]="displayMoreDialog">
+            <div class="ui-g" *ngFor="let item of contentDialog">
+                <div class="ui-g-6" *ngIf="item[0]">{{item[0]}}</div>
+                <div class="ui-g-6" *ngIf="item[1]">{{item[1]}}</div>
+            </div>
+        </p-dialog>
+    </div>
+</div>

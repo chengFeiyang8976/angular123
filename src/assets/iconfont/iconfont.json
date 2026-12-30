@@ -1,0 +1,16 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "24259360",
+      "name": "标签-睡眠-28",
+      "font_class": "biaoqian-shuimian-28",
+      "unicode": "e6c2",
+      "unicode_decimal": 59074
+    }
+  ]
+}

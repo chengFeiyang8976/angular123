@@ -1,0 +1,32 @@
+﻿.ui-fileupload .ui-corner-top {
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+}
+
+.ui-fileupload .ui-corner-bottom {
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+.ui-fileupload .ui-button {
+    border-radius: 2px;
+}
+
+.ui-fileupload-choose.ui-button,
+.ui-fileupload-choose.ui-button .ui-widget,
+.ui-fileupload-choose.ui-button .ui-state-default {
+    background-color: #037ca3 !important;
+    color: #ffffff !important;
+    margin-top: 6px;
+}
+
+body .ui-fileupload-choose:not(.ui-state-disabled):hover {
+    background-color: #037ca3;
+    color: #ffffff;
+    border-color: #037ca3;
+}
+
+body .ui-fileupload-choose .ui-button-text {
+    padding-top: 0.3em !important;
+    padding-bottom: 0.3em !important;
+}

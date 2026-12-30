@@ -1,0 +1,71 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a class="active" href="javascript:;">统计管理</a>
+            </div>
+            <div class="right fr">
+                <button icon="pi pi-plus" (click)="createStatisticInfo()" pButton type="button" label="添加统计"></button>
+            </div>
+        </div>
+
+        <div class="down">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 150px">
+                                所在地图
+                            </td>
+                            <td style="width: 150px">
+                                {{l('Name')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('BeginTime')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('EndTime')}}
+                            </td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of primengTableHelper.records">
+
+                            <td style="width:150px">
+                                {{record.lMapName}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.statisticInfo.name}}
+                            </td>
+                            <td style="width:150px">
+                                <span *ngIf="record.statisticInfo.beginTime">
+                                    {{record.statisticInfo.beginTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                                <span *ngIf="!record.statisticInfo.beginTime">-</span>
+                            </td>
+                            <td style="width:150px">
+                                <span *ngIf="record.statisticInfo.endTime">
+                                    {{record.statisticInfo.endTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                                <span *ngIf="!record.statisticInfo.endTime">-</span>
+                            </td>
+                            <td>
+                                <a href="javascript:;"
+                                    (click)="createOrEditStatisticInfoModal.show(record.statisticInfo.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"
+                                    (click)="deleteStatisticInfo(record.statisticInfo)">{{l('Delete')}}</a>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+                    <span>暂无数据</span>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <createOrEditStatisticInfoModal #createOrEditStatisticInfoModal (modalSave)="getStatisticInfos()">
+    </createOrEditStatisticInfoModal>
+</div>

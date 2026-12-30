@@ -1,0 +1,92 @@
+/* Dark-theme adjustments for the single Ant Design Vue component library. */
+.ant-modal .ant-modal-content {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #03213c, #001329);
+  box-shadow: 0 24px 80px rgba(0, 2, 10, 0.72), var(--shadow-glow);
+}
+
+.ant-modal .ant-modal-header {
+  margin-bottom: 14px;
+  background: transparent;
+}
+
+.ant-modal .ant-modal-title {
+  color: #f2fbff;
+  font-size: var(--fs-lg);
+  letter-spacing: 0.04em;
+}
+
+.ant-modal .ant-modal-close {
+  color: var(--color-text-secondary);
+}
+
+.ant-modal .ant-modal-close:hover {
+  color: #fff;
+  background: rgba(0, 179, 255, 0.16);
+}
+
+.ant-modal .ant-modal-footer {
+  margin-top: 20px;
+  border-top: 1px solid rgba(11, 74, 102, 0.54);
+  padding-top: 14px;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select:not(.ant-select-customize-input) .ant-select-selector,
+.ant-picker,
+.ant-input-number {
+  border-color: var(--color-border) !important;
+  background: rgba(0, 24, 46, 0.76) !important;
+  color: var(--color-text) !important;
+}
+
+.ant-input::placeholder,
+.ant-input-affix-wrapper input::placeholder {
+  color: rgba(130, 153, 191, 0.8);
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px rgba(0, 179, 255, 0.16) !important;
+}
+
+.ant-select-dropdown {
+  border: 1px solid var(--color-border);
+  background: #01243c;
+  box-shadow: 0 16px 44px rgba(0, 4, 16, 0.64);
+}
+
+.ant-form-item .ant-form-item-label > label {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.ant-btn {
+  box-shadow: none;
+}
+
+.ant-btn-primary {
+  border-color: rgba(0, 179, 255, 0.8);
+  background: linear-gradient(180deg, #18b9f4, #087da7);
+}
+
+.ant-btn-primary:hover {
+  border-color: #7fe0ff;
+  background: linear-gradient(180deg, #38c9ff, #0b8cbb);
+}
+
+.ant-message-notice-content {
+  border: 1px solid var(--color-border);
+  background: #01243c;
+  color: var(--color-text);
+  box-shadow: 0 12px 36px rgba(0, 4, 16, 0.5);
+}
+
+.ant-modal-mask {
+  background: rgba(0, 4, 14, 0.76);
+  backdrop-filter: blur(3px);
+}

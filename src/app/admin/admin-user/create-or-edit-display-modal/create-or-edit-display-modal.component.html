@@ -1,0 +1,57 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" (onShown)="onShown()"
+  aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form *ngIf="active" #lVideoForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            <span *ngIf="displayParams.id">编辑显示角色</span>
+            <span *ngIf="!displayParams.id">添加显示角色</span>
+          </h4>
+          <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-12">
+              <div class="form-group row">
+                <label class="col-2" for="Admin_User">显示角色名：</label>
+                <div class="col-10"><input type="text" maxlength="32" [(ngModel)]="displayParams.name" id="Admin_User" placeholder="请输入角色名" class="s-input"
+                    name="user" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <tabset #bottomTabs style="width: 100%;">
+              <tab heading="区域选择（右键单击区域可删除）">
+                <div #displayRegionMapDiv ref="displayRegionMap" id="displayRegionMap" class="regionMap"
+                  style="height:500px;background-color: #001a23;width: 100%;">
+                </div>
+              </tab>
+              <tab heading="组织选择">
+                <p-pickList [source]="treeData" [target]="targetOri" sourceHeader="组织部门" targetHeader="已选择"
+                  [responsive]="true" [showSourceControls]="false" [showTargetControls]="false" filterBy="title" dragdrop="false" sourceFilterPlaceholder="搜索"
+                  targetFilterPlaceholder="搜索" (onMoveToSource)="onMoveToSource($event)" [sourceStyle]="{'height':'200px','background-color': '#001f30'}"
+                  [targetStyle]="{'height':'200px', 'background-color': '#001f30'}">
+                  <ng-template let-ori pTemplate="item">
+                    <div class="pickItem" *ngIf="ori.level === 1" style="font-size:14px; color: #00FFFF">{{ori.title}}</div>
+                    <div class="pickItem" *ngIf="ori.level === 2" style="font-size:14px; margin-left: 10px; color: #00FFFF">{{ori.title}}</div>
+                    <div class="pickItem" *ngIf="ori.level === 3" style="font-size:14px; margin-left: 20px; color: #00FFFF">{{ori.title}}</div>
+                </ng-template>
+                </p-pickList>
+              </tab>
+            </tabset>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-sm btn-primary" (click)="close()">取消</button>
+          <button type="submit" class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+            <span>保存</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

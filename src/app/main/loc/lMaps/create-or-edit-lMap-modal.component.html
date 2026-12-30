@@ -1,0 +1,345 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+  aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form *ngIf="active" #lMapForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+        <div class="modal-header">
+          <h4 class="modal-title">
+            <span *ngIf="lMap.id">{{l("EditLMap")}}</span>
+            <span *ngIf="!lMap.id">{{l("CreateNewLMap")}}</span>
+          </h4>
+          <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_Name">{{l("Name")}}</label>
+                <div class="col-8">
+                  <input type="text" id="LMap_Name" maxlength="32" class="s-input" [(ngModel)]="lMap.name" name="Name"
+                    placeholder="请输入地图名称" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_FilePath">{{l("FilePath")}}</label>
+                <div class="col-8">
+                  <p-fileUpload [auto]="true" [chooseLabel]="isLoading ? '地图上传中……' : '选择地图文件（*jpg）'" (onBeforeSend)="onBeforeUpload($event)"
+                  (onBeforeUpload)="onBeforeLoad($event)" (onError)="onError($event)"
+                    (onUpload)="onUpload($event)" mode="basic" name="FilePath" [url]="uploadUrl" multiple="false"
+                    accept="image/*">
+                  </p-fileUpload>
+                  <div class="map-file" (click)="viewMap($event)"
+                    [ngStyle]="{ 'background-image': 'url('+ mapUrl +')'}"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_Type">{{l("Type")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_Type" class="s-input" placeholder="请输入类型" [(ngModel)]="lMap.type"
+                    name="Type" />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_SplitType">{{l("SplitType")}}</label>
+                <div class="col-8">
+                  <select class="s-input" name="SplitType" (ngModelChange)="selectSplit($event)" id="LMap_SplitType" placeholder="请选择分割类型"
+                    [(ngModel)]="lMap.splitType">
+                    <option value="0">{{l('整图')}}</option>
+                    <option value="1">{{l('上下二宫格')}}</option>
+                    <option value="2">{{l('左右二宫格')}}</option>
+                    <option value="3">{{l('上下三宫格')}}</option>
+                    <option value="4">{{l('左右三宫格')}}</option>
+                    <option value="5">{{l('四宫格')}}</option>
+                    <option value="6">{{l('上下六宫格')}}</option>
+                    <option value="7">{{l('左右六宫格')}}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_Width">{{l("Width")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_Width" class="s-input" placeholder="请输入地图宽度" [(ngModel)]="lMap.width"
+                    (ngModelChange)="changeInputValue($event,'width')" name="Width" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_Height">{{l("Height")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_Height" class="s-input" placeholder="请输入地图高度" [(ngModel)]="lMap.height"
+                    (ngModelChange)="changeInputValue($event,'height')" name="Height" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CurrentLeftTopX">{{l("CurrentLeftTopX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CurrentLeftTopX" class="s-input" placeholder="请输入当前左上X"
+                    [(ngModel)]="lMap.currentLeftTopX" name="CurrentLeftTopX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CurrentLeftTopY">{{l("CurrentLeftTopY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CurrentLeftTopY" class="s-input" placeholder="请输入当前左上Y"
+                    [(ngModel)]="lMap.currentLeftTopY" name="CurrentLeftTopY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CurrentRigthBottomX">{{l("CurrentRigthBottomX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CurrentRigthBottomX" class="s-input" placeholder="请输入当前右下X"
+                    [(ngModel)]="lMap.currentRigthBottomX" name="CurrentRigthBottomX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CurrentRigthBottomY">{{l("CurrentRigthBottomY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CurrentRigthBottomY" class="s-input" placeholder="请输入右下Y"
+                    [(ngModel)]="lMap.currentRigthBottomY" name="CurrentRigthBottomY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoCurrentLeftTopX">{{l("CankaoCurrentLeftTopX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoCurrentLeftTopX" class="s-input"
+                    [(ngModel)]="lMap.cankaoCurrentLeftTopX"
+                    (ngModelChange)="changeInputValue($event,'cankaoCurrentLeftTopX')" placeholder="请输入"
+                    name="CankaoCurrentLeftTopX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoCurrentLeftTopY">{{l("CankaoCurrentLeftTopY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoCurrentLeftTopY" class="s-input"
+                    [(ngModel)]="lMap.cankaoCurrentLeftTopY"
+                    (ngModelChange)="changeInputValue($event,'cankaoCurrentLeftTopY')" placeholder="请输入"
+                    name="CankaoCurrentLeftTopY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoCurrentRigthBottomX">{{l("CankaoCurrentRigthBottomX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoCurrentRigthBottomX" class="s-input"
+                    (ngModelChange)="changeInputValue($event,'cankaoCurrentRigthBottomX')"
+                    [(ngModel)]="lMap.cankaoCurrentRigthBottomX" placeholder="请输入" name="CankaoCurrentRigthBottomX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoCurrentRigthBottomY">{{l("CankaoCurrentRigthBottomY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoCurrentRigthBottomY" class="s-input"
+                    (ngModelChange)="changeInputValue($event,'cankaoCurrentRigthBottomY')"
+                    [(ngModel)]="lMap.cankaoCurrentRigthBottomY" placeholder="请输入" name="CankaoCurrentRigthBottomY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoFullMapLeftTopX">{{l("CankaoFullMapLeftTopX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoFullMapLeftTopX" class="s-input"
+                    (ngModelChange)="changeInputValue($event,'cankaoFullMapLeftTopX')"
+                    [(ngModel)]="lMap.cankaoFullMapLeftTopX" placeholder="请输入" name="CankaoFullMapLeftTopX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoFullMapLeftTopY">{{l("CankaoFullMapLeftTopY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoFullMapLeftTopY" class="s-input"
+                    (ngModelChange)="changeInputValue($event,'cankaoFullMapLeftTopY')"
+                    [(ngModel)]="lMap.cankaoFullMapLeftTopY" placeholder="请输入" name="CankaoFullMapLeftTopY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoFullMapRigthBottomX">{{l("CankaoFullMapRigthBottomX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoFullMapRigthBottomX"
+                    (ngModelChange)="changeInputValue($event,'cankaoFullMapRigthBottomX')" class="s-input"
+                    [(ngModel)]="lMap.cankaoFullMapRigthBottomX" placeholder="请输入" name="CankaoFullMapRigthBottomX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_CankaoFullMapRigthBottomY">{{l("CankaoFullMapRigthBottomY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_CankaoFullMapRigthBottomY"
+                    (ngModelChange)="changeInputValue($event,'cankaoFullMapRigthBottomY')" class="s-input"
+                    [(ngModel)]="lMap.cankaoFullMapRigthBottomY" placeholder="请输入" name="CankaoFullMapRigthBottomY" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_RelatedLeftTopX">{{l("RelatedLeftTopX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_RelatedLeftTopX" placeholder="请输入" class="s-input s-readonly"
+                    [(ngModel)]="lMap.relatedLeftTopX" name="RelatedLeftTopX" readonly />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_RelatedLeftTopY">{{l("RelatedLeftTopY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_RelatedLeftTopY" placeholder="请输入" class="s-input s-readonly"
+                    [(ngModel)]="lMap.relatedLeftTopY" name="RelatedLeftTopY" readonly />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_RelatedpRigthBottomX">{{l("RelatedpRigthBottomX")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_RelatedpRigthBottomX" placeholder="请输入" class="s-input s-readonly"
+                    [(ngModel)]="lMap.relatedpRigthBottomX" name="RelatedpRigthBottomX" readonly />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_RelatedpRigthBottomY">{{l("RelatedpRigthBottomY")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_RelatedpRigthBottomY" placeholder="请输入" class="s-input s-readonly"
+                    [(ngModel)]="lMap.relatedpRigthBottomY" name="RelatedpRigthBottomY" readonly />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_HorizontalSize">{{l("HorizontalSize")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_HorizontalSize" placeholder="请输入" class="s-input"
+                    [(ngModel)]="lMap.horizontalSize" name="HorizontalSize" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_VerticalSize">{{l("VerticalSize")}}</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_VerticalSize" placeholder="请输入" class="s-input"
+                    [(ngModel)]="lMap.verticalSize" name="VerticalSize" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_MercatorX">墨卡托X</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_MercatorX" placeholder="请输入" class="s-input"
+                    [(ngModel)]="lMap.geoPointX" name="MercatorX" />
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_MercatorX">墨卡托Y</label>
+                <div class="col-8">
+                  <input type="number" id="LMap_MercatorY" placeholder="请输入" class="s-input"
+                    [(ngModel)]="lMap.geoPointY" name="MercatorY" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">            
+            <div class="col-6">
+              <div class="form-group row">
+                <label class="col-4" for="LMap_FilePath">黑白图文件</label>
+                <div class="col-8">
+                  <p-fileUpload [auto]="true" [chooseLabel]="isLoading ? '地图上传中……' : '选择黑白图文件（*jpg）'" (onBeforeSend)="onBeforeUpload1($event)"
+                  (onBeforeUpload)="onBeforeLoad1($event)" (onError)="onError1($event)"
+                    (onUpload)="onUpload1($event)" mode="basic" name="WorkShop" [url]="uploadAStarUrl" multiple="false"
+                    accept="image/*">
+                  </p-fileUpload>
+                  <div class="map-file" (click)="viewMap1($event)"
+                    [ngStyle]="{ 'background-image': 'url('+ aStarMapUrl +')'}"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+            (click)="close()">{{l("Cancel")}}</button>
+          <button type="submit" [disabled]="isLoading"  class="btn btn-sm  btn-primary blue" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')">
+            <i class="fa fa-save"></i>
+            <span>保存</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <p-dialog [header]="mapTitle" [(visible)]="displayMap">
+    <img class="view-map" [src]="mapUrl" />
+  </p-dialog>
+  <p-dialog [header]="mapTitle1" [(visible)]="displayMap1">
+    <img class="view-map" [src]="aStarMapUrl" />
+  </p-dialog>
+</div>

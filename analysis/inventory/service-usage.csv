@@ -1,0 +1,394 @@
+﻿type,method,files,variables
+AccordingRoleServiceProxy,createOrEdit,src/app/admin/admin-user/create-or-edit-display-modal/create-or-edit-display-modal.component.ts,_accordingRoleServiceProxy
+AccordingRoleServiceProxy,deleteAccordingRole,src/app/admin/admin-user/admin-user.component.ts,_accordingRoleServiceProxy
+AccordingRoleServiceProxy,getAccordingRoleForView,src/app/admin/admin-user/create-or-edit-display-modal/create-or-edit-display-modal.component.ts,_accordingRoleServiceProxy
+AccordingRoleServiceProxy,getAll,src/app/admin/admin-user/admin-user.component.ts; src/app/admin/admin-user/create-or-edit-user-modaly/create-or-edit-user-modaly.component.ts,_accordingRoleServiceProxy
+AccountServiceProxy,activateEmail,src/account/email-activation/confirm-email.component.ts,_accountService
+AccountServiceProxy,backToImpersonator,src/app/admin/users/impersonation.service.ts,_accountService
+AccountServiceProxy,impersonate,src/app/admin/users/impersonation.service.ts,_accountService
+AccountServiceProxy,isTenantAvailable,src/account/shared/tenant-change-modal.component.ts,_accountService
+AccountServiceProxy,register,src/account/register/register.component.ts,_accountService
+AccountServiceProxy,resetPassword,src/account/password/reset-password.component.ts,_accountService
+AccountServiceProxy,resolveTenantId,src/account/email-activation/confirm-email.component.ts; src/account/password/reset-password.component.ts,_accountService
+AccountServiceProxy,sendEmailActivationLink,src/account/email-activation/email-activation.component.ts,_accountService
+AccountServiceProxy,sendPasswordResetCode,src/account/password/forgot-password.component.ts,_accountService
+AccountServiceProxy,sendRegisterCode,src/account/register/register.component.ts,_accountService
+AccountServiceProxy,switchToLinkedAccount,src/app/shared/layout/linked-account.service.ts,_accountService
+AlarmHistoriesServiceProxy,createOrEdit,src/app/main/loc/alarmHistories/create-or-edit-alarmHistory-modal.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,delete,src/app/main/loc/alarmHistories/alarmHistories.component.ts; src/app/main/loc/locAlarms/locAlarms.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,deleteAll,src/app/main/loc/locAlarms/locAlarms.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,editlarmContent,src/app/main/loc/locAlarms/locAlarms.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,editlarmContentNoUer,src/app/main/device-dataview/device-dataview.component.ts; src/app/main/map-dataview/map-dataview.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,getAlarmHistoryForEdit,src/app/main/loc/alarmHistories/create-or-edit-alarmHistory-modal.component.ts,_alarmHistoriesServiceProxy
+AlarmHistoriesServiceProxy,getAll,src/app/main/device-dataview/device-dataview.component.ts; src/app/main/loc/alarmHistories/alarmHistories.component.ts; src/app/main/loc/locAlarms/locAlarms.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_alarmHistoriesServiceProxy
+AlarmSignalrService,disconnect,src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_alarmSignalrService
+AppAuthService,logout,src/app/admin/users/impersonation.service.ts; src/app/shared/layout/linked-account.service.ts; src/app/shared/layout/themes/theme12/theme12-layout.component.ts; src/app/shared/layout/topbar.component.ts,_authService
+AppLocalizationService,l,src/app/shared/common/timing/date-time.service.ts; src/shared/common/session/cookie-consent.service.ts; src/shared/utils/button-busy.directive.ts; src/shared/utils/validation-messages.component.ts,"_appLocalizationService, appLocalizationService"
+AppNavigationService,getAllMenu,src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_appNavigationService
+AppNavigationService,getMenu,src/app/shared/layout/nav/side-bar-menu.component.ts,_appNavigationService
+AppNavigationService,getTopMenu,src/app/shared/layout/nav/top-bar-menu.component.ts; src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_appNavigationService
+AppNavigationService,showMenuItem,src/app/shared/layout/nav/side-bar-menu.component.ts; src/app/shared/layout/nav/top-bar-menu.component.ts,_appNavigationService
+appServices,setGlobal,src/app/main/map-location/map-location.component.ts,_appServices
+AppUiCustomizationService,getAccountModuleBodyClass,src/account/account-routing.module.ts; src/account/account.component.ts; src/root-routing.module.ts,_uiCustomizationService
+AppUiCustomizationService,getAppModuleBodyClass,src/account/account-routing.module.ts; src/root-routing.module.ts,_uiCustomizationService
+AppUrlService,getAppRootUrlOfTenant,src/account/register/register-tenant-result.component.ts; src/app/admin/users/impersonation.service.ts; src/app/shared/layout/linked-account.service.ts,_appUrlService
+ArrayToTreeConverterService,createTree,src/app/admin/organization-units/organization-tree.component.ts; src/app/admin/shared/feature-tree.component.ts; src/app/admin/shared/organization-unit-tree.component.ts; src/app/admin/shared/permission-tree.component.ts; src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora-organizationUnit-lookup-table-modal.component.ts; src/app/main/loc/dynamic-mark-is-online/dynamic-mark-is-online.component.ts; src/app/main/loc/equipment/light-Position/light-Position.component.ts; src/app/main/loc/historyDataShow/history-data-show.component.ts; src/app/main/loc/light-equipment/light-control/light-control.component.ts; src/app/main/loc/light-equipment/light-device/light-device.component.ts; src/app/main/loc/light-equipment/origanization-group/origanization-group.component.ts; src/app/main/loc/light-equipment/origanization-person/origanization-person.component.ts; src/app/main/loc/locAlarms/create-or-edit-locAlarm-modal.component.ts; src/app/main/loc/locationMarkers/locationMarker-organizationUnit-lookup-table-modal.component.ts; src/app/main/loc/locInspects/create-or-edit-locInspect-modal.component.ts; src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts; src/app/main/loc/performmance/per-origanization/per-origanization.component.ts; src/app/main/loc/rangeSetting/create-or-edit-rangeSetting-modal.component.ts; src/app/main/loc/rangeSetting/create-or-edit-rangeSettingOptimization-modal.component.ts; src/app/main/loc/statisticInfos/create-or-edit-statisticInfo-modal.component.ts; src/app/main/realtime-location/realtime-location.component.ts,_arrayToTreeConverterService
+AStarDataServiceProxy,getAllLIst,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_aStarDataService
+AttendanceServiceProxy,getAll,src/app/main/loc/employeeAttendance/employee-attendance.component.ts,_attendanceServiceProxy
+AttendanceServiceProxy,getAllByJinJie,src/app/main/loc/reportInfo/reportInfo.component.ts,_attendanceServiceProxy
+AttendanceServiceProxy,getAllStaticByJinJie,src/app/main/loc/reportInfo/reportInfo.component.ts,_attendanceServiceProxy
+AuditLogServiceProxy,getAuditLogs,src/app/admin/audit-logs/audit-logs.component.ts,_auditLogService
+AuditLogServiceProxy,getEntityChanges,src/app/admin/audit-logs/audit-logs.component.ts,_auditLogService
+AuditLogServiceProxy,getEntityHistoryObjectTypes,src/app/admin/audit-logs/audit-logs.component.ts,_auditLogService
+AuditLogServiceProxy,getEntityPropertyChanges,src/app/shared/common/entityHistory/entity-change-detail-modal.component.ts,_auditLogService
+AuditLogServiceProxy,getEntityTypeChanges,src/app/shared/common/entityHistory/entity-type-history-modal.component.ts,_auditLogService
+BindFireDeviceServiceProxy,createOrEdit,src/app/main/loc/Device4GControlAndFire/create-or-edit-DeviceFire-modal.component.ts,_bindFireDeviceService
+BindFireDeviceServiceProxy,delete,src/app/main/loc/Device4GControlAndFire/Device4GControlAndFire.component.ts,_bindFireDeviceService
+BindFireDeviceServiceProxy,getAll,src/app/main/loc/Device4GControlAndFire/Device4GControlAndFire.component.ts,_bindFireDeviceService
+BindFireDeviceServiceProxy,getFireDeviceForView,src/app/main/loc/Device4GControlAndFire/create-or-edit-DeviceFire-modal.component.ts,_bindFireDeviceService
+CalculateService,GetMasterPoint,src/app/main/loc/historyDataShow/history-data-show.component.ts; src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_calcService
+ChatServiceProxy,getUserChatFriendsWithSettings,src/app/shared/layout/chat/chat-bar.component.ts,_chatService
+ChatServiceProxy,getUserChatMessages,src/app/shared/layout/chat/chat-bar.component.ts,_chatService
+ChatServiceProxy,markAllUnreadMessagesOfUserAsRead,src/app/shared/layout/chat/chat-bar.component.ts,_chatService
+ChatSignalrService,init,src/app/app.component.ts,_chatSignalrService
+ChatSignalrService,sendMessage,src/app/shared/layout/chat/chat-bar.component.ts,_chatSignalrService
+CodeService,getCode,src/account/login/login.component.ts,_codeService
+CommonLookupServiceProxy,findUsers,src/app/admin/tenants/tenants.component.ts; src/app/shared/layout/chat/chat-bar.component.ts,_commonLookupService
+CommonLookupServiceProxy,getDefaultEditionName,src/app/admin/tenants/create-tenant-modal.component.ts,_commonLookupService
+CommonLookupServiceProxy,getEditionsForCombobox,src/app/admin/editions/create-edition-modal.component.ts; src/app/admin/editions/edit-edition-modal.component.ts; src/app/admin/editions/move-tenants-to-another-edition-modal.component.ts; src/app/admin/tenants/create-tenant-modal.component.ts; src/app/admin/tenants/edit-tenant-modal.component.ts,_commonLookupService
+CustomerManageServiceProxy,getAll,src/app/main/loc/customerManager/customerManager.component.ts,_CustomerManageServiceProxy
+DataViewServiceProxy,getAlarmCountChangeDto,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getAlarmIsComplete,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getAlarmPositionIpCamera,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getCustomerHistoryInfo,src/app/main/device-dataview/device-dataview.component.ts; src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getCustomerIsHaveTrace,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getCustomerMacListBlackAndAlarm,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getCustomerTodayInfo,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getDepartmentOnlinePeopleList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getInspectInfoList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getOverflowPeopleList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getPersonCountChangeList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getPersonPositionFourIpCamera,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getPersonPositionIpCamera,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,getPersonTypeList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_dataViewService
+DataViewServiceProxy,getTodayCustomerList,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DataViewServiceProxy,uplaodDataControlCard,src/app/main/loc/locAlarms/locAlarms.component.ts,_DataViewServiceProxy
+DataViewServiceProxy,uplaodDataControlCardByNoPara,src/app/main/map-dataview/map-dataview.component.ts,_dataViewService
+DemoUiComponentsServiceProxy,getCountries,src/app/admin/demo-ui-components/demo-ui-selection.component.ts,demoUiComponentsService
+DemoUiComponentsServiceProxy,sendAndGetDate,src/app/admin/demo-ui-components/demo-ui-date-time.component.ts,demoUiComponentsService
+DemoUiComponentsServiceProxy,sendAndGetDateRange,src/app/admin/demo-ui-components/demo-ui-date-time.component.ts,demoUiComponentsService
+DemoUiComponentsServiceProxy,sendAndGetSelectedCountries,src/app/admin/demo-ui-components/demo-ui-selection.component.ts,demoUiComponentsService
+DemoUiComponentsServiceProxy,sendAndGetValue,src/app/admin/demo-ui-components/demo-ui-editor.component.ts; src/app/admin/demo-ui-components/demo-ui-input-mask.component.ts,demoUiComponentsService
+Device4GControlBindServiceProxy,createOrEdit,src/app/main/loc/Device4GControlAndFire/create-or-edit-Device4GControl-modal.component.ts,_device4GControlBindService
+Device4GControlBindServiceProxy,delete,src/app/main/loc/Device4GControlAndFire/Device4GControlAndFire.component.ts,_device4GControlBindService
+Device4GControlBindServiceProxy,getAll,src/app/main/loc/Device4GControlAndFire/Device4GControlAndFire.component.ts,_device4GControlBindService
+Device4GControlBindServiceProxy,getBindBeaconSNForView,src/app/main/loc/Device4GControlAndFire/create-or-edit-Device4GControl-modal.component.ts,_device4GControlBindService
+Device4GControlBindServiceProxy,getElectricState,src/app/admin/admin-user/admin-user.component.ts,_DevicDevice4GControlBindServiceProxy
+Device4GControlBindServiceProxy,sendMes,src/app/main/loc/Device4GControlRealData/Device4GControlRealData.component.ts,_device4GControlBindService
+Device4GControlBindServiceProxy,updateElectricState,src/app/admin/admin-user/admin-user.component.ts,_DevicDevice4GControlBindServiceProxy
+Device4GControlServiceProxy,getAll,src/app/main/loc/Device4GControlRealData/Device4GControlRealData.component.ts,_device4GControlService
+DeviceCardServiceProxy,createOrEdit,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceCard-modal.component.ts,_deviceCardService
+DeviceCardServiceProxy,delete,src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts,_deviceCardService
+DeviceCardServiceProxy,getAll,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceGroup-modal.component.ts; src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts; src/app/main/loc/DeviceCardRealData/DeviceCardRealData.component.ts,_deviceCardService
+DeviceCardServiceProxy,getDeviceCardForView,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceCard-modal.component.ts,_deviceCardService
+DeviceGroupServiceProxy,createOrEdit,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceGroup-modal.component.ts,_deviceGroupService
+DeviceGroupServiceProxy,delete,src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts,_deviceGroupService
+DeviceGroupServiceProxy,getAll,src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts; src/app/main/loc/DeviceWorkOrder/create-or-edit-DeviceWorkOrder-modal.component.ts,"_deviceGroupService, _DeviceGroupService"
+DeviceGroupServiceProxy,getDeviceGroupForView,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceGroup-modal.component.ts,_deviceGroupService
+DeviceGroupServiceProxy,sendMes,src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts,_deviceGroupService
+DeviceInHandInfoServiceProxy,createAStarPath,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_DeviceInHandInfoServiceProxy
+DeviceInHandInfoServiceProxy,createOrEdit,src/app/main/loc/DeviceManage/create-or-edit--DeviceInHandManage-modal.component.ts,_DeviceInHandInfoServiceProxy
+DeviceInHandInfoServiceProxy,delete,src/app/main/loc/DeviceManage/DeviceManage.component.ts,_DeviceInHandInfoServiceProxy
+DeviceInHandInfoServiceProxy,getAll,src/app/main/loc/DeviceManage/DeviceManage.component.ts; src/app/main/loc/locationMarkers/create-or-edit-locationMarker-modal.component.ts,_DeviceInHandInfoServiceProxy
+DeviceInHandInfoServiceProxy,getWifiInfoForEdit,src/app/main/loc/DeviceManage/create-or-edit--DeviceInHandManage-modal.component.ts,_DeviceInHandInfoServiceProxy
+DeviceLoraServiceProxy,createOrEdit,src/app/main/loc/DeviceCardAndLora/create-or-edit--DeviceLora-modal.component.ts,_deviceLoraService
+DeviceLoraServiceProxy,delete,src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts,_deviceLoraService
+DeviceLoraServiceProxy,getAll,src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceCard-modal.component.ts; src/app/main/loc/DeviceCardAndLora/DeviceCardAndLora.component.ts,_deviceLoraService
+DeviceLoraServiceProxy,getDeviceCardForView,src/app/main/loc/DeviceCardAndLora/create-or-edit--DeviceLora-modal.component.ts,_deviceLoraService
+deviceViewSignalrService,disconnect,src/app/main/device-dataview/device-dataview.component.ts,_mapLocatonSignalrService
+DynamicMarkIsOnlineServiceProxy,createOrEdit,src/app/main/loc/dynamic-mark-is-online/dynamic-mark-is-online.component.ts,_DynamicMarkIsOnlineServiceProxy
+DynamicMarkIsOnlineServiceProxy,getAllList,src/app/main/loc/dynamic-mark-is-online/dynamic-mark-is-online.component.ts,_DynamicMarkIsOnlineServiceProxy
+EditionServiceProxy,createEdition,src/app/admin/editions/create-edition-modal.component.ts,_editionService
+EditionServiceProxy,deleteEdition,src/app/admin/editions/editions.component.ts,_editionService
+EditionServiceProxy,getEditionComboboxItems,src/app/admin/shared/edition-combo.component.ts,_editionService
+EditionServiceProxy,getEditionForEdit,src/app/admin/editions/create-edition-modal.component.ts; src/app/admin/editions/edit-edition-modal.component.ts,_editionService
+EditionServiceProxy,getEditions,src/app/admin/editions/editions.component.ts,_editionService
+EditionServiceProxy,getTenantCount,src/app/admin/editions/move-tenants-to-another-edition-modal.component.ts,_editionService
+EditionServiceProxy,moveTenantsToAnotherEdition,src/app/admin/editions/move-tenants-to-another-edition-modal.component.ts,_editionService
+EditionServiceProxy,updateEdition,src/app/admin/editions/edit-edition-modal.component.ts,_editionService
+ExamineAreaSettingServiceProxy,createOrEdit,src/app/main/loc/rangeSetting/create-or-edit-rangeSetting-modal.component.ts,_ExamineAreaSettingServiceProxy
+ExamineAreaSettingServiceProxy,delete,src/app/main/loc/rangeSetting/rangeSetting.component.ts,_ExamineAreaSettingServiceProxy
+ExamineAreaSettingServiceProxy,getAll,src/app/main/loc/rangeSetting/rangeSetting.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_ExamineAreaSettingServiceProxy
+ExamineAreaSettingServiceProxy,getWifiInfoForEdit,src/app/main/loc/rangeSetting/create-or-edit-rangeSetting-modal.component.ts,_ExamineAreaSettingServiceProxy
+FeatureCheckerService,isEnabled,src/shared/common/pipes/feature-checker.pipe.ts,featureCheckerService
+FileDownloadService,downloadTempFile,src/app/admin/users/users.component.ts; src/app/main/loc/DeviceManage/DeviceManage.component.ts; src/app/main/loc/locAlarms/locAlarms.component.ts; src/app/main/loc/locationMarkers/locationMarkers.component.ts; src/app/main/loc/statisticInfos/statisticInfos.component.ts,_fileDownloadService
+FriendshipServiceProxy,blockUser,src/app/shared/layout/chat/chat-bar.component.ts,_friendshipService
+FriendshipServiceProxy,createFriendshipRequest,src/app/shared/layout/chat/chat-bar.component.ts,_friendshipService
+FriendshipServiceProxy,createFriendshipRequestByUserName,src/app/shared/layout/chat/chat-bar.component.ts,_friendshipService
+FriendshipServiceProxy,unblockUser,src/app/shared/layout/chat/chat-bar.component.ts,_friendshipService
+HostDashboardServiceProxy,getDashboardStatisticsData,src/app/admin/dashboard/host-dashboard.component.ts,_hostDashboardService
+HostDashboardServiceProxy,getIncomeStatistics,src/app/admin/dashboard/host-dashboard.component.ts,_hostDashboardService
+ImpersonationService,backToImpersonator,src/app/shared/layout/topbar.component.ts,_impersonationService
+ImpersonationService,impersonate,src/app/admin/tenants/tenants.component.ts,_impersonationService
+InspectHistoryServiceProxy,getAll,src/app/main/loc/locInspects/locInspects.component.ts,_inspectHistoryService
+InspectInfoServiceProxy,createOrEdit,src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts,_inspectInfoService
+InspectInfoServiceProxy,delete,src/app/main/loc/locInspects/locInspects.component.ts,_inspectInfoService
+InspectInfoServiceProxy,getAll,src/app/main/loc/locInspects/locInspects.component.ts,_inspectInfoService
+InspectInfoServiceProxy,getAllByNoPage,src/app/main/loc/locInspects/locInspects.component.ts,_inspectInfoService
+InspectInfoServiceProxy,getInspectInfoForView,src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts,_inspectInfoService
+InspectPointServiceProxy,createOrEdit,src/app/main/loc/locInspects/inspects-point/inspects-point.component.ts,_inspectPointService
+InspectPointServiceProxy,deleteInspectPoint,src/app/main/loc/locInspects/locInspects.component.ts,_inspectPointService
+InspectPointServiceProxy,getAll,src/app/main/loc/locInspects/locInspects.component.ts,_inspectPointService
+InspectPointServiceProxy,getAllByNoPage,src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts,_inspectPointService
+InspectPointServiceProxy,getInspectPointForView,src/app/main/loc/locInspects/inspects-point/inspects-point.component.ts,_inspectPointService
+InstallServiceProxy,checkDatabase,src/app/admin/install/install.component.ts,_installSettingService
+InstallServiceProxy,setup,src/app/admin/install/install.component.ts,_installSettingService
+InvoiceServiceProxy,createInvoice,src/app/admin/subscription-management/subscription-management.component.ts,_invoiceServiceProxy
+InvoiceServiceProxy,getInvoiceInfo,src/app/admin/subscription-management/invoice/invoice.component.ts,_invoiceServiceProxy
+IOControlServiceProxy,closeControl,src/app/app.component.ts,_IOControlService
+IOControlServiceProxy,createOrEdit,src/app/main/loc/locAlarms/set-sound-light/set-sound-light/set-sound-light.component.ts,_IOControlService
+IOControlServiceProxy,getAll,src/app/main/loc/locAlarms/set-sound-light/set-sound-light/set-sound-light.component.ts,_IOControlService
+IpCamerasServiceProxy,createOrEdit,src/app/main/loc/ipCameras/create-or-edit-ipCamera-modal.component.ts; src/app/main/loc/lMaps/create-or-edit-video-modal.component.ts,_ipCamerasServiceProxy
+IpCamerasServiceProxy,delete,src/app/main/loc/ipCameras/ipCameras.component.ts; src/app/main/loc/lMaps/lMaps.component.ts,_ipCamerasServiceProxy
+IpCamerasServiceProxy,getAll,src/app/main/loc/ipCameras/ipCameras.component.ts; src/app/main/loc/lMaps/lMaps.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_ipCamerasServiceProxy
+IpCamerasServiceProxy,getAllLMapForLookupTable,src/app/main/loc/ipCameras/ipCamera-lMap-lookup-table-modal.component.ts,_ipCamerasServiceProxy
+IpCamerasServiceProxy,getIpCameraForEdit,src/app/main/loc/ipCameras/create-or-edit-ipCamera-modal.component.ts,_ipCamerasServiceProxy
+JudgeCarPositionServiceProxy,createOrEdit,src/app/main/loc/locJudgeCarPosition/JudgeCarPosition/JudgeCarPosition.component.ts,_judgeCarPositionService
+JudgeCarPositionServiceProxy,deleteInspectPoint,src/app/main/loc/locJudgeCarPosition/JudgeCarPositionList.component.ts,_JudgeCarPositionService
+JudgeCarPositionServiceProxy,getAll,src/app/main/loc/locJudgeCarPosition/JudgeCarPositionList.component.ts,_JudgeCarPositionService
+JudgeCarPositionServiceProxy,getJudgeCarPositionForView,src/app/main/loc/locJudgeCarPosition/JudgeCarPosition/JudgeCarPosition.component.ts,_judgeCarPositionService
+LanguageServiceProxy,createOrUpdateLanguage,src/app/admin/languages/create-or-edit-language-modal.component.ts,_languageService
+LanguageServiceProxy,deleteLanguage,src/app/admin/languages/languages.component.ts,_languageService
+LanguageServiceProxy,getLanguageForEdit,src/app/admin/languages/create-or-edit-language-modal.component.ts,_languageService
+LanguageServiceProxy,getLanguages,src/app/admin/languages/languages.component.ts,_languageService
+LanguageServiceProxy,getLanguageTexts,src/app/admin/languages/language-texts.component.ts,_languageService
+LanguageServiceProxy,setDefaultLanguage,src/app/admin/languages/languages.component.ts,_languageService
+LanguageServiceProxy,updateLanguageText,src/app/admin/languages/edit-text-modal.component.ts,_languageService
+LayoutRefService,addElement,src/app/shared/layout/themes/theme10/theme10-layout.component.ts; src/app/shared/layout/themes/theme2/theme2-layout.component.ts; src/app/shared/layout/themes/theme3/theme3-layout.component.ts; src/app/shared/layout/themes/theme4/theme4-layout.component.ts; src/app/shared/layout/themes/theme5/theme5-layout.component.ts; src/app/shared/layout/themes/theme8/theme8-layout.component.ts,layoutRefService
+LinkedAccountService,switchToAccount,src/app/shared/layout/linked-accounts-modal.component.ts; src/app/shared/layout/topbar.component.ts,_linkedAccountService
+LMapsServiceProxy,createOrEdit,src/app/main/loc/lMaps/create-or-edit-lMap-modal.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,delete,src/app/main/loc/lMaps/lMaps.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,getAll,src/app/main/loc/lMaps/lMaps.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,getLMapForBackground,src/app/admin/admin-user/create-or-edit-display-modal/create-or-edit-display-modal.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,getLMapForEdit,src/app/main/loc/lMaps/create-or-edit-lMap-modal.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,getLMapForView,src/app/main/loc/DeviceManage/create-or-edit-DeviceManage-modal.component.ts; src/app/main/loc/equipment/light-Position/light-Position.component.ts; src/app/main/loc/light-equipment/light-control/light-control.component.ts; src/app/main/loc/light-equipment/light-device/light-device.component.ts; src/app/main/loc/lMaps/create-or-edit-video-modal.component.ts; src/app/main/loc/locAlarms/create-or-edit-locAlarm-modal.component.ts; src/app/main/loc/locInspects/create-or-edit-locInspect-modal.component.ts; src/app/main/loc/locInspects/inspects-point/inspects-point.component.ts; src/app/main/loc/locInspects/inspects-route/inspects-route.component.ts; src/app/main/loc/locJudgeCarPosition/JudgeCarPosition/JudgeCarPosition.component.ts; src/app/main/loc/rangeSetting/create-or-edit-rangeSetting-modal.component.ts; src/app/main/loc/rangeSetting/create-or-edit-rangeSettingOptimization-modal.component.ts; src/app/main/loc/statisticInfos/create-or-edit-statisticInfo-modal.component.ts,_lMapsServiceProxy
+LMapsServiceProxy,getMapList,src/app/main/loc/DeviceManage/DeviceManage.component.ts; src/app/main/loc/historyDataShow/history-data-show.component.ts; src/app/main/loc/lMaps/lMaps.component.ts; src/app/main/loc/performmance/performmance.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts; src/app/main/realtime-location/realtime-location.component.ts,"_LMapsServiceProxy, _lMapsServiceProxy"
+locAlarmSignalrService,disconnect,src/app/main/loc/locAlarms/locAlarms.component.ts,_locAlarmSignalrService
+LocAlarmsServiceProxy,createOrEdit,src/app/main/loc/locAlarms/create-or-edit-locAlarm-modal.component.ts,_locAlarmsServiceProxy
+LocAlarmsServiceProxy,delete,src/app/main/loc/locAlarms/locAlarms.component.ts; src/app/main/loc/Whitelight/Whitelight.component.ts,_locAlarmsServiceProxy
+LocAlarmsServiceProxy,getAll,src/app/main/loc/locAlarms/locAlarms.component.ts,_locAlarmsServiceProxy
+LocAlarmsServiceProxy,getAllLMapForLookupTable,src/app/main/loc/locAlarms/locAlarm-lMap-lookup-table-modal.component.ts; src/app/main/loc/rangeSetting/rangeSetting-lMap-lookup-table-modal.component.ts,_locAlarmsServiceProxy
+LocAlarmsServiceProxy,getLocAlarmForEdit,src/app/main/loc/locAlarms/create-or-edit-locAlarm-modal.component.ts,_locAlarmsServiceProxy
+LocAlarmsServiceProxy,getLocAlarmsToExcel,src/app/main/loc/locAlarms/locAlarms.component.ts,_locAlarmsServiceProxy
+LocalizationService,localize,src/shared/common/app-component-base.ts; src/shared/common/pipes/localize.pipe.ts,localization
+LocalStorageService,setItem,src/app/shared/layout/chat/chat-bar.component.ts,_localStorageService
+LocationMarkersServiceProxy,createOrEdit,src/app/main/loc/locationMarkers/create-or-edit-locationMarker-modal.component.ts,_locationMarkersServiceProxy
+LocationMarkersServiceProxy,delete,src/app/main/loc/locationMarkers/locationMarkers.component.ts,_locationMarkersServiceProxy
+LocationMarkersServiceProxy,getAll,src/app/main/loc/locationMarkers/locationMarkers.component.ts,_locationMarkersServiceProxy
+LocationMarkersServiceProxy,getLocationMarkerForEdit,src/app/main/loc/locationMarkers/create-or-edit-locationMarker-modal.component.ts,_locationMarkersServiceProxy
+LocationMarkersServiceProxy,getLocationMarkersToExcel,src/app/main/loc/DeviceManage/DeviceManage.component.ts; src/app/main/loc/locationMarkers/locationMarkers.component.ts,_locationMarkersServiceProxy
+LocInspectsServiceProxy,createOrEdit,src/app/main/loc/locInspects/create-or-edit-locInspect-modal.component.ts,_locInspectsServiceProxy
+LocInspectsServiceProxy,getLocInspectForEdit,src/app/main/loc/locInspects/create-or-edit-locInspect-modal.component.ts,_locInspectsServiceProxy
+LoginService,authenticate,src/account/account.component.ts; src/account/login/login.component.ts; src/account/login/validate-two-factor-code.component.ts; src/account/password/reset-password.component.ts; src/account/register/register.component.ts,"_loginService, loginService"
+LoginService,externalAuthenticate,src/account/wxLoginCallback/wx-login-callback.component.ts,loginService
+LogService,warn,src/account/login/login.service.ts,_logService
+MapSignalrService,disconnect,src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_mapLocatonSignalrService
+MapSignalrService,sendCurrentMapID,src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_mapLocatonSignalrService
+MapViewSignalrService,disconnect,src/app/main/map-dataview/map-dataview.component.ts,_mapLocatonSignalrService
+MapViewSignalrService,sendCurrentMapID,src/app/main/map-dataview/map-dataview.component.ts,_mapLocatonSignalrService
+MarkerLoctionHistoriesServiceProxy,getCurrentDayOnlinePeopleList,src/app/main/loc/historyDataShow/history-data-show.component.ts,_historyDataService
+MarkerLoctionHistoriesServiceProxy,getDateList,src/app/main/loc/historyDataShow/history-data-show.component.ts; src/app/main/loc/performmance/performmance.component.ts,_historyDataService
+MarkerLoctionHistoriesServiceProxy,getHistoryList,src/app/main/loc/historyDataShow/history-data-show.component.ts,_historyDataService
+MarkerLoctionHistoriesServiceProxy,getHistoryListByMap,src/app/main/loc/historyDataShow/history-data-show.component.ts,_historyDataService
+MenuServiceProxy,createOrEdit,src/app/admin/admin-user/create-or-edit-operate-modal/create-or-edit-operate-modal.component.ts,_menuServiceProxy
+MenuServiceProxy,deleteMenu,src/app/admin/admin-user/admin-user.component.ts,_menuServiceProxy
+MenuServiceProxy,getAll,src/app/admin/admin-user/admin-user.component.ts; src/app/admin/admin-user/create-or-edit-user-modaly/create-or-edit-user-modaly.component.ts,_menuServiceProxy
+MenuServiceProxy,getMenuRoleForView,src/app/admin/admin-user/create-or-edit-operate-modal/create-or-edit-operate-modal.component.ts,_menuServiceProxy
+MonitorService,killMonitor,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_monitorService
+MonitorService,switchMonitor,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_monitorService
+NotificationServiceProxy,deleteNotification,src/app/shared/layout/notifications/notifications.component.ts,_notificationService
+NotificationServiceProxy,getNotificationSettings,src/app/shared/layout/notifications/notification-settings-modal.component.ts,_notificationService
+NotificationServiceProxy,getUserNotifications,src/app/shared/layout/notifications/header-notifications.component.ts; src/app/shared/layout/notifications/notifications.component.ts,_notificationService
+NotificationServiceProxy,setAllNotificationsAsRead,src/app/shared/layout/notifications/UserNotificationHelper.ts,_notificationService
+NotificationServiceProxy,setNotificationAsRead,src/app/shared/layout/notifications/UserNotificationHelper.ts,_notificationService
+NotificationServiceProxy,updateNotificationSettings,src/app/shared/layout/notifications/notification-settings-modal.component.ts,_notificationService
+OlmapService,findTreeNodeRecursive,src/app/main/device-dataview/device-dataview.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_olmapService
+OrganizationUnitServiceProxy,addRolesToOrganizationUnit,src/app/admin/organization-units/add-role-modal.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,addUsersToOrganizationUnit,src/app/admin/organization-units/add-member-modal.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,createOrganizationUnit,src/app/admin/organization-units/create-or-edit-unit-modal.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,deleteOrganizationUnit,src/app/admin/organization-units/organization-tree.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,findRoles,src/app/admin/organization-units/add-role-modal.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,findUsers,src/app/admin/organization-units/add-member-modal.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,getOrganizationUnitRoles,src/app/admin/organization-units/organization-unit-roles.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,getOrganizationUnits,src/app/admin/admin-user/create-or-edit-display-modal/create-or-edit-display-modal.component.ts; src/app/admin/organization-units/organization-tree.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,getOrganizationUnitsWithGroups,src/app/main/device-dataview/device-dataview.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,getOrganizationUnitsWithMarkers,src/app/admin/organization-units/organization-tree.component.ts; src/app/main/loc/DeviceCardAndLora/create-or-edit-DeviceCard-modal.component.ts; src/app/main/loc/locationMarkers/create-or-edit-locationMarker-modal.component.ts; src/app/main/loc/locationMarkers/locationMarkers.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts; src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,getOrganizationUnitUsers,src/app/admin/organization-units/organization-unit-members.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,moveOrganizationUnit,src/app/admin/organization-units/organization-tree.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,removeRoleFromOrganizationUnit,src/app/admin/organization-units/organization-unit-roles.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,removeUserFromOrganizationUnit,src/app/admin/organization-units/organization-unit-members.component.ts,_organizationUnitService
+OrganizationUnitServiceProxy,updateOrganizationUnit,src/app/admin/organization-units/create-or-edit-unit-modal.component.ts,_organizationUnitService
+ParaConfigSettingServiceProxy,createOrEdit,src/app/main/loc/para-config/para-config.component.ts,_paraConfigSettingServiceProxy
+ParaConfigSettingServiceProxy,getAll,src/app/main/loc/para-config/para-config.component.ts,_paraConfigSettingServiceProxy
+PaymentHelperService,getEditionPaymentType,src/account/payment/buy.component.ts; src/account/payment/extend.component.ts; src/account/payment/upgrade.component.ts,_paymnetHelperService
+PaymentHelperService,getPaymentGatewayType,src/account/payment/buy.component.ts; src/account/payment/extend.component.ts; src/account/payment/upgrade.component.ts,_paymnetHelperService
+PaymentServiceProxy,createPayment,src/account/payment/buy.component.ts; src/account/payment/extend.component.ts; src/account/payment/upgrade.component.ts,_paymentAppService
+PaymentServiceProxy,getActiveGateways,src/account/payment/buy.component.ts; src/account/payment/extend.component.ts; src/account/payment/upgrade.component.ts,_paymentAppService
+PaymentServiceProxy,getLastCompletedPayment,src/account/payment/upgrade.component.ts,_paymentAppService
+PaymentServiceProxy,getPayment,src/account/payment/paypal/paypal-purchase.component.ts; src/account/payment/stripe/stripe-purchase.component.ts; src/account/payment/stripe/stripe-subscribe.component.ts; src/account/payment/stripe/stripe-update-subscription.component.ts,_paymentAppService
+PaymentServiceProxy,getPaymentHistory,src/app/admin/subscription-management/subscription-management.component.ts,_paymentServiceProxy
+PaymentServiceProxy,getPaymentInfo,src/account/payment/extend.component.ts; src/account/payment/upgrade.component.ts,_paymentAppService
+PayPalPaymentServiceProxy,getConfiguration,src/account/payment/paypal/paypal-purchase.component.ts,_payPalPaymentAppService
+PermissionCheckerService,isGranted,src/account/auth/account-route-guard.ts; src/app/shared/common/auth/auth-route-guard.ts; src/app/shared/layout/nav/app-navigation.service.ts; src/shared/common/app-component-base.ts; src/shared/common/pipes/permission.pipe.ts,"_permissionChecker, _permissionCheckerService, permission"
+PermissionServiceProxy,getAllPermissions,src/app/admin/shared/permission-combo.component.ts,_permissionService
+ProfileServiceProxy,changeLanguage,src/app/shared/layout/topbar.component.ts,_profileServiceProxy
+ProfileServiceProxy,changePassword,src/app/shared/layout/profile/change-password-modal.component.ts,_profileService
+ProfileServiceProxy,getCurrentUserProfileForEdit,src/app/shared/layout/profile/my-settings-modal.component.ts,_profileService
+ProfileServiceProxy,getFriendProfilePictureById,src/shared/utils/friend-profile-picture.component.ts,_profileService
+ProfileServiceProxy,getPasswordComplexitySetting,src/account/password/reset-password.component.ts; src/account/register/register-tenant.component.ts; src/account/register/register.component.ts; src/app/admin/tenants/create-tenant-modal.component.ts; src/app/admin/users/create-or-edit-user-modal.component.ts; src/app/shared/layout/profile/change-password-modal.component.ts,_profileService
+ProfileServiceProxy,getProfilePicture,src/app/shared/layout/chat/chat-bar.component.ts; src/app/shared/layout/login-attempts-modal.component.ts; src/app/shared/layout/topbar.component.ts,"_profileService, _profileServiceProxy"
+ProfileServiceProxy,getProfilePictureById,src/app/admin/users/create-or-edit-user-modal.component.ts,_profileService
+ProfileServiceProxy,prepareCollectedData,src/app/shared/layout/topbar.component.ts,_profileServiceProxy
+ProfileServiceProxy,sendVerificationSms,src/app/shared/layout/profile/my-settings-modal.component.ts,_profileService
+ProfileServiceProxy,updateCurrentUserProfile,src/app/shared/layout/profile/my-settings-modal.component.ts,_profileService
+ProfileServiceProxy,updateGoogleAuthenticatorKey,src/app/shared/layout/profile/my-settings-modal.component.ts,_profileService
+ProfileServiceProxy,updateProfilePicture,src/app/shared/layout/profile/change-profile-picture-modal.component.ts,_profileService
+ProfileServiceProxy,verifySmsCode,src/app/shared/layout/profile/sms-verification-modal.component.ts,_profileService
+RangeSettingServiceProxy,createOrEdit,src/app/main/loc/rangeSetting/create-or-edit-rangeSettingOptimization-modal.component.ts,_RangeSettingServiceProxy
+RangeSettingServiceProxy,deleteRangeSettingByName,src/app/main/loc/rangeSetting/create-or-edit-rangeSettingOptimization-modal.component.ts; src/app/main/loc/rangeSetting/rangeSetting.component.ts,"_RangeSettingServiceProxy, _rangeSettingServiceProxy"
+RangeSettingServiceProxy,getAllByOptimization,src/app/main/loc/rangeSetting/rangeSetting.component.ts,_rangeSettingServiceProxy
+RangeSettingServiceProxy,getAllOptimizationByName,src/app/main/loc/rangeSetting/create-or-edit-rangeSettingOptimization-modal.component.ts,_RangeSettingServiceProxy
+ReportServiceProxy,getReport,src/app/main/loc/performmance/performmance.component.ts,_reportService
+RoleServiceProxy,createOrUpdateRole,src/app/admin/roles/create-or-edit-role-modal.component.ts,_roleService
+RoleServiceProxy,deleteRole,src/app/admin/roles/roles.component.ts,_roleService
+RoleServiceProxy,getRoles,src/app/admin/roles/roles.component.ts; src/app/admin/shared/role-combo.component.ts,_roleService
+ServicesAlarmControlService,createOrEdit,src/app/main/loc/equipment/alarm-edit/alarm-edit.component.ts,_alarmControlService
+ServicesAlarmControlService,getAlarmStatic,src/app/main/map-location/map-location.component.ts,_alarmControlService
+ServicesAlarmControlService,getAlarmStaticInfo,src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_alarmControlService
+ServicesAlarmControlService,getAll,src/app/main/loc/equipment/alarm-edit/alarm-edit.component.ts,_alarmControlService
+ServicesAlarmControlService,getHistoryAll,src/app/main/loc/equipment/equipment.component.ts,_alarmControlService
+ServicesAlarmControlService,getMarkersAlarmCount,src/app/main/map-location/map-location.component.ts,_alarmControlService
+ServicesControlService,createOrEdit,src/app/main/loc/light-equipment/light-control/light-control.component.ts,_controlService
+ServicesControlService,getAll,src/app/main/loc/equipment/equipment.component.ts; src/app/main/loc/light-equipment/light-control-table/light-control-table.component.ts; src/app/main/map-location/map-location.component.ts,_controlService
+ServicesControlService,getAllNoType,src/app/main/loc/equipment/equipment.component.ts; src/app/main/loc/light-equipment/light-equipment.component.ts; src/app/main/loc/Whitelight/Whitelight.component.ts,_controlService
+ServicesControlService,getControlById,src/app/main/loc/light-equipment/light-control/light-control.component.ts; src/app/main/loc/light-equipment/light-device/light-device.component.ts,_controlService
+ServicesEnergyService,getAllLightAlarm,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getAllLightAlarmInfo,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getAllLightEnergy,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getAllLightEnergyInfo,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getAllLightSumAlarm,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getAllLightSumAlarmInfo,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getEnyStatic,src/app/main/loc/equipment/equipment.component.ts,_energyService
+ServicesEnergyService,getStatic,src/app/main/map-location/map-location.component.ts,_energyService
+ServicesHomeService,getOutLineMarkerLocatoin,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_servicesHomeService
+ServicesHomeService,getRealMarkerLocatoin,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_servicesHomeService
+ServicesHomeService,getSleepRealDataList,src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts; src/app/main/map-location/map-location.component.ts,_servicesHomeService
+ServicesLightService,createOrEdit,src/app/main/loc/light-equipment/light-device/light-device.component.ts,_lightService
+ServicesLightService,delete,src/app/main/loc/light-equipment/light-equipment.component.ts,_servicesLight
+ServicesLightService,DeleteAllByNoParamter,src/app/main/loc/Whitelight/Whitelight.component.ts,_servicesLight
+ServicesLightService,editControl,src/app/main/loc/equipment/equipment.component.ts; src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,editControlAllLight,src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,editControlType,src/app/main/loc/equipment/equipment.component.ts; src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,getAllByDepartmentId,src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,getAllByLightName,src/app/main/loc/equipment/equipment.component.ts; src/app/main/loc/light-equipment/light-equipment.component.ts; src/app/main/loc/Whitelight/Whitelight.component.ts; src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,getAllLight,src/app/main/loc/equipment/equipment.component.ts; src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,getAllLightToHome,src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,getLightStatic,src/app/main/map-location/map-location.component.ts,_servicesLight
+ServicesLightService,setTimeControl,src/app/main/loc/equipment/set-time/set-time.component.ts,_lightService
+ServicesLightService,setTimeControlAllLight,src/app/main/loc/equipment/equipment.component.ts,_servicesLight
+ServicesLightService,timeControl,src/app/main/loc/equipment/equipment.component.ts,_servicesLight
+ServicesLightService,UpdateLightPosition,src/app/main/loc/Whitelight/Whitelight.component.ts,_servicesLight
+ServicesMarkersService,getMarksByDepartment,src/app/main/map-location/map-location.component.ts,_markersService
+ServicesMarkersService,getMarksCount,src/app/main/map-location/map-location.component.ts,_markersService
+ServicesMarkersService,getMarksPieStatic,src/app/main/map-location/map-location.component.ts,_markersService
+ServicesSeasonSettingService,createOrEdit,src/app/main/loc/equipment/season-setting/season-setting.component.ts,_seasonSettingService
+ServicesSeasonSettingService,delete,src/app/main/loc/equipment/equipment.component.ts,_servicesSeasonSettingService
+ServicesSeasonSettingService,getAll,src/app/main/loc/equipment/equipment.component.ts; src/app/main/loc/equipment/light-task/light-task.component.ts,"_servicesSeasonSettingService, _seasonService"
+ServicesSeasonSettingService,getDetail,src/app/main/loc/equipment/season-setting/season-setting.component.ts,_seasonSettingService
+ServicesTimeControlService,createOrEdit,src/app/main/loc/equipment/light-task/light-task.component.ts,_timeControlService
+ServicesTimeControlService,delete,src/app/main/loc/equipment/equipment.component.ts,_timeControlService
+ServicesTimeControlService,getAll,src/app/main/loc/equipment/equipment.component.ts,_timeControlService
+ServicesTimeControlService,getAllByNoPage,src/app/main/loc/equipment/set-time/set-time.component.ts,_timeControlService
+ServicesTimeControlService,getDetail,src/app/main/loc/equipment/light-task/light-task.component.ts,_timeControlService
+SessionServiceProxy,getCurrentLoginInformations,src/shared/common/session/app-session.service.ts,_sessionService
+SessionServiceProxy,updateUserSignInToken,src/account/login/login.component.ts,_sessionAppService
+StatisticInfosServiceProxy,createOrEdit,src/app/main/loc/statisticInfos/create-or-edit-statisticInfo-modal.component.ts,_statisticInfosServiceProxy
+StatisticInfosServiceProxy,delete,src/app/main/loc/statisticInfos/statisticInfos.component.ts,_statisticInfosServiceProxy
+StatisticInfosServiceProxy,getAll,src/app/main/loc/statisticInfos/statisticInfos.component.ts,_statisticInfosServiceProxy
+StatisticInfosServiceProxy,getAllLMapForLookupTable,src/app/main/loc/lMaps/video-lMap-lookup-table-modal.component.ts; src/app/main/loc/statisticInfos/statisticInfo-lMap-lookup-table-modal.component.ts,_statisticInfosServiceProxy
+StatisticInfosServiceProxy,getStatisticInfoForEdit,src/app/main/loc/statisticInfos/create-or-edit-statisticInfo-modal.component.ts,_statisticInfosServiceProxy
+StatisticInfosServiceProxy,getStatisticInfosToExcel,src/app/main/loc/statisticInfos/statisticInfos.component.ts,_statisticInfosServiceProxy
+StripePaymentServiceProxy,confirmPayment,src/account/payment/stripe/stripe-purchase.component.ts,_stripePaymentAppService
+StripePaymentServiceProxy,createSubscription,src/account/payment/stripe/stripe-subscribe.component.ts,_stripePaymentAppService
+StripePaymentServiceProxy,getConfiguration,src/account/payment/stripe/stripe-purchase.component.ts; src/account/payment/stripe/stripe-subscribe.component.ts,_stripePaymentAppService
+StripePaymentServiceProxy,updateSubscription,src/account/payment/stripe/stripe-update-subscription.component.ts,_stripePaymentAppService
+SubscriptionServiceProxy,disableRecurringPayments,src/app/admin/subscription-management/subscription-management.component.ts,_subscriptionServiceProxy
+SubscriptionServiceProxy,enableRecurringPayments,src/app/admin/subscription-management/subscription-management.component.ts,_subscriptionServiceProxy
+SubscriptionServiceProxy,upgradeTenantToEquivalentEdition,src/account/register/select-edition.component.ts,_subscriptionService
+TenantDashboardServiceProxy,getDashboardData,src/app/main/dashboard/dashboard.component.ts,_dashboardService
+TenantDashboardServiceProxy,getGeneralStats,src/app/main/dashboard/dashboard.component.ts,_dashboardService
+TenantDashboardServiceProxy,getMemberActivity,src/app/main/dashboard/dashboard.component.ts,_dashboardService
+TenantDashboardServiceProxy,getRegionalStats,src/app/main/dashboard/dashboard.component.ts,_dashboardService
+TenantDashboardServiceProxy,getSalesSummary,src/app/main/dashboard/dashboard.component.ts,_dashboardService
+TenantRegistrationServiceProxy,getEdition,src/account/payment/buy.component.ts; src/account/register/register-tenant.component.ts,_tenantRegistrationService
+TenantRegistrationServiceProxy,getEditionsForSelect,src/account/register/select-edition.component.ts,_tenantRegistrationService
+TenantRegistrationServiceProxy,registerTenant,src/account/register/register-tenant.component.ts,_tenantRegistrationService
+TenantServiceProxy,createTenant,src/app/admin/tenants/create-tenant-modal.component.ts,_tenantService
+TenantServiceProxy,deleteTenant,src/app/admin/tenants/tenants.component.ts,_tenantService
+TenantServiceProxy,getTenantForEdit,src/app/admin/tenants/edit-tenant-modal.component.ts,_tenantService
+TenantServiceProxy,getTenants,src/app/admin/tenants/tenants.component.ts,_tenantService
+TenantServiceProxy,resetTenantSpecificFeatures,src/app/admin/tenants/tenant-features-modal.component.ts,_tenantService
+TenantServiceProxy,unlockTenantAdmin,src/app/admin/tenants/tenants.component.ts,_tenantService
+TenantServiceProxy,updateTenant,src/app/admin/tenants/edit-tenant-modal.component.ts,_tenantService
+TenantServiceProxy,updateTenantFeatures,src/app/admin/tenants/tenant-features-modal.component.ts,_tenantService
+TenantSettingsServiceProxy,clearCustomCss,src/app/admin/settings/tenant-settings.component.ts,_tenantSettingsService
+TenantSettingsServiceProxy,clearLogo,src/app/admin/settings/tenant-settings.component.ts,_tenantSettingsService
+TenantSettingsServiceProxy,getAllSettings,src/app/admin/settings/tenant-settings.component.ts,_tenantSettingsService
+TenantSettingsServiceProxy,sendTestEmail,src/app/admin/settings/tenant-settings.component.ts,_tenantSettingsService
+TenantSettingsServiceProxy,updateAllSettings,src/app/admin/settings/tenant-settings.component.ts,_tenantSettingsService
+TokenAuthServiceProxy,authenticate,src/account/login/login.service.ts,_tokenAuthService
+TokenAuthServiceProxy,externalAuthenticate,src/account/login/login.service.ts,_tokenAuthService
+TokenAuthServiceProxy,isWeChatCanLogin,src/account/login/login.service.ts,_tokenAuthService
+TokenAuthServiceProxy,login,src/app/main/loc/locationMarkers/locationMarkers.component.ts; src/app/shared/layout/themes/theme12/theme12-layout.component.ts,_tokenAuthServiceProxy
+TokenAuthServiceProxy,sendTwoFactorAuthCode,src/account/login/send-two-factor-code.component.ts,_tokenAuthService
+TokenService,getToken,src/app/admin/settings/tenant-settings.component.ts; src/app/shared/layout/profile/change-profile-picture-modal.component.ts,_tokenService
+TokenService,setToken,src/account/login/login.service.ts,_tokenService
+TreeDataHelperService,findNode,src/app/admin/organization-units/organization-tree.component.ts; src/app/admin/shared/feature-tree.component.ts; src/app/admin/shared/organization-unit-tree.component.ts; src/app/admin/shared/permission-tree.component.ts,_treeDataHelperService
+TreeDataHelperService,findParent,src/app/admin/shared/feature-tree.component.ts; src/app/admin/shared/organization-unit-tree.component.ts; src/app/admin/shared/permission-tree.component.ts,_treeDataHelperService
+UiCustomizationSettingsServiceProxy,changeThemeWithDefaultValues,src/app/shared/layout/theme-selection/theme-selection-panel.component.ts,_uiCustomizationService
+UiCustomizationSettingsServiceProxy,getUiManagementSettings,src/app/admin/ui-customization/ui-customization.component.ts,_uiCustomizationService
+UiCustomizationSettingsServiceProxy,updateDefaultUiManagementSettings,src/app/admin/ui-customization/default-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme10-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme11-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme12-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme2-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme3-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme4-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme5-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme6-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme7-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme8-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme9-theme-ui-settings.component.ts,_uiCustomizationService
+UiCustomizationSettingsServiceProxy,updateUiManagementSettings,src/app/admin/ui-customization/default-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme10-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme11-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme12-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme2-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme3-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme4-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme5-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme6-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme7-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme8-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme9-theme-ui-settings.component.ts,_uiCustomizationService
+UiCustomizationSettingsServiceProxy,useSystemDefaultSettings,src/app/admin/ui-customization/default-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme10-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme11-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme12-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme2-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme3-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme4-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme5-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme6-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme7-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme8-theme-ui-settings.component.ts; src/app/admin/ui-customization/theme9-theme-ui-settings.component.ts,_uiCustomizationService
+UserLinkServiceProxy,getLinkedUsers,src/app/shared/layout/linked-accounts-modal.component.ts,_userLinkService
+UserLinkServiceProxy,getRecentlyUsedLinkedUsers,src/app/shared/layout/topbar.component.ts,_userLinkServiceProxy
+UserLinkServiceProxy,linkToUser,src/app/shared/layout/link-account-modal.component.ts,_userLinkService
+UserLinkServiceProxy,unlinkUser,src/app/shared/layout/linked-accounts-modal.component.ts,_userLinkService
+UserLoginServiceProxy,getRecentUserLoginAttempts,src/app/shared/layout/login-attempts-modal.component.ts,_userLoginService
+UserNotificationHelper,format,src/app/shared/layout/notifications/header-notifications.component.ts; src/app/shared/layout/notifications/notifications.component.ts,_userNotificationHelper
+UserNotificationHelper,openSettingsModal,src/app/shared/layout/notifications/header-notifications.component.ts; src/app/shared/layout/notifications/notifications.component.ts,_userNotificationHelper
+UserNotificationHelper,setAllAsRead,src/app/shared/layout/notifications/header-notifications.component.ts; src/app/shared/layout/notifications/notifications.component.ts,_userNotificationHelper
+UserNotificationHelper,setAsRead,src/app/shared/layout/notifications/header-notifications.component.ts; src/app/shared/layout/notifications/notifications.component.ts,_userNotificationHelper
+UserServiceProxy,createOrUpdateUser,src/app/admin/admin-user/create-or-edit-user-modaly/create-or-edit-user-modaly.component.ts; src/app/admin/users/create-or-edit-user-modal.component.ts,"_userServiceProxy, _userService"
+UserServiceProxy,deleteUser,src/app/admin/admin-user/admin-user.component.ts; src/app/admin/users/users.component.ts,_userServiceProxy
+UserServiceProxy,getUserForEdit,src/app/admin/admin-user/create-or-edit-user-modaly/create-or-edit-user-modaly.component.ts; src/app/admin/users/create-or-edit-user-modal.component.ts,"_userServiceProxy, _userService"
+UserServiceProxy,getUserPermissionsForEdit,src/app/admin/users/edit-user-permissions-modal.component.ts,_userService
+UserServiceProxy,getUsers,src/app/admin/admin-user/admin-user.component.ts; src/app/admin/users/users.component.ts,_userServiceProxy
+UserServiceProxy,getUsersToExcel,src/app/admin/users/users.component.ts,_userServiceProxy
+UserServiceProxy,resetUserSpecificPermissions,src/app/admin/users/edit-user-permissions-modal.component.ts,_userService
+UserServiceProxy,unlockUser,src/app/admin/users/users.component.ts,_userServiceProxy
+UserServiceProxy,updateUserPermissions,src/app/admin/users/edit-user-permissions-modal.component.ts,_userService
+UtilsService,getCookieValue,src/account/login/login.service.ts,_utilsService
+UtilsService,setCookieValue,src/account/login/login.service.ts,_utilsService
+WorkOrderOnlineEditServiceProxy,createOrEdit,src/app/main/loc/DeviceWorkOrder/create-or-edit-DeviceOnlineEditWorkOrder-modal.component.ts,_WorkOrderOnlineEditService
+WorkOrderOnlineEditServiceProxy,delete,src/app/main/loc/DeviceWorkOrder/DeviceWorkOrder.component.ts,_WorkOrderOnlineEditService
+WorkOrderOnlineEditServiceProxy,getAll,src/app/main/device-dataview/device-dataview.component.ts; src/app/main/loc/DeviceWorkOrder/DeviceWorkOrder.component.ts,"_WorkOrderOnlineEditServiceProxy, _WorkOrderOnlineEditService"
+WorkOrderOnlineEditServiceProxy,getWorkOrderForView,src/app/main/loc/DeviceWorkOrder/create-or-edit-DeviceOnlineEditWorkOrder-modal.component.ts,_WorkOrderOnlineEditService
+WorkOrderServiceProxy,createOrEdit,src/app/main/loc/DeviceWorkOrder/create-or-edit-DeviceWorkOrder-modal.component.ts,_workOrderService
+WorkOrderServiceProxy,delete,src/app/main/loc/DeviceWorkOrder/DeviceWorkOrder.component.ts,_workOrderService
+WorkOrderServiceProxy,getAll,src/app/main/loc/DeviceWorkOrder/DeviceWorkOrder.component.ts,_workOrderService
+WorkOrderServiceProxy,getWorkOrderForView,src/app/main/loc/DeviceWorkOrder/create-or-edit-DeviceWorkOrder-modal.component.ts,_workOrderService
+ZH_WifiInfoServiceProxy,createOrEdit,src/app/main/loc/DeviceManage/create-or-edit-DeviceManage-modal.component.ts,_ZH_WifiInfoServiceProxy
+ZH_WifiInfoServiceProxy,delete,src/app/main/loc/DeviceManage/DeviceManage.component.ts,_ZH_WifiInfoServiceProxy
+ZH_WifiInfoServiceProxy,getAll,src/app/main/loc/DeviceManage/DeviceManage.component.ts; src/app/main/map-dataview/map-dataview.component.ts; src/app/main/map-location/data-view.component.ts,_ZH_WifiInfoServiceProxy
+ZH_WifiInfoServiceProxy,getWifiInfoForEdit,src/app/main/loc/DeviceManage/create-or-edit-DeviceManage-modal.component.ts,_ZH_WifiInfoServiceProxy

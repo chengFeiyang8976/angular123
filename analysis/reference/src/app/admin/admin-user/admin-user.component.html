@@ -1,0 +1,198 @@
+<div class="list1_center">
+  <div class="det">
+      <div class="top clearFloat">
+          <div class="left fl">
+              <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIndex === 0}" href="javascript:;">用户设置</a>
+              <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIndex === 1}" href="javascript:;">操作角色设置</a>
+<!--              <a (click)="tabSelect(2)" [ngClass]="{'active': currentTabIndex === 2}" href="javascript:;">显示角色设置</a>-->
+          </div>
+          <div class="fr">
+            <div class="table_opera clearFloat">
+              <div class="operate_btn">
+                <!-- <div class="a_h">
+                    <button icon="pi pi-plus-circle" (click)="createInfo(currentTabIndex)" pButton type="button" label="重置用户管理员"></button>
+                </div> -->
+                <!-- 与 nz-switch 同位置的 div -->
+                <div class="a_h" *ngIf="currentTabIndex == 0" style="font-weight: bold;
+    font-size: 16px;
+    color: white;">
+                    <input type="checkbox"
+                    [(ngModel)]="currentState"
+                    (change)="updateCurrentElectricState()"
+                    style="accent-color: #1890ff; margin-right: 4px;">电焊机绑定校验
+                </div>
+                <div class="a_h">
+                    <button icon="pi pi-plus-circle" (click)="createInfo(currentTabIndex)" pButton type="button" label="添加"></button>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="down table_list" *ngIf="currentTabIndex == 0">
+        <perfect-scrollbar>
+            <table cellpadding="0" cellspacing="1">
+                <thead>
+                    <tr>
+                        <td style="width: 150px">
+                            编号
+                        </td>
+                        <td style="width: 150px">
+                            用户名
+                        </td>
+                        <td style="width: 150px">
+                            操作角色
+                        </td>
+<!--                        <td style="width: 150px">-->
+<!--                          显示角色-->
+<!--                        </td>-->
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let record of primengTableHelper.records let i=index">
+                        <td style="width:150px">
+                            {{i + 1}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.name}}
+                        </td>
+                        <td style="min-width: 450px">
+                            {{record.menuOrder}}
+                        </td>
+<!--                        <td>-->
+<!--                          {{record.accordingRoleName}}-->
+<!--                        </td>-->
+                        <td>
+                            <a href="javascript:;"
+                                (click)="createOrEditUserModaly.show(record.id)">修改</a>
+                            <a style="padding-left: 10px;" href="javascript:;"
+                                (click)="deleteUser(record.id)">删除</a>
+                            <!-- <a style="padding-left: 10px;" href="javascript:;" *ngIf="'Pages.Administration.Users.ChangePermissions' | permission"
+                            (click)="editUserPermissionsModal.show(record.id, record.name)">{{'Permissions' | localize}}</a> -->
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+                <span>暂无数据</span>
+            </div>
+            <div class="paginator-main" *ngIf="!isSearchList">
+                <p-paginator
+                  [rows]="maxResultCount"
+                  [totalRecords]="recordsHisTotal"
+                  (onPageChange)="paginate($event)">
+                </p-paginator>
+              </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="down table_list" *ngIf="currentTabIndex == 1">
+        <perfect-scrollbar>
+            <table cellpadding="0" cellspacing="1">
+                <thead>
+                    <tr>
+                        <td style="width: 150px">
+                            编号
+                        </td>
+                        <td style="width: 150px">
+                            名称
+                        </td>
+                        <td style="min-width: 150px">
+                            权限信息
+                        </td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of primengTableHelper.records let i=index">
+                        <td style="width:150px">
+                            {{i + 1}}
+                        </td>
+                        <td style="width:150px">
+                            {{item.name}}
+                        </td>
+                        <td style="min-width:150px">
+                            {{formatMenu(item.menuOrder)}}
+                        </td>
+                        <td>
+                            <a href="javascript:;"
+                                (click)="createOrEditOperateModal.show(item.id)">修改</a>
+                            <a style="padding-left: 10px;" href="javascript:;"
+                                (click)="deleteMenu(item.id)">删除</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+                <span>暂无数据</span>
+            </div>
+            <div class="paginator-main" *ngIf="!isSearchList">
+                <p-paginator
+                  [rows]="maxResultCount"
+                  [totalRecords]="recordsHisTotal"
+                  (onPageChange)="paginate($event)">
+                </p-paginator>
+              </div>
+        </perfect-scrollbar>
+    </div>
+    <div class="down table_list" *ngIf="currentTabIndex == 2">
+        <perfect-scrollbar>
+            <table cellpadding="0" cellspacing="1">
+                <thead>
+                    <tr>
+                        <td style="width: 150px">
+                            编号
+                        </td>
+                        <td style="width: 150px">
+                            名称
+                        </td>
+                        <td style="width: 150px">
+                            区域数
+                        </td>
+                        <td style="width: 150px">
+                            组织数
+                        </td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of primengTableHelper.records let i=index">
+                    <td style="width:150px">
+                        {{i + 1}}
+                    </td>
+                    <td style="width:150px">
+                        {{item.name}}
+                    </td>
+                    <td style="min-width:150px">
+                      {{item.rangeRegions}}
+                    </td>
+                    <td style="min-width:150px">
+                      {{item.organizationIds}}
+                    </td>
+                    <td>
+                        <a href="javascript:;"
+                            (click)="createOrEditDisplayModal.show(item.id)">修改</a>
+                        <a style="padding-left: 10px;" href="javascript:;"
+                            (click)="deleteDisplay(item.id)">删除</a>
+                       
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+                <span>暂无数据</span>
+            </div>
+            <div class="paginator-main" *ngIf="!isSearchList">
+              <p-paginator
+                [rows]="maxResultCount"
+                [totalRecords]="recordsHisTotal"
+                (onPageChange)="paginate($event)">
+              </p-paginator>
+            </div>
+        </perfect-scrollbar>
+    </div>
+  </div>
+  <createOrEditUserModaly #createOrEditUserModaly (modalSave)="getAllUsers()"></createOrEditUserModaly>
+  <createOrEditOperateModal #createOrEditOperateModal (modalSave)="getOperate()"></createOrEditOperateModal>
+  <createOrEditDisplayModal #createOrEditDisplayModal (modalSave)="getDisplaies()"></createOrEditDisplayModal>
+  <editUserPermissionsModal #editUserPermissionsModal></editUserPermissionsModal>
+</div>

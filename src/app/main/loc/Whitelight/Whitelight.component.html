@@ -1,0 +1,112 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">白名单设置</a>                
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="operate_btn"> 
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <a href="javascript:;">
+                                <span class="fileinput-button">
+                                    <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload"  auto="auto"  #ExcelFileUpload
+                                    maxFileSize="10000000" accept=".ini" (uploadHandler)="importUWBPosition($event)"
+                                    (onError)="onUWBPositionError()" chooseLabel="导入基站位置"  multiple="false">
+                                    </p-fileUpload>  
+                                </span>
+                            </a>
+                                                     
+                        </div>  
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <a href="javascript:;">
+                                <span class="fileinput-button">
+                                    <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload"  auto="auto"  #ExcelFileUpload
+                                    maxFileSize="10000000" accept=".xls,.xlsx" (uploadHandler)="importUWBAndLight($event)"
+                                    (onError)="onUWBAndLightError()" chooseLabel="导入基站和灯具关系表"  multiple="false">
+                                    </p-fileUpload>  
+                                </span>
+                            </a>
+                                                     
+                        </div>  
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-download" (click)="UpdateLightPosition()" pButton type="button" label="同步灯具位置"></button>
+                        </div> 
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <a href="javascript:;">
+                                <span class="fileinput-button">
+                                    <p-fileUpload customUpload="true" [disabled]="isImport" name="IniFileUpload"  auto="auto"  #ExcelFileUpload
+                                    maxFileSize="10000000" accept=".xls,.xlsx" (uploadHandler)="importLocationMarker($event)"
+                                    (onError)="onUploadiniError()" chooseLabel="导入"  multiple="false">
+                                    </p-fileUpload>  
+                                </span>
+                            </a>
+                                                     
+                        </div>  
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-download" (click)="importMarkers()" pButton type="button" label="导出"></button>
+                        </div>                        
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-trash" (click)="displayPwd()" pButton type="button" label="全部删除"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                    <tr>  
+                        <td style="width: 150px">
+                            灯控MAC
+                        </td>
+                        <td style="width: 150px">
+                            类型(0:白名单,1:黑名单)
+                        </td>
+                        <td style="width: 150px">
+                            是否开启灯控模拟
+                        </td>
+                        <td style="width: 150px">
+                            灯控模拟MAC
+                        </td> 
+                        <td style="width: 150px">
+                            添加时间
+                        </td>                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr *ngFor="let record of recordsHis">
+                        <td style="width: 50px">
+                            {{ record.lightAddress }}
+                        </td>
+                        <td style="width:150px">
+                            {{record.whiteLightType}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.isOpenSimulation}}
+                        </td>
+                        <td style="width:150px">
+                            {{record.simulationLightAddress}}
+                        </td> 
+                        <td style="width:150px">
+                            {{record.addTime}}
+                        </td>                        
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator
+                        [rows]="maxResultCount"
+                        [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>        
+    </div>
+</div>

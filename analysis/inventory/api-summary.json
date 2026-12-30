@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-29T12:13:22.760Z",
+  "proxyFiles": [
+    "src/shared/service-proxies/service-proxies.ts",
+    "src/shared/service-light/service-light.ts",
+    "src/shared/service-home/service-home.ts",
+    "src/shared/monitor/montior.ts",
+    "src/shared/service-outline/service-outline.ts",
+    "src/shared/code/code.ts"
+  ],
+  "proxyCount": 98,
+  "methodCount": 528,
+  "dtoCount": 470,
+  "enumCount": 27,
+  "byArea": {
+    "main": {
+      "proxies": 87,
+      "methods": 472,
+      "hosts": {
+        "remoteServiceBaseUrl": 472
+      }
+    },
+    "light": {
+      "proxies": 7,
+      "methods": 49,
+      "hosts": {
+        "lightServiceBaseUrl": 45,
+        "remoteServiceBaseUrl": 4
+      }
+    },
+    "home": {
+      "proxies": 1,
+      "methods": 3,
+      "hosts": {
+        "remoteServiceBaseUrl": 3
+      }
+    },
+    "monitor": {
+      "proxies": 1,
+      "methods": 2,
+      "hosts": {
+        "videoServiceBaseUrl": 1,
+        "hardcoded localhost:10006": 1
+      }
+    },
+    "outline": {
+      "proxies": 1,
+      "methods": 1,
+      "hosts": {
+        "remoteServiceBaseUrl": 1
+      }
+    },
+    "code": {
+      "proxies": 1,
+      "methods": 1,
+      "hosts": {
+        "remoteServiceBaseUrl": 1
+      }
+    }
+  },
+  "topServices": [
+    {
+      "area": "main",
+      "service": "DataViewServiceProxy",
+      "methods": 25
+    },
+    {
+      "area": "light",
+      "service": "ServicesLightService",
+      "methods": 18
+    },
+    {
+      "area": "main",
+      "service": "MarkerLoctionHistoriesServiceProxy",
+      "methods": 17
+    },
+    {
+      "area": "main",
+      "service": "OrganizationUnitServiceProxy",
+      "methods": 17
+    },
+    {
+      "area": "main",
+      "service": "ThirdPartyServiceProxy",
+      "methods": 17
+    },
+    {
+      "area": "main",
+      "service": "ProfileServiceProxy",
+      "methods": 13
+    },
+    {
+      "area": "main",
+      "service": "TokenAuthServiceProxy",
+      "methods": 13
+    },
+    {
+      "area": "main",
+      "service": "LocationMarkersServiceProxy",
+      "methods": 12
+    },
+    {
+      "area": "main",
+      "service": "PaymentServiceProxy",
+      "methods": 12
+    },
+    {
+      "area": "main",
+      "service": "AccountServiceProxy",
+      "methods": 11
+    },
+    {
+      "area": "main",
+      "service": "AlarmHistoriesServiceProxy",
+      "methods": 11
+    },
+    {
+      "area": "main",
+      "service": "ReportServiceProxy",
+      "methods": 11
+    },
+    {
+      "area": "main",
+      "service": "LocAlarmsServiceProxy",
+      "methods": 10
+    },
+    {
+      "area": "main",
+      "service": "TenantServiceProxy",
+      "methods": 9
+    },
+    {
+      "area": "main",
+      "service": "UserServiceProxy",
+      "methods": 9
+    },
+    {
+      "area": "main",
+      "service": "Device4GControlBindServiceProxy",
+      "methods": 8
+    },
+    {
+      "area": "main",
+      "service": "EditionServiceProxy",
+      "methods": 8
+    },
+    {
+      "area": "main",
+      "service": "SensitiveAreasServiceProxy",
+      "methods": 8
+    },
+    {
+      "area": "main",
+      "service": "StatisticInfosServiceProxy",
+      "methods": 8
+    },
+    {
+      "area": "light",
+      "service": "ServicesEnergyService",
+      "methods": 8
+    },
+    {
+      "area": "main",
+      "service": "AuditLogServiceProxy",
+      "methods": 7
+    },
+    {
+      "area": "main",
+      "service": "LanguageServiceProxy",
+      "methods": 7
+    },
+    {
+      "area": "main",
+      "service": "LMapsServiceProxy",
+      "methods": 7
+    },
+    {
+      "area": "main",
+      "service": "RangeSettingServiceProxy",
+      "methods": 7
+    },
+    {
+      "area": "main",
+      "service": "DemoUiComponentsServiceProxy",
+      "methods": 6
+    },
+    {
+      "area": "main",
+      "service": "IpCamerasServiceProxy",
+      "methods": 6
+    },
+    {
+      "area": "main",
+      "service": "LocationMarkerStatisticInfoRelationsServiceProxy",
+      "methods": 6
+    },
+    {
+      "area": "main",
+      "service": "LocInspectsServiceProxy",
+      "methods": 6
+    },
+    {
+      "area": "main",
+      "service": "NotificationServiceProxy",
+      "methods": 6
+    },
+    {
+      "area": "light",
+      "service": "ServicesAlarmControlService",
+      "methods": 6
+    }
+  ]
+}

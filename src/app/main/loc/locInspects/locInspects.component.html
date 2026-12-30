@@ -1,0 +1,273 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det" [busyIf]="primengTableHelper.isLoading">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">巡检点设置</a>
+                <a (click)="tabSelect(2)" [ngClass]="{'active': currentTabIdx === 2}" href="javascript:;">路线设置</a>
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1}" href="javascript:;">结果查询</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFolat" *ngIf="currentTabIdx === 1">
+                    <div class="t_m date_list">
+                        <label>日期选择</label>
+                        <input type="text" name="date" class="e_input" placeholder="请选择日期" bsDaterangepicker
+                            [maxDate]="maxDate" [bsValue]="bsInlineRangeValue"
+                            (bsValueChange)="dateSelectChange($event)" [bsConfig]="bsRangeConfig">
+                    </div>
+                    <div class="t_m member_list analyze_center">
+                        <label>路线选择：</label>
+                        <p-dropdown (onChange)="onChangeRoute()" [options]="routes" [filter]="true"
+                            [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedRoute">
+                        </p-dropdown>
+                    </div>
+                    <div class="t_m member_list analyze_center">
+                        <label>人员选择：</label>
+                        <p-dropdown (onChange)="onChangeMember()" [options]="markers" [filter]="true"
+                            [virtualScroll]="true" itemSize="30" [(ngModel)]="selectedMarker">
+                        </p-dropdown>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h">
+                            <button icon="pi pi-search" (click)="fetchArrend()" pButton type="button"
+                                label="查询"></button>
+                        </div>
+                        <div class="a_h">
+                            <button icon="pi pi-download" (click)="importReportHistories()" pButton type="button"
+                                label="导出"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table_opera clearFloat" *ngIf="currentTabIdx !== 1">
+                    <div class="operate_btn">
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button icon="pi pi-plus" (click)="createOrEditLocInspectPointModal.show()" pButton
+                                type="button" label="添加巡检点"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 2">
+                            <button icon="pi pi-plus" (click)="createOrEditLocInspectRouteModal.show()" pButton
+                                type="button" label="添加巡检路线"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="down" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 50px">
+                                序号
+                            </td>
+                            <td style="width: 200px">
+                                巡检点名称
+                            </td>
+                            <td style="width: 200px">
+                                巡检点停留时间(s)
+                            </td>
+                            <td style="width: 200px">
+                               巡检点类型
+                            </td>
+                            <td style="width: 200px">
+                               巡检点信标Mac
+                            </td>
+                            <td style="width: 200px">
+                                信标门限值
+                            </td>
+                            <td style="width: 200px">
+                                所属地图
+                            </td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of recordsHis; let i = index;">
+                            <td style="width:50px">
+                                {{i + 1}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.inspectPointName}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.staySecond}}
+                            </td>
+                            <td style="width:200px">                                
+                                {{record.inspectPointType==0?'巡检点巡检':'信标点巡检'}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.inspectBeaconMac}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.beaconValue}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.mapName}}
+                            </td>
+                            <td>
+                                <a href="javascript:;"
+                                    (click)="createOrEditLocInspectPointModal.show(record.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"
+                                    (click)="deleteLocInspect(record.id)">{{l('Delete')}}</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator [rows]="maxResultCount" [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down" *ngIf="currentTabIdx == 2">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 50px">
+                                序号
+                            </td>
+                            <td>
+                                路线名称
+                            </td>
+                            <td style="width: 150px">
+                                标签数（个）
+                            </td>
+                            <td style="width: 100px">
+                                巡检点数（个）
+                            </td>
+                            <td style="width: 200px">
+                                告警方式
+                            </td>
+                            <td style="width: 200px">
+                                开始时间
+                            </td>
+                            <td style="width: 200px">
+                                结束时间
+                            </td>
+                            <td>
+                                重复类别
+                            </td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of recordsHis; let i = index;">
+                            <td style="width:50px">
+                                {{i + 1}}
+                            </td>
+                            <td>
+                                {{record.name}}
+                            </td>
+                            <td style="width:100px">
+                                {{record.locationMarkers ? record.locationMarkers.length : 0}}
+                            </td>
+                            <td style="width:100px">
+                                {{record.inspectPointViewDtos ? record.inspectPointViewDtos.length : 0}}
+                            </td>
+                            <td style="width:200px">
+                                {{showAlarmTypeLabel(record.monitorStyle)}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.beginTime | momentFormat:'HH:mm:ss'}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.endTime | momentFormat:'HH:mm:ss'}}
+                            </td>
+                            <td>
+                                {{perpareWeekInfo(record) || '--'}}
+                            </td>
+                            <td>
+                                <a href="javascript:;"
+                                    (click)="createOrEditLocInspectRouteModal.show(record.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"
+                                    (click)="deleteLocInspectRoute(record.id)">{{l('Delete')}}</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator [rows]="maxResultCount" [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 50px">
+                                序号
+                            </td>
+                            <td style="width: 200px">
+                                巡检线路
+                            </td>
+                            <td style="width: 200px">
+                                巡检时间段
+                            </td>
+                            <td>
+                                巡检人员
+                            </td>
+                            <td style="width: 200px">
+                                记录时间
+                            </td>
+                            <td style="width: 100px">
+                                是否完成巡检
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of recordsHis; let i = index;">
+                            <td style="width:50px">
+                                {{i + 1}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.inspectInfoName}}
+                            </td>
+                            <td style="width:200px">
+                                [{{record.startInspectTime | momentFormat:'HH:mm:ss'}}, {{record.endInspectTime |
+                                momentFormat:'HH:mm:ss'}}]
+                            </td>
+                            <td>
+                                {{record.inspectMarks}}
+                            </td>
+                            <td style="width:200px">
+                                {{record.addTime | momentFormat:'YYYY-MM-DD HH:mm:ss'}}
+                                <!-- {{record.addTime ｜ momentFormat:'YYYY-MM-DD HH:mm:ss'}} -->
+                            </td>
+                            <td style="width:100px">
+                                {{record.isComplete==1 ? '已完成' : '未完成'}}
+                            </td>
+                            <td>
+                                <a href="javascript:;" (click)="appServiceModel.show(record)">查看详情</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis && recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                    <p-paginator [rows]="maxResultCount" [totalRecords]="recordsHisTotal"
+                        (onPageChange)="paginate($event)">
+                    </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <createOrEditLocInspectRouteModal #createOrEditLocInspectRouteModal (modalSave)="getLocInspectsRoute()">
+    </createOrEditLocInspectRouteModal>
+    <createOrEditLocInspectPointModal #createOrEditLocInspectPointModal (modalSave)="getLocInspects()">
+    </createOrEditLocInspectPointModal>
+    <appServiceModel #appServiceModel></appServiceModel>
+</div>

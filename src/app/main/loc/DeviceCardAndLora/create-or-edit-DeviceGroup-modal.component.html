@@ -1,0 +1,86 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="createOrEditModal" aria-hidden="true" [config]="{backdrop: 'static'}" (onShown)="onShown()">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #locationMarkerForm="ngForm" (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{deviceGroupInfo.id ? '编辑分组' : '新增分组'}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close" [disabled]="saving">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">                   
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceGroupInfo_groupName">分组名称<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="text" placeholder="请填写分组名称" maxlength="32" id="deviceGroupInfo_groupName"
+                                        class="s-input" [(ngModel)]="deviceGroupInfo.groupName" name="deviceGroupInfo" />
+                                </div>                               
+                            </div> 
+                        </div>                        
+                    </div> 
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceGroupInfo_cardId1">配对测距卡一<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col">
+                                    <select class="s-input" name="cardId1" id="deviceGroupInfo_cardId1"
+                                            [(ngModel)]="deviceGroupInfo.cardId1" >
+                                        <option value="-1" selected>请选择</option>
+                                        <option *ngFor="let item of DeviceCardList" [value]="item.id">{{item.label}}</option>
+                                    </select>                               
+                                </div>                        
+                            </div> 
+                        </div>                        
+                    </div>  
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceGroupInfo_cardId2">配对测距卡二<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col">
+                                    <select class="s-input" name="cardId2" id="deviceGroupInfo_cardId2"
+                                            [(ngModel)]="deviceGroupInfo.cardId2" >
+                                        <option value="-1" selected>请选择</option>
+                                        <option *ngFor="let item of DeviceCardList" [value]="item.id">{{item.label}}</option>
+                                    </select>                               
+                                </div>                        
+                            </div> 
+                        </div>                        
+                    </div>                                       
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceGroupInfo_overDistance">超限距离<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="number" placeholder="请填写超限距离" maxlength="32" id="deviceGroupInfo_overDistance"
+                                        class="s-input" [(ngModel)]="deviceGroupInfo.overDistance" name="overDistance" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>
+                    <div class="row"> 
+                        <div class="col-12"> 
+                            <div class="form-group row">                                
+                                <label class="col-4" for="deviceGroupInfo_intervalNum">时隙号<i style="color: red;">*</i></label>
+                                <div class="col-8 line-col"><input type="number" placeholder="请填写时隙号" maxlength="32" id="deviceGroupInfo_intervalNum"
+                                        class="s-input" [(ngModel)]="deviceGroupInfo.intervalNum" name="intervalNum" />
+                                </div>                               
+                            </div> 
+                        </div>                       
+                    </div>                        
+                   
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-sm  btn-primary"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-sm  btn-primary" [disabled]="saving"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="fa fa-save"></i>
+                        <span>{{l("Save")}}</span></button>
+                </div>
+            </form>
+        </div>
+    </div>  
+   
+</div>

@@ -1,0 +1,268 @@
+<div class="list1_center" [@routerTransition]>
+    <div class="det">
+        <div class="top clearFloat">
+            <div class="left fl">
+                <a (click)="tabSelect(0)" [ngClass]="{'active': currentTabIdx === 0}" href="javascript:;">报警设置</a>
+                <a (click)="tabSelect(1)" [ngClass]="{'active': currentTabIdx === 1}" href="javascript:;">报警查询</a>
+            </div>
+            <div class="fr">
+                <div class="table_opera clearFloat">
+                    <div class="member_list" *ngIf="currentTabIdx == 0">
+                        <label>下行MAC：</label>
+                        <input type="text" class="e_input" id="DownPeopleMac" placeholder="请输入" 
+                        [(ngModel)]="DownPeopleMac" name="DownPeopleMac" />
+                    </div>                
+                    <div class="member_list" *ngIf="currentTabIdx == 1">
+                        <label>开始日期：</label>
+                        <input class="e_input" [maxDate]="maxDate" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="开始日期" [(ngModel)]="minGenerateTimeFilter._d">
+                    </div>
+                    <div class="member_list analyze_center" *ngIf="currentTabIdx == 1">
+                        <label>结束日期：</label>
+                        <input class="e_input" [maxDate]="maxDate" id="MinGenerateTimeFilter" name="MinGenerateTimeFilter"
+                        type="datetime" bsDatepicker placeholder="结束日期" [(ngModel)]="maxGenerateTimeFilter._d">
+                    </div>
+                    <div class="member_list analyze_center" *ngIf="currentTabIdx == 1">
+                        <label>报警类型：</label>
+                        <select class="e_input" name="AlarmType" id="LocAlarm_AlarmType"
+                        [(ngModel)]="alarmTypeFilter">
+                            <option value="-1">全部</option>
+                            <option *ngFor="let item of aAlarmType;" [value]="item.value">{{item.label}}
+                            </option>
+                            <option value="5">SOS报警</option>
+                            <option *ngIf="showBrounds" value="8">越界报警</option>
+                            <!-- <option value="20">超距报警</option>
+                            <option value="21">灭火器缺失</option> -->
+                        </select>
+                    </div>
+                    <div class="operate_btn">
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button   (click)="UploadAlarm(true)" pButton type="button" label="下发"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 0">
+                            <button   (click)="UploadAlarm(false)" pButton type="button" label="停止"></button>
+                        </div>
+                        <div class="a_h" *ngIf="currentTabIdx == 1">
+                            <button icon="pi pi-search"  (click)="searchLocAlarm()" pButton type="button" label="查询"></button>
+                        </div>
+                        <!-- <div class="a_h" *ngIf="currentTabIdx == 1">
+                            <button icon="pi pi-download"  (click)="importAlarm()" pButton type="button" label="导出"></button>
+                        </div> -->
+<!--                        <div class="a_h" *ngIf="isGranted('Pages.LocAlarms.Create')&&currentTabIdx == 0">-->
+<!--                            <button icon="pi pi-cog" (click)="settingSoundLightModal.show()" pButton type="button" label="设置声光报警"></button>-->
+<!--                        </div>-->
+                        <div class="a_h" *ngIf="currentTabIdx == 0&&PermissionView==false">
+                            <button icon="pi pi-plus" (click)="createOrEditLocAlarmModal.show()" pButton type="button" label="添加报警"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="down table_list" *ngIf="currentTabIdx == 0">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                            <td style="width: 150px">
+                                地图
+                            </td>
+                            <td style="width: 150px">
+                                {{l('Name')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('AlarmType')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('BeginTime')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('EndTime')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('OverPersionCount')}}
+                            </td>
+                            <td style="width: 150px">
+                                {{l('OverSecond')}}(s)
+                            </td>
+                            <td style="width: 150px">
+                                {{l('GatherRadius')}}(m)
+                            </td>
+                            <td style="width: 100px">
+                                高度
+                            </td>
+                            <td style="width: 100px">
+                              离地高度
+                            </td>
+                            <td style="width: 100px">
+                              透明度
+                            </td>
+                            <td style="width: 100px">
+                              是否启用
+                            </td>
+
+                            <td *ngIf="PermissionView==false"></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of primengTableHelper.records">
+                            <td style="width:150px">
+                                {{record.lMapName}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.locAlarm.name}}
+                            </td>
+                            <td style="width:150px">
+                                {{l( alarmType[record.locAlarm.alarmType])}}
+                            </td>
+                            <td style="width:150px">
+                                <span *ngIf="record.locAlarm.beginTime">
+                                    {{record.locAlarm.beginTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                                <span *ngIf="!record.locAlarm.beginTime">-</span>
+                            </td>
+                            <td style="width:150px">
+                                <span *ngIf="record.locAlarm.endTime">
+                                    {{record.locAlarm.endTime | momentFormat:'HH:mm:ss'}}
+                                </span>
+                                <span *ngIf="!record.locAlarm.endTime">-</span>
+                            </td>
+                            <td style="width:150px">
+                                {{record.locAlarm.overPersionCount || '--'}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.locAlarm.overSecond === '0' ? '--' : record.locAlarm.overSecond}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.locAlarm.gatherRadius === '0' ? '--' : record.locAlarm.gatherRadius}}
+                            </td>
+                            <td style="width:100px">
+                                {{record.locAlarm.fenceHeight}}
+                            </td>
+                            <td style="width:100px">
+                                {{record.locAlarm.fenceOffset}}
+                            </td>
+                            <td style="width:100px">
+                                {{record.locAlarm.fenceOpacity}}
+                            </td>
+                            <td style="width:100px">
+                                <span class="default-video" [ngStyle]="{'background': record.locAlarm.isOpenAlarm ? '#67C23A' : '#909399'}"></span>
+                              </td>
+                            <td *ngIf="PermissionView==false">
+                                <a href="javascript:;" 
+                                    (click)="createOrEditLocAlarmModal.show(record.locAlarm.id)">{{l('Edit')}}</a>
+                                <a style="padding-left: 10px;" href="javascript:;"                                    
+                                    (click)="deleteLocAlarms(record.locAlarm)">{{l('Delete')}}</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="primengTableHelper.records && primengTableHelper.records.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList1">
+                  <p-paginator
+                    [rows]="maxResultCount1"
+                    [totalRecords]="primengTableHelper.totalRecordsCount"
+                    (onPageChange)="paginate1($event)">
+                  </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+        <div class="down table_list" *ngIf="currentTabIdx == 1">
+            <perfect-scrollbar>
+                <table cellpadding="0" cellspacing="1">
+                    <thead>
+                        <tr>
+                             <td style="width: 150px">
+                                编号
+                            </td>
+                            <td style="width: 150px">
+                                {{l('Name')}}
+                            </td>
+                             <!-- <td style="width: 150px">
+                                所属分组
+                            </td> -->
+                            <td style="width: 150px">
+                                产生时间
+                            </td>
+                            <td style="width: 150px">
+                                {{l('AlarmType')}}
+                            </td>
+                            <td style="width: 150px">
+                                关联标签
+                            </td>
+                            <td *ngIf="DealAlarmShow==true">处理意见</td>
+                            <td *ngIf="DealAlarmShow==true">处理人</td>
+                            <td *ngIf="DealAlarmShow==true">处理时间</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of recordsHis; let i = index;">
+                             <td style="width:150px">
+                                {{i+1}}
+                            </td>
+                            <td style="width:150px">
+                                {{record.alarmHistory.name}}
+                            </td>
+                             <!-- <td style="width:150px">
+                                {{record.alarmHistory.mac}}
+                            </td> -->
+                            <td style="width:150px">
+                                <span *ngIf="record.alarmHistory.generateTime">
+                                    {{record.alarmHistory.generateTime | momentFormat:'YYYY/MM/DD HH:mm:ss'}}
+                                </span>
+                                <span *ngIf="!record.alarmHistory.generateTime">-</span>
+                            </td>
+                            <td style="width:150px">
+                                {{l(alarmType[record.alarmHistory.alarmType])}}
+                            </td>
+                            <td style="width:150px">
+                                <div class="max_td" *ngIf="record.alarmHistory.relateInfo">
+                                    <span tooltip="{{record.alarmHistory.relateInfo}}" placement="left">
+                                        {{record.alarmHistory.relateInfo}}
+                                    </span>
+                                </div>
+                                <span *ngIf="!record.alarmHistory.relateInfo">--</span>
+                            </td>
+                            <td *ngIf="!record.alarmHistory.isDeal&&DealAlarmShow==true">
+                              <div>
+                                <input type="text" [(ngModel)]="record.alarmHistory.alarmContent" style="color: #000;" placeholder="请输入处理意见" />
+                                <a style="padding-left: 10px;" href="javascript:;"                                 
+                                  (click)="queryLocAlarmsHis(record.alarmHistory)">处理</a>
+                              </div>
+                            </td>
+                            <td *ngIf="record.alarmHistory.isDeal&&DealAlarmShow==true">
+                                {{record.alarmHistory.alarmContent}}
+                            </td>
+                            <td *ngIf="DealAlarmShow==true">
+                                <span *ngIf="record.alarmHistory.dealUser">
+                                    {{record.alarmHistory.dealUser}}
+                                </span>
+                                <span *ngIf="!record.alarmHistory.dealUser">--</span>
+                            </td>
+                            <td *ngIf="DealAlarmShow==true">
+                                <span *ngIf="record.alarmHistory.dealDatetime">
+                                    {{formatTime(record.alarmHistory.dealDatetime)}}
+                                </span>
+                                <span *ngIf="!record.alarmHistory.dealDatetime">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table_null" *ngIf="recordsHis.length === 0">
+                    <span>暂无数据</span>
+                </div>
+                <div class="paginator-main" *ngIf="!isSearchList">
+                  <p-paginator
+                    [rows]="maxResultCount"
+                    [totalRecords]="recordsHisTotal"
+                    (onPageChange)="paginate($event)">
+                  </p-paginator>
+                </div>
+            </perfect-scrollbar>
+        </div>
+    </div>
+    <createOrEditLocAlarmModal #createOrEditLocAlarmModal (modalSave)="getLocAlarms()"></createOrEditLocAlarmModal>
+    <settingSoundLightModal #settingSoundLightModal [light]="light" (modalSave)="getLight()"></settingSoundLightModal>
+</div>
