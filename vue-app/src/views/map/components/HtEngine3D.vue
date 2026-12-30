@@ -31,7 +31,6 @@ const emit = defineEmits<{
 
 const status = ref<'loading' | 'ready' | 'error'>('loading')
 const errorMessage = ref('')
-const sceneCount = ref(0)
 const progress = ref(6)
 const progressStage = ref('准备三维引擎…')
 const completedModelGroups = ref<HtModelGroupKey[]>([])
@@ -201,7 +200,6 @@ async function boot(): Promise<void> {
     starter = result.starter
     sceneInitialized = true
     loadedScenes = result.scenes
-    sceneCount.value = result.scenes.length
     if (import.meta.env.DEV) {
       console.info('[htengine3d] scenes', JSON.stringify(result.scenes))
     }
@@ -317,10 +315,6 @@ defineExpose({
       <WarningOutlined aria-hidden="true" />
       <strong>三维场景加载失败</strong>
       <span>{{ errorMessage }}</span>
-    </div>
-    <div v-else class="engine3d-ready-chip" role="status">
-      <i aria-hidden="true"></i>
-      htengine3d · 场景已加载（{{ sceneCount }}）
     </div>
   </div>
 </template>
@@ -526,31 +520,6 @@ defineExpose({
 
 .engine3d-state--error :deep(svg) {
   color: #ff8d8d;
-}
-
-.engine3d-ready-chip {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border: 1px solid rgba(103, 194, 58, 0.36);
-  border-radius: var(--radius-pill);
-  background: rgba(0, 16, 31, 0.76);
-  color: #b4efa0;
-  font-size: 11px;
-  backdrop-filter: blur(8px);
-}
-
-.engine3d-ready-chip i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-success);
-  box-shadow: 0 0 9px rgba(103, 194, 58, 0.9);
 }
 
 @keyframes progress-shimmer {
